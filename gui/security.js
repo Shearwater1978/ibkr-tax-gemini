@@ -1,6 +1,6 @@
 // gui/security.js
-// Navigation rules for the Electron shell: windows may show only the bundled
-// dashboard page (any query string, e.g. ?ticker=AAPL), nothing else.
+// Navigation rules for the Electron shell: the window may show only the
+// bundled dashboard page (any query string, e.g. ?ticker=AAPL), nothing else.
 const path = require('path');
 const { pathToFileURL } = require('url');
 

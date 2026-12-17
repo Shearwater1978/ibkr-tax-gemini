@@ -101,7 +101,9 @@
         .ticker-card .row { display: flex; justify-content: space-between; gap: 18px; margin-top: 6px; }
         .ticker-card .row span:first-child { color: var(--muted); }
         body.ticker-mode .container:not(#tickerView) { display: none; }
-        body.ticker-mode .topbar > :not(.spacer):not(.topbar-controls), body.ticker-mode #yearSelect { display: none; }
+        body.ticker-mode:not(.in-app) .topbar > :not(.spacer):not(.topbar-controls), body.ticker-mode:not(.in-app) #yearSelect { display: none; }
+        .btn-back { background: var(--card-2); color: var(--text); margin-bottom: 16px; }
+        .btn-back:hover { background: var(--line); }
         #tickerView { display: none; }
         body.ticker-mode #tickerView { display: block; }
         #ib-web-trades { font-size: 13px; color: var(--muted); margin: 12px 0 0; padding-left: 18px; }
@@ -400,6 +402,7 @@
 
     <script>
         function showPage(id) {
+            if (document.body.classList.contains('in-app') && isTickerMode()) closeTickerInApp(false);
             document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
             document.querySelectorAll('.tab[data-page]').forEach(t => t.classList.toggle('active', t.dataset.page === id));
             document.querySelectorAll('.menu-item').forEach(t => t.classList.toggle('active', t.dataset.page === id));
@@ -434,6 +437,13 @@
         const ibWebTradesEl = document.getElementById('ib-web-trades');
 
         const tickerParam = new URLSearchParams(location.search).get('ticker');
+        // The Electron preload exposes taxApi; there a ticker opens in the same
+        // window instead of a new tab (Electron would open a separate window).
+        const IN_APP = !!window.taxApi;
+        const APP_TITLE = document.title;
+        let tickerSym = tickerParam;
+        let returnScroll = 0;
+        if (IN_APP) document.body.classList.add('in-app');
 
         window.onload = async () => {
             if (tickerParam) {
@@ -659,6 +669,7 @@
                 loadPrices();
                 updateCurrencyUi();
                 saveSnapshot(year, data);
+                if (isTickerMode()) renderTickerView(tickerSym);
                 resultsCard.classList.remove('hidden');
                 document.getElementById('emptyCard').classList.add('hidden');
                 document.getElementById('resultsTitle').innerText = `Results for ${year}`;
@@ -726,7 +737,7 @@
             renderDividends();
             renderAnalytics();
             renderPortfolio();
-            if (document.body.classList.contains('ticker-mode')) renderTickerView(tickerParam);
+            if (isTickerMode()) renderTickerView(tickerSym);
         }
 
         const SNAPSHOT_KEY = 'taxSnapshot';
@@ -791,12 +802,44 @@
         document.addEventListener('focusout', e => { if (e.target.closest('a.tk')) hideTickerCard(); });
         document.addEventListener('keydown', e => { if (e.key === 'Escape') hideTickerCard(); });
 
+        function isTickerMode() { return document.body.classList.contains('ticker-mode'); }
+
+        function openTickerInApp(sym) {
+            if (!isTickerMode()) returnScroll = window.scrollY;
+            hideTickerCard();
+            tickerSym = sym;
+            renderTickerView(sym);
+            window.scrollTo(0, 0);
+        }
+
+        function closeTickerInApp(restoreScroll = true) {
+            document.body.classList.remove('ticker-mode');
+            document.title = APP_TITLE;
+            tickerSym = null;
+            window.scrollTo(0, restoreScroll ? returnScroll : 0);
+        }
+
+        document.addEventListener('click', e => {
+            if (!IN_APP) return;
+            const a = e.target.closest('a.tk, [data-back]');
+            if (!a) return;
+            e.preventDefault();
+            if (a.dataset.back !== undefined) closeTickerInApp();
+            else openTickerInApp(a.dataset.ticker);
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && IN_APP && !tickerParam && isTickerMode()) closeTickerInApp();
+        });
+
         function renderTickerView(sym) {
             document.body.classList.add('ticker-mode');
             document.title = `${sym} - Tax Architect`;
             const view = document.getElementById('tickerView');
-            const head = `<div class="breadcrumb"><a class="crumb-link" href="${location.pathname}">Tax Architect</a> / <b>${escapeHtml(sym)}</b></div>`;
-            snap = loadSnapshot();
+            const inApp = IN_APP && !tickerParam;
+            const back = inApp ? 'href="#" data-back' : `href="${location.pathname}"`;
+            const head = (inApp ? `<button class="btn btn-back" data-back>&larr; Back</button>` : '') +
+                `<div class="breadcrumb"><a class="crumb-link" ${back}>Tax Architect</a> / <b>${escapeHtml(sym)}</b></div>`;
+            snap = (IN_APP && snap) || loadSnapshot();
             if (!snap) {
                 view.innerHTML = head + `<div class="card"><h3>No data yet</h3><p class="hint">Open the portal and run a calculation first.</p></div>`;
                 return;

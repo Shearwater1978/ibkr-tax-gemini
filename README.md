@@ -199,6 +199,9 @@ npm start
 
 The GUI starts a local backend on `127.0.0.1:8000`, waits for its `/health`
 endpoint, and uses the same encrypted database and report output as the CLI.
+It works in a single window: clicking a ticker shows its page in place, with
+the top bar still available; **← Back**, the **Tax Architect** link or `Esc`
+returns to the previous view.
 
 ### Web portal (browser)
 
@@ -224,7 +227,8 @@ It needs only Python and the `.env` from the installation steps.
     and the current view stays open (errors switch to the Workspace view).
     The **currency** selector next to it shows amounts in PLN, USD or EUR at
     the NBP rate of the year's last day (display only; reports stay in PLN).
-    Click any ticker to open its sales, dividends and open lots in a new tab,
+    Click any ticker to open its sales, dividends and open lots in a new tab
+    (in the desktop GUI: in the same window),
     or hover it for a short summary.
 
 Stop the backend with `Ctrl+C`. The backend only accepts requests from
