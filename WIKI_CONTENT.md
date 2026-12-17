@@ -212,6 +212,19 @@ months are stored in the encrypted database during import and reused by every
 later calculation, so archive years never require a new NBP request. The current
 month is not stored as final and is requested again in the next run.
 
+### Upgrading an Existing Database
+
+Databases created before NBP rates were stored need no migration step. The
+tables `nbp_rate_months` and `nbp_rates` are created automatically when the
+updated application first opens the database; `transactions` is not changed.
+Run `python main.py --import-data` once with network access to download and
+store the rates for all stored years. The import prints
+`WARNING: NBP rates were not fully downloaded ...` if NBP could not be reached;
+otherwise every needed rate is stored. A calculation of a past year then works
+without network access. Older application versions ignore the new tables. If
+the database is lost, recreate it from the reports with `--import-data`; the
+rates are downloaded again.
+
 ### Dividends and Withholding Tax
 
 Dividend and withholding-tax rows are linked by date, ticker, and ISIN. Reports

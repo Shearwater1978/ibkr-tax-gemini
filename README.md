@@ -129,6 +129,37 @@ The next lines say what to do:
 - **No duplicate records found.** The history lacks the acquisitions before the
   reported date: import the broker statements that cover them.
 
+### NBP rates in the database
+
+The import stores the NBP rates the calculation needs in the encrypted
+database, next to the transactions:
+
+- Rates of every completed month that has a rate-bearing transaction (buy, sell,
+  dividend, priced transfer in a non-PLN currency), plus the USD and EUR
+  year-end rates shown on the dashboard, are downloaded once and reused by
+  every later calculation. Archive years never require a new NBP request.
+- The current month is not stored as final: NBP still publishes rates for it,
+  so it is requested again in the next run.
+- The T-1 rule and the rates themselves are unchanged; results are identical
+  to downloading the rates from NBP.
+- Without network the import still saves the transactions and prints
+  `WARNING: NBP rates were not fully downloaded ...`; the next import or the
+  calculation fetches the missing rates. No warning means all rates are stored.
+
+**Upgrading an existing database.** Nothing has to be deleted or recreated. The
+two new tables (`nbp_rate_months`, `nbp_rates`) are created automatically the
+first time the updated application opens the database; `transactions` is not
+changed. To fill the rates for all stored years, run once with network access:
+
+```bash
+python main.py --import-data
+```
+
+To check, calculate any past year without network access: it completes using
+the stored rates. An older version of the application ignores the new tables,
+so switching back is safe. If the database is lost, recreating it from the
+reports with `--import-data` downloads the rates again.
+
 ### Desktop GUI
 
 Install Python dependencies, then start the Electron dashboard:
