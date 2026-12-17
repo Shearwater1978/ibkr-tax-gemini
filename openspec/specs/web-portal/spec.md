@@ -86,12 +86,37 @@ For portfolios with many tickers, the chart MUST group the smallest tickers into
 
 ### Requirement: Visual theme
 
-The portal MUST use a dark theme with card-based layout, with gains and losses distinguished by color in addition to sign.
+The portal MUST offer a light theme, used when the user has not chosen one, and a dark theme, both with the card-based layout and the shared top navigation bar, with gains and losses distinguished by color in addition to sign. A control in the top navigation bar MUST switch between them, and the choice MUST be remembered on that browser or desktop app.
 
 #### Scenario: Reference consistency
 
 - **WHEN** a screen is rendered
-- **THEN** it uses the shared dark palette, cards, and top navigation bar across all tabs
+- **THEN** it uses the palette of the active theme, cards, and the top navigation bar across all tabs
+
+#### Scenario: First start
+
+- **WHEN** the portal opens and no theme has been chosen on this browser or desktop app
+- **THEN** it is shown in the light theme
+
+#### Scenario: Switching the theme
+
+- **WHEN** the user activates the theme control in the top navigation bar
+- **THEN** the portal switches to the other theme at once, without reloading, and the control shows which theme it switches to next
+
+#### Scenario: Remembered choice
+
+- **WHEN** the user chose the dark theme and later opens the portal or a ticker page again on the same browser or desktop app
+- **THEN** the page is shown in the dark theme from its first paint, without showing the light theme first
+
+#### Scenario: Readable in both themes
+
+- **WHEN** a page is shown in either theme
+- **THEN** gains, losses, links and muted text stay readable against its background
+
+#### Scenario: Reports not themed
+
+- **WHEN** a PDF or Excel report is generated while either theme is active
+- **THEN** the report is the same as with the other theme
 
 ### Requirement: Dividends tab
 
