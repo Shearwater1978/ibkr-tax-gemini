@@ -16,7 +16,7 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libsqlcipher1 \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=build /wheels /wheels
-RUN pip install --no-cache-dir --no-index /wheels/* && rm -rf /wheels
+RUN pip install --no-cache-dir --no-index /wheels/*.whl && rm -rf /wheels
 # Fail the build unless the driver uses SQLCipher 4.
 RUN python -c "import sqlcipher3, sys; v = sqlcipher3.connect(':memory:').execute('PRAGMA cipher_version').fetchone(); print('SQLCipher', v[0] if v else None); sys.exit(0 if v and v[0].startswith('4.') else 1)"
 
