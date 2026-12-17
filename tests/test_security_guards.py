@@ -1,6 +1,7 @@
 """Static guards on the application code: encrypted storage only, known egress only."""
 
 import ast
+import importlib.util
 import re
 import socket
 from pathlib import Path
@@ -66,3 +67,33 @@ def test_tests_cannot_reach_the_internet():
     # tests/conftest.py blocks non-loopback connections for the whole suite.
     with pytest.raises(RuntimeError, match="network access"):
         socket.create_connection(("api.nbp.pl", 443), timeout=1)
+
+
+PIP_INSTALL = re.compile(r"\bpip3?\s+install\b(?P<args>[^\n&|;]*)")
+
+
+def test_pip_installs_are_pinned_by_hash():
+    # Every pip install in CI and Docker uses hashed locks (or local wheels), as Scorecard expects.
+    files = sorted((ROOT / ".github" / "workflows").glob("*.yml")) + [
+        ROOT / "Dockerfile"
+    ]
+    unpinned = [
+        f"{path.relative_to(ROOT)}: pip install{m['args']}"
+        for path in files
+        for m in PIP_INSTALL.finditer(path.read_text(encoding="utf-8"))
+        if "--require-hashes" not in m["args"]
+        and not m["args"].rstrip().endswith(".whl")
+    ]
+    assert not unpinned, unpinned
+
+
+def test_every_lock_is_compiled_by_the_script():
+    spec = importlib.util.spec_from_file_location(
+        "update_locks", ROOT / "tools" / "update_locks.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+
+    for source, lock in module.LOCKS.items():
+        assert (ROOT / source).is_file() and (ROOT / lock).is_file()
+        assert f"--output-file={lock}" in (ROOT / lock).read_text(encoding="utf-8")

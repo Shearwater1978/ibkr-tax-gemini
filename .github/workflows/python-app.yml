@@ -46,10 +46,8 @@ jobs:
     - name: Install dependencies
       if: steps.change_scope.outputs.run_checks == 'true'
       run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements-dev.txt
-        # Pin the formatter version that the checks expect
-        pip install flake8 black==26.5.1 pytest
+        # Exact versions with hashes (tools/update_locks.py); black stays at 26.5.1.
+        pip install --require-hashes -r requirements-dev-lock.txt
 
     - name: Lint with flake8
       if: steps.change_scope.outputs.run_checks == 'true'

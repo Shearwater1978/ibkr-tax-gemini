@@ -452,17 +452,23 @@ including indirect ones, to one version and records the SHA-256 hash of each all
 image installs only from the lock with `pip --require-hashes`, so a package that was swapped or
 re-uploaded on PyPI fails the build instead of being installed. pip-audit checks the same lock.
 
-After changing `requirements.txt`, regenerate the lock **with Python 3.12**, the version CI and the
-Docker image use (another version can resolve different packages, and the `lock` check then fails):
+CI installs its tools the same way: `requirements-dev-lock.txt` (from `requirements-dev.txt`: the
+app plus test, lint and format tools) and `requirements-ci-lock.txt` (from `requirements-ci.txt`:
+Bandit, pip-audit, pip-tools). No workflow runs `pip install` without `--require-hashes`; a test
+(`tests/test_security_guards.py`) keeps it that way.
+
+After changing any of the three requirements files, regenerate the locks **with Python 3.12**, the
+version CI and the Docker image use (another version can resolve different packages, and the `lock`
+check then fails):
 
 ```bash
 python3.12 -m venv .venv-lock
-.venv-lock/bin/pip install "pip-tools==7.7.0"
-.venv-lock/bin/pip-compile --generate-hashes --allow-unsafe --strip-extras --output-file requirements-lock.txt requirements.txt
+.venv-lock/bin/pip install --require-hashes -r requirements-ci-lock.txt
+.venv-lock/bin/python tools/update_locks.py
 ```
 
-Commit `requirements.txt` and `requirements-lock.txt` together. The lock is resolved on Linux; to
-install from it locally, use the same Python 3.12:
+Commit each requirements file together with its lock. The locks are resolved for Python 3.12 on
+Linux; to install from one locally, use the same Python 3.12, for example
 `pip install --require-hashes -r requirements-lock.txt`.
 
 ### Recommended repository settings
