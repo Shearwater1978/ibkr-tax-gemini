@@ -19,7 +19,15 @@ NEVER_IN_IMAGE = [
     "manual_fixes.csv",
 ]
 
-ALLOWED = {"main.py", "requirements.txt", "src/", "gui/backend/", "gui/ui/", "tools/"}
+ALLOWED = {
+    "main.py",
+    "requirements.txt",
+    "requirements-lock.txt",
+    "src/",
+    "gui/backend/",
+    "gui/ui/",
+    "tools/",
+}
 
 
 def _rules(path):

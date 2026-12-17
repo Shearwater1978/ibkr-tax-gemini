@@ -6,8 +6,9 @@ FROM python:3.12-slim-trixie AS build
 RUN apt-get update \
     && apt-get install -y --no-install-recommends build-essential libsqlcipher-dev \
     && rm -rf /var/lib/apt/lists/*
-COPY requirements.txt /tmp/requirements.txt
-RUN pip wheel --no-cache-dir --wheel-dir /wheels -r /tmp/requirements.txt
+# Pinned versions with hashes; pip refuses anything that does not match.
+COPY requirements-lock.txt /tmp/requirements-lock.txt
+RUN pip wheel --no-cache-dir --require-hashes --wheel-dir /wheels -r /tmp/requirements-lock.txt
 
 FROM python:3.12-slim-trixie
 # Debian trixie ships SQLCipher 4, the format a local installation creates.

@@ -431,11 +431,39 @@ These checks run on free GitHub Actions; none needs an account or a key.
   public (badge above); the findings appear under **Security → Code scanning**.
 * **CodeQL** for Python, JavaScript and the workflows themselves (`.github/workflows/codeql.yml`):
   on pull requests, on push to `main` and weekly.
-* **Bandit** (`.github/workflows/security.yml`): on pull requests.
-* **Dependabot** (`.github/dependabot.yml`): weekly updates for npm, GitHub Actions and the Docker
-  base image. Actions are pinned by commit SHA; Dependabot moves the pins.
+* **Bandit**, **pip-audit** and a lock check (`.github/workflows/security.yml`): on pull requests
+  and weekly. pip-audit looks up every package in `requirements-lock.txt` in the PyPI vulnerability
+  database; the lock check fails when the lock no longer matches `requirements.txt`.
+* **Dependabot** (`.github/dependabot.yml`): weekly updates for pip, npm, GitHub Actions and the
+  Docker base image. Actions are pinned by commit SHA; Dependabot moves the pins.
+* **pre-commit** (`.pre-commit-config.yaml`): besides black and flake8, runs Bandit, gitleaks (secrets),
+  a private-key check and, when a `requirements*.txt` file changes, pip-audit.
+* **Test guards** (`tests/test_security_guards.py`, `tests/conftest.py`): no plaintext `sqlite3` in
+  app code, outbound hosts only from an allow-list and only over HTTPS, and no network access from
+  tests.
 
 To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+### Pinned dependencies
+
+`requirements.txt` lists what the app needs, without exact versions, and stays the file to install
+from on Windows and macOS. `requirements-lock.txt` is generated from it: it pins every package,
+including indirect ones, to one version and records the SHA-256 hash of each allowed file. The Docker
+image installs only from the lock with `pip --require-hashes`, so a package that was swapped or
+re-uploaded on PyPI fails the build instead of being installed. pip-audit checks the same lock.
+
+After changing `requirements.txt`, regenerate the lock **with Python 3.12**, the version CI and the
+Docker image use (another version can resolve different packages, and the `lock` check then fails):
+
+```bash
+python3.12 -m venv .venv-lock
+.venv-lock/bin/pip install "pip-tools==7.7.0"
+.venv-lock/bin/pip-compile --generate-hashes --allow-unsafe --strip-extras --output-file requirements-lock.txt requirements.txt
+```
+
+Commit `requirements.txt` and `requirements-lock.txt` together. The lock is resolved on Linux; to
+install from it locally, use the same Python 3.12:
+`pip install --require-hashes -r requirements-lock.txt`.
 
 ### Recommended repository settings
 

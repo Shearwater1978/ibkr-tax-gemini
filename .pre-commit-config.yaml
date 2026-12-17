@@ -5,7 +5,7 @@ repos:
     -   id: black
 
 -   repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.5.0
+    rev: v6.0.0
     hooks:
     -   id: trailing-whitespace
     -   id: end-of-file-fixer
@@ -13,6 +13,7 @@ repos:
     -   id: check-added-large-files
         # docs/demo.gif is recorded up to 5 MB (gui/scripts/record-demo.js).
         args: ['--maxkb=5120']
+    -   id: detect-private-key
 
 -   repo: https://github.com/pycqa/flake8
     rev: 7.0.0
@@ -22,3 +23,28 @@ repos:
         args:
         -   --select=E9,F63,F7,F82
         -   --max-line-length=127
+
+# Python SAST; same scope and threshold (medium+) as the CI bandit job.
+-   repo: https://github.com/PyCQA/bandit
+    rev: 1.9.4
+    hooks:
+    -   id: bandit
+        args: ['-ll']
+        files: ^(src/|gui/backend/|tools/|main\.py$)
+
+# Secrets in staged changes (API keys, tokens, private keys).
+-   repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+    -   id: gitleaks
+
+# Known CVEs in the pinned dependencies; runs only when a requirements file changes.
+# Sends the package list (already public in this repository) to the PyPI advisory API.
+-   repo: https://github.com/pypa/pip-audit
+    rev: v2.10.1
+    hooks:
+    -   id: pip-audit
+        # --disable-pip: look up the pinned versions without resolving them,
+        # so the hook works on any local Python version.
+        args: ['-r', 'requirements-lock.txt', '--require-hashes', '--disable-pip']
+        files: ^requirements.*\.txt$
