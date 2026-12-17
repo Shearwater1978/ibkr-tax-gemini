@@ -128,7 +128,57 @@ class DBConnector:
             "CREATE UNIQUE INDEX IF NOT EXISTS idx_transactions_source_key "
             "ON transactions(SourceKey) WHERE SourceKey IS NOT NULL"
         )
+        # NBP mid rates for completed months; rates are kept as text so the
+        # Decimal value read back is exactly the one NBP published.
+        self.conn.execute(
+            "CREATE TABLE IF NOT EXISTS nbp_rate_months ("
+            "Currency TEXT NOT NULL, Year INTEGER NOT NULL, Month INTEGER NOT NULL, "
+            "PRIMARY KEY (Currency, Year, Month))"
+        )
+        self.conn.execute(
+            "CREATE TABLE IF NOT EXISTS nbp_rates ("
+            "Currency TEXT NOT NULL, RateDate TEXT NOT NULL, Rate TEXT NOT NULL, "
+            "PRIMARY KEY (Currency, RateDate))"
+        )
         self.conn.commit()
+
+    def load_nbp_months(self):
+        """Stored months as {(currency, year, month): {date: rate_text}}."""
+        months = {
+            (row[0], row[1], row[2]): {}
+            for row in self.conn.execute(
+                "SELECT Currency, Year, Month FROM nbp_rate_months"
+            )
+        }
+        for currency, rate_date, rate in self.conn.execute(
+            "SELECT Currency, RateDate, Rate FROM nbp_rates"
+        ):
+            key = (currency, int(rate_date[:4]), int(rate_date[5:7]))
+            if key in months:
+                months[key][rate_date] = rate
+        return months
+
+    def save_nbp_months(self, months):
+        """Store completed months: {(currency, year, month): {date: rate}}."""
+        if not months:
+            return
+        try:
+            self.conn.execute("BEGIN")
+            for (currency, year, month), rates in months.items():
+                self.conn.executemany(
+                    "INSERT OR REPLACE INTO nbp_rates (Currency, RateDate, Rate) "
+                    "VALUES (?, ?, ?)",
+                    [(currency, day, str(rate)) for day, rate in rates.items()],
+                )
+                self.conn.execute(
+                    "INSERT OR REPLACE INTO nbp_rate_months (Currency, Year, Month) "
+                    "VALUES (?, ?, ?)",
+                    (currency, year, month),
+                )
+            self.conn.commit()
+        except Exception:
+            self.conn.rollback()
+            raise
 
     def save_transaction(self, data):
         query = """

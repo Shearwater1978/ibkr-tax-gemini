@@ -21,6 +21,7 @@ Modular architecture separating Data Ingestion, Encryption, Logic, and Reporting
 
 ### 2.3. FX Engine (`src/nbp.py`)
 * **Algorithm:** Smart Batch Caching. Fetches monthly chunks to minimize API calls (12 calls/year).
+* **Persistence (`src/rate_store.py`):** completed months are stored in the encrypted DB (`nbp_rate_months`, `nbp_rates`, rates as exact text) and downloaded during import; the current month is never treated as final.
 * **Compliance:** Implements strict T-1 (business day lookback) rule.
 
 ### 2.4. Core Logic

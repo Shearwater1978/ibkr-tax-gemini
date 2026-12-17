@@ -4,11 +4,37 @@ import requests
 import calendar
 from datetime import datetime, timedelta, date
 from decimal import Decimal
-from typing import Dict, Optional
+from typing import Any, Dict, Optional
 from src.diagnostics import CalculationDiagnostic, NBPRateError
 
 # Глобальный кэш: {(currency, year, month): {date_str: rate_decimal}}
 _MONTHLY_CACHE: Dict[tuple, Dict[str, Decimal]] = {}
+# Months fetched from NBP in this process and not yet handed to storage.
+_FETCHED_MONTHS: set = set()
+
+
+def month_is_final(year: int, month: int, today: Optional[date] = None) -> bool:
+    """A month's rates are final once the month has ended."""
+    today = today or date.today()
+    return date(year, month, calendar.monthrange(year, month)[1]) < today
+
+
+def seed_month_cache(months: Dict[tuple, Dict[str, Any]]) -> None:
+    """Load stored months; months already in memory are kept."""
+    for key, rates in months.items():
+        if key not in _MONTHLY_CACHE:
+            _MONTHLY_CACHE[key] = {day: Decimal(str(r)) for day, r in rates.items()}
+
+
+def take_final_fetched_months() -> Dict[tuple, Dict[str, Decimal]]:
+    """Return months fetched from NBP that are final, and forget them."""
+    final = {}
+    for key in list(_FETCHED_MONTHS):
+        _, year, month = key
+        if month_is_final(year, month):
+            final[key] = dict(_MONTHLY_CACHE.get(key, {}))
+            _FETCHED_MONTHS.discard(key)
+    return final
 
 
 def fetch_month_rates(currency: str, year: int, month: int) -> None:
@@ -65,6 +91,7 @@ def fetch_month_rates(currency: str, year: int, month: int) -> None:
             )
 
         _MONTHLY_CACHE[cache_key] = rates_map
+        _FETCHED_MONTHS.add(cache_key)
 
     except NBPRateError:
         raise
