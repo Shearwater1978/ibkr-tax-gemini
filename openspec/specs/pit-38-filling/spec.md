@@ -50,30 +50,31 @@ The implementation SHOULD model the form version explicitly because PIT-38 field
 
 ### Requirement: Broker transaction import
 
-The system MUST import transaction records from one or more brokers.
+The system MUST import transaction records from one or more brokers and MUST preserve the original broker values without overwriting them during normalization. Each transaction SHOULD contain the fields listed in the scenario "Transaction fields".
 
-Each transaction SHOULD contain:
+#### Scenario: Transaction fields
 
-- broker identifier;
-- account identifier;
-- transaction identifier;
-- instrument identifier;
-- ISIN, ticker, or other security identifier;
-- instrument name;
-- transaction type;
-- buy or sell direction;
-- quantity;
-- execution price;
-- gross transaction value;
-- commission;
-- other transaction costs;
-- transaction currency;
-- transaction date;
-- settlement date, if available;
-- withholding tax, if present;
-- source document reference.
+- **WHEN** a broker transaction is normalized
+- **THEN** the record SHOULD contain:
 
-The system MUST preserve the original broker values without overwriting them during normalization.
+  - broker identifier;
+  - account identifier;
+  - transaction identifier;
+  - instrument identifier;
+  - ISIN, ticker, or other security identifier;
+  - instrument name;
+  - transaction type;
+  - buy or sell direction;
+  - quantity;
+  - execution price;
+  - gross transaction value;
+  - commission;
+  - other transaction costs;
+  - transaction currency;
+  - transaction date;
+  - settlement date, if available;
+  - withholding tax, if present;
+  - source document reference.
 
 #### Scenario: Import of a broker statement
 
@@ -121,28 +122,31 @@ The system MUST distinguish gross dividend income from taxes withheld and fees.
 
 ### Requirement: Taxpayer profile
 
-The system MUST support a taxpayer profile containing:
+The system MUST support a taxpayer profile containing the fields listed in the scenario "Profile fields", and MUST validate that required identification fields are present before generating the completed form.
 
-- surname;
-- first name;
-- date of birth;
-- country of residence;
-- voivodeship;
-- county;
-- municipality;
-- street;
-- building number;
-- apartment number;
-- locality;
-- postal code;
-- tax office;
-- PESEL or NIP, depending on the applicable form rules;
-- Polish tax residency status;
-- bank account for a possible refund;
-- Karta Dużej Rodziny status;
-- taxpayer or authorized representative details.
+#### Scenario: Profile fields
 
-The system MUST validate that required identification fields are present before generating the completed form.
+- **WHEN** a taxpayer profile is maintained
+- **THEN** the system supports:
+
+  - surname;
+  - first name;
+  - date of birth;
+  - country of residence;
+  - voivodeship;
+  - county;
+  - municipality;
+  - street;
+  - building number;
+  - apartment number;
+  - locality;
+  - postal code;
+  - tax office;
+  - PESEL or NIP, depending on the applicable form rules;
+  - Polish tax residency status;
+  - bank account for a possible refund;
+  - Karta Dużej Rodziny status;
+  - taxpayer or authorized representative details.
 
 #### Scenario: Missing required identification data
 
@@ -201,24 +205,25 @@ The conversion method MUST be configurable and MUST be applied consistently to i
 
 ### Requirement: Classification of securities income
 
-The system MUST classify transactions into tax-relevant categories.
+The system MUST classify transactions into tax-relevant categories and MUST distinguish at minimum the categories listed in the scenario "Minimum categories". Only taxable disposal transactions MUST contribute to revenue in the securities-sale calculation.
 
-At minimum, it MUST distinguish:
+#### Scenario: Minimum categories
 
-- sale of shares;
-- sale of bonds;
-- sale of investment certificates;
-- sale of derivatives or other financial instruments;
-- short sale;
-- purchase transactions;
-- fees and commissions;
-- dividends;
-- corporate actions;
-- transfers without a sale;
-- redemptions or maturities;
-- transactions requiring manual review.
+- **WHEN** transactions are classified
+- **THEN** the system distinguishes at minimum:
 
-Only taxable disposal transactions MUST contribute to revenue in the securities-sale calculation.
+  - sale of shares;
+  - sale of bonds;
+  - sale of investment certificates;
+  - sale of derivatives or other financial instruments;
+  - short sale;
+  - purchase transactions;
+  - fees and commissions;
+  - dividends;
+  - corporate actions;
+  - transfers without a sale;
+  - redemptions or maturities;
+  - transactions requiring manual review.
 
 #### Scenario: Purchase transaction
 
@@ -268,31 +273,23 @@ The system MUST preserve the distinction between:
 
 ### Requirement: Populate section C
 
-The system MUST populate section C for income or loss from transactions covered by Article 30b.
+The system MUST populate section C for income or loss from transactions covered by Article 30b. It MUST support the logical values revenue from transactions reported in the information section, other revenue, total revenue, costs of obtaining revenue, total income, and total loss, and the internal model MUST map them to the corresponding PIT-38 field numbers. The system SHOULD expose the mappings in the scenario "Section C field mapping".
 
-The system MUST support the following logical values:
+#### Scenario: Section C field mapping
 
-- revenue from transactions reported in the information section;
-- other revenue;
-- total revenue;
-- costs of obtaining revenue;
-- total income;
-- total loss.
+- **WHEN** the form version shown in the screenshots is used
+- **THEN** the system SHOULD expose these field mappings:
 
-The internal model MUST map these values to the corresponding PIT-38 field numbers.
-
-The system SHOULD expose the following field mappings for the form version shown in the screenshots:
-
-| PIT-38 field | Meaning |
-|---:|---|
-| 20 | Revenue from information reported in PIT-8C |
-| 21 | Costs related to field 20 |
-| 22 | Other revenue |
-| 23 | Costs related to field 22 |
-| 24 | Total revenue |
-| 25 | Total costs |
-| 26 | Income |
-| 27 | Loss |
+  | PIT-38 field | Meaning |
+  |---:|---|
+  | 20 | Revenue from information reported in PIT-8C |
+  | 21 | Costs related to field 20 |
+  | 22 | Other revenue |
+  | 23 | Costs related to field 22 |
+  | 24 | Total revenue |
+  | 25 | Total costs |
+  | 26 | Income |
+  | 27 | Loss |
 
 #### Scenario: Positive result
 
@@ -316,29 +313,21 @@ The system SHOULD expose the following field mappings for the form version shown
 
 ### Requirement: Calculate section D
 
-The system MUST calculate the tax obligation based on values from section C.
+The system MUST calculate the tax obligation from section C values, including income or loss, taxable base after applicable adjustments, tax rate, tax due, tax paid abroad where applicable, and final tax after permitted foreign-tax credit. It MUST keep intermediate values and calculation explanations. The system SHOULD expose the mappings in the scenario "Section D field mapping".
 
-The calculation MUST include:
+#### Scenario: Section D field mapping
 
-- income or loss;
-- taxable base after applicable adjustments;
-- tax rate;
-- tax due;
-- tax paid abroad where applicable;
-- final tax after permitted foreign-tax credit.
+- **WHEN** the form version shown in the screenshots is used
+- **THEN** the system SHOULD expose these field mappings:
 
-The system MUST keep intermediate values and calculation explanations.
-
-The system SHOULD expose the following field mappings for the form version shown in the screenshots:
-
-| PIT-38 field | Meaning |
-|---:|---|
-| 28 | Loss from field 27 |
-| 29 | Tax base after applicable deduction |
-| 30 | Tax rate |
-| 31 | Tax before foreign-tax credit |
-| 32 | Tax paid abroad, converted to PLN |
-| 33 | Tax due after foreign-tax credit |
+  | PIT-38 field | Meaning |
+  |---:|---|
+  | 28 | Loss from field 27 |
+  | 29 | Tax base after applicable deduction |
+  | 30 | Tax rate |
+  | 31 | Tax before foreign-tax credit |
+  | 32 | Tax paid abroad, converted to PLN |
+  | 33 | Tax due after foreign-tax credit |
 
 #### Scenario: No taxable income
 
@@ -357,19 +346,20 @@ The system SHOULD expose the following field mappings for the form version shown
 
 ### Requirement: Support separate Article 30b(1a) calculations
 
-The system MUST support income from paid disposal of virtual currencies or another category covered by the applicable PIT-38 form version under Article 30b(1a), if such data is provided.
+The system MUST support income from paid disposal of virtual currencies or another category covered by the applicable PIT-38 form version under Article 30b(1a), if such data is provided. It MUST NOT place ordinary securities transactions into section E unless the selected form version and legal classification explicitly require it. The system SHOULD expose the mappings in the scenario "Section E field mapping".
 
-The system MUST NOT place ordinary securities transactions into section E unless the selected form version and legal classification explicitly require it.
+#### Scenario: Section E field mapping
 
-The system SHOULD expose the following field mappings for the form version shown in the screenshots:
+- **WHEN** the form version shown in the screenshots is used
+- **THEN** the system SHOULD expose these field mappings:
 
-| PIT-38 field | Meaning |
-|---:|---|
-| 34 | Revenue from paid disposal |
-| 35 | Costs incurred in the tax year |
-| 36 | Costs incurred in previous years and not deducted |
-| 37 | Income under Article 30b(1a) |
-| 38 | Costs carried forward to later years |
+  | PIT-38 field | Meaning |
+  |---:|---|
+  | 34 | Revenue from paid disposal |
+  | 35 | Costs incurred in the tax year |
+  | 36 | Costs incurred in previous years and not deducted |
+  | 37 | Income under Article 30b(1a) |
+  | 38 | Costs carried forward to later years |
 
 #### Scenario: No Article 30b(1a) income
 
@@ -404,21 +394,22 @@ The system SHOULD expose the following field mappings:
 
 ### Requirement: Calculate section G
 
-The system MUST calculate the amount payable or overpayment from the relevant tax sections and payments already made.
+The system MUST calculate the amount payable or overpayment from the relevant tax sections and payments already made, and MUST ensure that fields 49 and 50 are mutually exclusive. The system SHOULD expose the mappings in the scenario "Section G field mapping".
 
-The system SHOULD expose the following field mappings:
+#### Scenario: Section G field mapping
 
-| PIT-38 field | Meaning |
-|---:|---|
-| 44 | Lump-sum tax paid by the payer |
-| 45 | Lump-sum tax on dividends and similar income |
-| 46 | Tax paid abroad under the applicable provision |
-| 47 | Difference between lump-sum tax and foreign tax |
-| 48 | Sum of advance payments transferred by payers |
-| 49 | Tax payable |
-| 50 | Overpayment |
+- **WHEN** section G is populated
+- **THEN** the system SHOULD expose these field mappings:
 
-The system MUST ensure that fields 49 and 50 are mutually exclusive.
+  | PIT-38 field | Meaning |
+  |---:|---|
+  | 44 | Lump-sum tax paid by the payer |
+  | 45 | Lump-sum tax on dividends and similar income |
+  | 46 | Tax paid abroad under the applicable provision |
+  | 47 | Difference between lump-sum tax and foreign tax |
+  | 48 | Sum of advance payments transferred by payers |
+  | 49 | Tax payable |
+  | 50 | Overpayment |
 
 #### Scenario: Tax payable
 
@@ -521,27 +512,17 @@ The system SHOULD map the value to field 63.
 
 ### Requirement: Validate 1.5% allocation
 
-The system MAY support allocation of 1.5% of tax to a public benefit organisation.
+The system MAY support allocation of 1.5% of tax to a public benefit organisation. It MUST then require the KRS number, the allocated amount, and optional purpose-specific information if supported, and MUST perform the checks listed in the scenario "Allocation checks". The system SHOULD expose field 64 (KRS number) and field 65 (amount transferred).
 
-The system MUST require:
+#### Scenario: Allocation checks
 
-- KRS number;
-- allocated amount;
-- optional purpose-specific information, if supported.
+- **WHEN** an allocation is entered
+- **THEN** the system validates that:
 
-The system MUST validate that:
-
-- the KRS number has the correct format;
-- the organisation is eligible according to the configured reference data;
-- the allocated amount does not exceed the permitted percentage of the relevant tax;
-- the amount is rounded according to the form rules.
-
-The system SHOULD expose:
-
-| PIT-38 field | Meaning |
-|---:|---|
-| 64 | KRS number |
-| 65 | Amount transferred |
+  - the KRS number has the correct format;
+  - the organisation is eligible according to the configured reference data;
+  - the allocated amount does not exceed the permitted percentage of the relevant tax;
+  - the amount is rounded according to the form rules.
 
 #### Scenario: Invalid KRS number
 
@@ -610,29 +591,19 @@ The system MUST calculate the expected number of attachments from the configured
 
 ### Requirement: Validate refund account
 
-The system MAY populate a bank account for receiving an overpayment refund.
+The system MAY populate a bank account for receiving an overpayment refund. It MUST support account holder, country of bank, account currency, full account number, IBAN, and SWIFT/BIC for foreign accounts; MUST validate the account format according to the selected country; and MUST mask account numbers in logs and user-facing diagnostics. The system SHOULD expose the mappings in the scenario "Refund account field mapping".
 
-The system MUST support:
+#### Scenario: Refund account field mapping
 
-- account holder;
-- country of bank;
-- account currency;
-- full account number;
-- IBAN;
-- SWIFT/BIC for foreign accounts.
+- **WHEN** a refund account is populated
+- **THEN** the system SHOULD expose these field mappings:
 
-The system MUST validate the account format according to the selected country.
-
-The system MUST mask account numbers in logs and user-facing diagnostics.
-
-The system SHOULD expose:
-
-| PIT-38 field | Meaning |
-|---:|---|
-| 70 | Account holder |
-| 71 | Bank country |
-| 72 | Account currency |
-| 73 | Full account number, IBAN, and SWIFT |
+  | PIT-38 field | Meaning |
+  |---:|---|
+  | 70 | Account holder |
+  | 71 | Bank country |
+  | 72 | Account currency |
+  | 73 | Full account number, IBAN, and SWIFT |
 
 #### Scenario: Polish IBAN
 
@@ -733,25 +704,26 @@ The implementation MUST NOT rely only on screen coordinates or OCR positions to 
 
 ### Requirement: Validate before export
 
-The system MUST execute validation before producing a completed PIT-38 document.
+The system MUST execute validation before producing a completed PIT-38 document, covering the checks listed in the scenario "Validation coverage", and MUST produce errors separately from warnings.
 
-Validation MUST cover:
+#### Scenario: Validation coverage
 
-- required taxpayer information;
-- tax year;
-- form version;
-- valid numeric values;
-- non-negative fields;
-- mutually exclusive income and loss fields;
-- currency conversion completeness;
-- dividend classification;
-- foreign-tax limitations;
-- KRS format and allocation limit;
-- bank account format;
-- attachment count;
-- signature metadata.
+- **WHEN** validation runs before export
+- **THEN** it covers:
 
-The system MUST produce errors separately from warnings.
+  - required taxpayer information;
+  - tax year;
+  - form version;
+  - valid numeric values;
+  - non-negative fields;
+  - mutually exclusive income and loss fields;
+  - currency conversion completeness;
+  - dividend classification;
+  - foreign-tax limitations;
+  - KRS format and allocation limit;
+  - bank account format;
+  - attachment count;
+  - signature metadata.
 
 #### Scenario: Blocking validation error
 
@@ -841,22 +813,19 @@ It MUST:
 
 ### Requirement: Generate a completed PIT-38 draft
 
-The system MUST generate a completed PIT-38 draft in a supported output format.
+The system MUST generate a completed PIT-38 draft in a supported output format, meeting the conditions listed in the scenario "Draft contents". The generated form MUST be clearly marked as a draft, as ready for taxpayer review, or as ready for submission only if all blocking validations pass and the workflow explicitly supports that state.
 
-The export MUST:
+#### Scenario: Draft contents
 
-- use the selected tax year and form version;
-- populate only fields supported by the selected form;
-- preserve empty fields where no value applies;
-- include validation status;
-- include warnings and unresolved records;
-- include an audit report separately or as metadata.
+- **WHEN** a draft is exported
+- **THEN** the export:
 
-The generated form MUST be clearly marked as:
-
-- draft;
-- ready for taxpayer review;
-- or ready for submission, only if all blocking validations pass and the workflow explicitly supports that state.
+  - uses the selected tax year and form version;
+  - populates only fields supported by the selected form;
+  - preserves empty fields where no value applies;
+  - includes validation status;
+  - includes warnings and unresolved records;
+  - includes an audit report separately or as metadata.
 
 #### Scenario: Draft generation with warnings
 
