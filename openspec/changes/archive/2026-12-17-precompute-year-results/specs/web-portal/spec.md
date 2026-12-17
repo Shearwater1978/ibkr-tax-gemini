@@ -4,7 +4,7 @@
 
 ### Requirement: Automatic data loading on start
 
-When the portal starts and the backend is ready, it MUST load the available years, select the latest year and show its results without any user action, showing the Dashboard when finished; it MUST then import the statement files. When that import adds records, the portal MUST reload the years and show the refreshed results. A failed import MUST NOT prevent showing already stored data. When no years are available, the portal MUST NOT calculate and MUST leave manual import available; if the start-up import then adds records, the portal MUST show the latest year.
+On start, once the backend is ready, the portal MUST show the stored results of the latest year on the Dashboard without user action and then import the statement files; it MUST reload the years and refresh the results when that import adds records. A failed import MUST NOT prevent showing stored data. With no years the portal MUST NOT calculate, MUST leave manual import available, and MUST show the latest year once an import adds records.
 
 #### Scenario: Start with data
 
