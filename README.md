@@ -6,6 +6,7 @@
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Security](https://img.shields.io/badge/Security-SQLCipher%20AES--256-red)
 ![Version](https://img.shields.io/badge/Release-v3.0.0-orange)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Shearwater1978/ibkr-tax-gemini/badge)](https://scorecard.dev/viewer/?uri=github.com/Shearwater1978/ibkr-tax-gemini)
 
 ![Demo: import with Docker, then the portal and the PDF report on the sample statements](docs/demo.gif)
 
@@ -421,6 +422,33 @@ browser session.
 **Portfolio Companion** is an informational portfolio viewer for the phone: it imports IBKR Activity Statements (CSV) on the device and shows holdings, returns, dividends and activity. It does not calculate PIT-38. The Android and iOS apps, their build instructions, user guide and privacy notice live in a separate, **private** repository, [broker-companion](https://github.com/Shearwater1978/broker-companion); the link works only for accounts that have been given access.
 
 This repository stays the core project: the report parser, FIFO, NBP rates, PIT-38 and the desktop and web tools. The mobile parsers and FIFO are ports of the Python reference here and are kept equal to it through shared synthetic parity fixtures. This repository owns them and their generator (`tests/fixtures/parity`, `tools/generate_parity_fixtures.py`, see [its README](tests/fixtures/parity/README.md)); broker-companion keeps byte-identical copies.
+
+## 🛡️ Supply-chain security
+
+These checks run on free GitHub Actions; none needs an account or a key.
+
+* **OpenSSF Scorecard** (`.github/workflows/scorecard.yml`): on push to `main` and weekly. The score is
+  public (badge above); the findings appear under **Security → Code scanning**.
+* **CodeQL** for Python, JavaScript and the workflows themselves (`.github/workflows/codeql.yml`):
+  on pull requests, on push to `main` and weekly.
+* **Bandit** (`.github/workflows/security.yml`): on pull requests.
+* **Dependabot** (`.github/dependabot.yml`): weekly updates for npm, GitHub Actions and the Docker
+  base image. Actions are pinned by commit SHA; Dependabot moves the pins.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
+### Recommended repository settings
+
+For forks and maintainers, under **Settings**:
+
+* **Rules → Rulesets** for `main`: require a pull request; block force pushes and deletion; require
+  the status checks `build`, `bandit`, `docker` and `Analyze (python)`, with branches up to date
+  before merging; require conversation resolution.
+* **Code security**: enable Dependabot alerts and security updates, secret scanning with push
+  protection, and private vulnerability reporting. Leave CodeQL "default setup" off; the workflow
+  above replaces it.
+* **Actions → General**: workflow permissions "Read repository contents"; do not allow Actions to
+  approve pull requests.
 
 ## ⚠️ Disclaimer
 Educational purpose only. Not financial advice.
