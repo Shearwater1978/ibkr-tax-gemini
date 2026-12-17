@@ -32,6 +32,8 @@ def test_fetch_month_rates_success(mock_get):
 
     assert rate == Decimal("4.10")  # Rate for Jan 2nd
     assert mock_get.call_count == 1  # Exactly one API call made
+    # Rates decide the tax: fetch them over TLS only.
+    assert mock_get.call_args.args[0].startswith("https://api.nbp.pl/")
 
     # Request rate for Jan 4th (T-1 = Jan 3rd).
     # Should NOT trigger a new API call because data is cached.
