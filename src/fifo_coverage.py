@@ -61,6 +61,32 @@ class PlannedSale:
         object.__setattr__(self, "as_of", valid_date(self.as_of))
 
 
+PLANNED_SALE_KEYS = ("ticker", "quantity", "as_of")
+
+
+def planned_sales_from_items(items: Iterable[Any]) -> List[PlannedSale]:
+    """Validate planned-sale objects from a JSON file or the command line."""
+    if not isinstance(items, list):
+        raise ValueError("planned sales file must contain a JSON array of objects")
+    sales = []
+    for position, item in enumerate(items, start=1):
+        if not isinstance(item, dict):
+            raise ValueError(f"planned sale #{position} must be a JSON object")
+        unexpected = sorted(set(item) - set(PLANNED_SALE_KEYS))
+        if unexpected:
+            raise ValueError(
+                f"planned sale #{position} has unexpected key(s): "
+                f"{', '.join(unexpected)}; allowed: {', '.join(PLANNED_SALE_KEYS)}"
+            )
+        missing = [key for key in PLANNED_SALE_KEYS if key not in item]
+        if missing:
+            raise ValueError(
+                f"planned sale #{position} is missing key(s): {', '.join(missing)}"
+            )
+        sales.append(PlannedSale(**item))
+    return sales
+
+
 @dataclass(frozen=True)
 class CoverageLot:
     ticker: str
@@ -131,6 +157,8 @@ def _normalize_event(row: Dict[str, Any]) -> Dict[str, Any]:
         "rate": Decimal(1),
         "source": str(row.get("TradeId", row.get("id", row.get("SourceKey", "DB")))),
         "ratio": Decimal(str(row.get("SplitRatio", row.get("ratio", 1)) or 1)),
+        # Links merger removals to additions so acquisition dates carry over.
+        "description": row.get("Description", row.get("description", "")) or "",
     }
 
 
@@ -142,9 +170,36 @@ def _row_matches_ticker(row: Dict[str, Any], ticker: str) -> bool:
         return False
 
 
+def _related_tickers(events: List[Dict[str, Any]], ticker: str) -> set:
+    """Tickers linked to ticker through corporate actions, transitively.
+
+    Rows of one corporate action (same date and description stem) share
+    inventory in FIFO, e.g. the old and new shares of a merger.
+    """
+    links = {}
+    for event in events:
+        group = TradeMatcher._action_group(event)
+        if group:
+            links.setdefault(group, set()).add(event["ticker"])
+    related = {ticker}
+    changed = True
+    while changed:
+        changed = False
+        for tickers in links.values():
+            if tickers & related and not tickers <= related:
+                related |= tickers
+                changed = True
+    return related
+
+
 def build_inventory_snapshot(
-    rows: Iterable[Dict[str, Any]], as_of: str
+    rows: Iterable[Dict[str, Any]], as_of: str, ticker: str = None
 ) -> Dict[Any, deque]:
+    """Open FIFO inventory as of a date.
+
+    With ticker, only that ticker and instruments linked to it through
+    corporate actions are matched, so unrelated broken history cannot fail it.
+    """
     as_of = valid_date(as_of)
     rows, _ = resolve_instrument_identities(rows)
     events = []
@@ -152,6 +207,9 @@ def build_inventory_snapshot(
         event = _normalize_event(row)
         if event and event["date"] <= as_of:
             events.append(event)
+    if ticker is not None:
+        related = _related_tickers(events, normalize_ticker(ticker))
+        events = [event for event in events if event["ticker"] in related]
     matcher = TradeMatcher()
     matcher.process_trades(events)
     snapshot = {}
@@ -177,7 +235,7 @@ def check_coverage(
     all_rows, _ = resolve_instrument_identities(rows)
     results = []
     for request in requests:
-        snapshot = build_inventory_snapshot(all_rows, request.as_of)
+        snapshot = build_inventory_snapshot(all_rows, request.as_of, request.ticker)
         identity_starts = {}
         for row in all_rows:
             raw_ticker = row.get("Ticker", row.get("ticker", ""))

@@ -16,7 +16,8 @@ from src.excel_exporter import export_to_excel
 from src.db_connector import DBConnector
 from src.processing import process_yearly_data
 from src.diagnostics import CalculationError, ReportExportError
-from src.fifo_coverage import PlannedSale, check_coverage
+from src.fifo_coverage import check_coverage, planned_sales_from_items
+from src.duplicates import unmatched_inventory_hint
 
 # Import parser functions to enable data loading from main.py
 from src.parser import parse_csv, save_to_database
@@ -359,9 +360,21 @@ def load_planned_sales(arguments, json_path=None):
         with open(json_path, encoding="utf-8") as input_file:
             items.extend(json.load(input_file))
     for item in arguments:
-        ticker, quantity, as_of = item.split(":", 2)
+        parts = item.split(":", 2)
+        if len(parts) != 3:
+            raise ValueError(
+                f"--planned-sale {item!r} must look like TICKER:QUANTITY:YYYY-MM-DD"
+            )
+        ticker, quantity, as_of = parts
         items.append({"ticker": ticker, "quantity": quantity, "as_of": as_of})
-    return [PlannedSale(**item) for item in items]
+    return planned_sales_from_items(items)
+
+
+def print_calculation_error(error, raw_trades, prefix="CRITICAL ERROR"):
+    diagnostic = error.diagnostic
+    print(f"{prefix} [{diagnostic.code}]: {diagnostic.message}")
+    for line in unmatched_inventory_hint(raw_trades, diagnostic):
+        print(line)
 
 
 def run_coverage(args):
@@ -385,6 +398,9 @@ def run_coverage(args):
             print(f"Overall: {report['status']} (history through {as_of})")
     except (ValueError, OSError, json.JSONDecodeError) as exc:
         print(f"COVERAGE ERROR: {exc}")
+        return 2
+    except CalculationError as exc:
+        print_calculation_error(exc, raw_trades, prefix="COVERAGE ERROR")
         return 2
     return 0
 
@@ -478,8 +494,7 @@ def main():
             raw_trades, args.target_year, include_diagnostics=True
         )
     except CalculationError as e:
-        diagnostic = e.diagnostic
-        print(f"CRITICAL ERROR [{diagnostic.code}]: {diagnostic.message}")
+        print_calculation_error(e, raw_trades)
         sys.exit(1)
     except Exception as e:
         print(f"CRITICAL ERROR during processing: {e}")

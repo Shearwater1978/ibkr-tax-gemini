@@ -10,6 +10,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import List, Dict, Optional
 from src.db_connector import DBConnector
+from src.duplicates import CaseVariantIndex, stored_row
 
 # --- CONFIGURATION ---
 # Leave empty to parse everything. Deduplication will handle overlaps.
@@ -661,8 +662,19 @@ def save_to_database(all_data, include_identity_counts=False):
                 if record[9] in existing_keys
             ],
         )
+        # Same record already stored under a description that differs only in
+        # letter case or spacing (SourceKey hashes the text verbatim).
+        case_variants = CaseVariantIndex()
+        for row in db.conn.execute(
+            "SELECT Date, EventType, Ticker, Quantity, Price, Currency, Amount, "
+            "Fee, Description, SplitRatio FROM transactions ORDER BY rowid"
+        ):
+            case_variants.is_duplicate(dict(row))
         records_to_insert = [
-            record for record in unique_records if record[9] not in existing_keys
+            record
+            for record in unique_records
+            if record[9] not in existing_keys
+            and not case_variants.is_duplicate(stored_row(record))
         ]
         skipped_existing = len(unique_records) - len(records_to_insert)
         try:

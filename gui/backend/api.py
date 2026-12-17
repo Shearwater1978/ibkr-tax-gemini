@@ -36,6 +36,7 @@ from src.excel_exporter import export_to_excel
 from src.processing import process_yearly_data
 from src.nbp import get_nbp_rate
 from src.fifo_coverage import PlannedSale, check_coverage
+from src.duplicates import unmatched_inventory_hint
 from src.ib_connector import (
     IBConnector,
     IBConnectionError,
@@ -293,6 +294,10 @@ def coverage_check(request: CoverageRequest):
         return check_coverage(raw_trades, planned_sales)
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except CalculationError as exc:
+        detail = asdict(exc.diagnostic)
+        detail["hint"] = unmatched_inventory_hint(raw_trades, exc.diagnostic)
+        raise HTTPException(status_code=422, detail=detail) from exc
     except Exception as exc:
         raise HTTPException(status_code=503, detail="Database is unavailable") from exc
 

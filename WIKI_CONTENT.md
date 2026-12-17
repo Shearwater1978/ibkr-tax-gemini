@@ -59,12 +59,16 @@ project-root/
 |  |- fifo.py                      FIFO inventory and realized gains
 |  |- instrument_identity.py       Legacy identity resolution and change detection
 |  |- fifo_coverage.py             Non-destructive coverage preflight
+|  |- duplicates.py                Case-variant duplicate detection and hints
 |  |- nbp.py                       NBP exchange-rate lookup and caching
 |  |- excel_exporter.py            Excel output
 |  `- report_pdf.py                PDF output
 |- gui/
 |  |- backend/api.py               FastAPI adapter
 |  `- ui/index.html                Electron dashboard
+|- tools/
+|  |- change_key.py                SQLCipher key rotation
+|  `- dedupe_transactions.py       Preview/remove case-variant duplicate records
 `- tests/                          Pytest suite
 ```
 
@@ -81,6 +85,9 @@ records, and stores transactions in the encrypted database. Keep all historical
 reports: FIFO cost basis may require purchases from earlier years. Import
 summaries include counts for identity-resolved and unresolved records. Re-imports
 update ISIN/conid metadata in place without changing transaction deduplication.
+A record that repeats an already imported trade or corporate action and differs
+only by letter case or spacing in its description (for example `59 FOR 500` and
+`59 for 500` from overlapping exports) is also skipped as a duplicate.
 
 ## Calculate Reports
 
@@ -134,6 +141,21 @@ Alternatively, provide a JSON file containing an array of objects:
 python main.py --coverage-file planned-sales.json --coverage-output json
 ```
 
+File rules:
+
+- Each object has exactly the keys `ticker`, `quantity`, and `as_of`; any other
+  key is rejected with an error.
+- `ticker` contains only letters and digits, case-insensitive; aliases are
+  applied (`TOT` -> `TTE`, `FB` -> `META`).
+- `quantity` is a positive number or a numeric string; `as_of` is `YYYY-MM-DD`.
+- A ticker may appear only once. `--coverage-file` and `--planned-sale` can be
+  combined; their items are merged and must not repeat a ticker.
+
+Each ticker is checked against its own history and the instruments it came
+from through corporate actions, so a broken unrelated instrument does not block
+the check. If the ticker's own history cannot be matched, the CLI prints the
+`UNMATCHED_SELL` diagnostic with a next step (see Troubleshooting).
+
 Each result contains the ticker, requested quantity, available quantity,
 missing quantity, as-of date, status, history indicator, and FIFO lot evidence.
 Statuses are:
@@ -161,6 +183,9 @@ The local backend exposes `POST /coverage`:
 
 The response contains an overall status and one structured result per ticker.
 The endpoint only reads imported history and does not modify calculation data.
+Invalid input returns 422 with a message. If the requested ticker's history
+cannot be matched, the endpoint returns 422 with the diagnostic fields (`code`,
+`ticker`, `date`, `quantity`, `isin`, ...) and a `hint` list with the next step.
 
 ### Desktop GUI
 
@@ -232,8 +257,13 @@ CLI.
 - **SQLCipher connection failed:** verify the SQLCipher dependency, `DATABASE_PATH`,
   and a non-empty `SQLCIPHER_KEY`.
 - **No data found:** place reports in `data/` and run `python main.py --import-data`.
-- **Unmatched sale:** import the complete acquisition history, not only the
-  current tax year; use FIFO coverage preflight before relying on a planned sale.
+- **Unmatched sale (`UNMATCHED_SELL`):** follow the hint printed below the error.
+  If duplicate records were found, back up the database and run
+  `python tools/dedupe_transactions.py` to review them, then
+  `python tools/dedupe_transactions.py --apply` to delete them (the earliest
+  record of each group is kept). Otherwise import the complete acquisition
+  history, not only the current tax year; use FIFO coverage preflight before
+  relying on a planned sale.
 - **Missing NBP rate:** verify network access to the NBP API and retry the
   calculation.
 - **PDF generator unavailable:** install the dependencies from `requirements.txt`.

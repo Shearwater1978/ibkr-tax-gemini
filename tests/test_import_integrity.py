@@ -345,3 +345,63 @@ def test_sber_adr_tender_uses_adr_purchase_not_common_share_identity(
     assert sber_buy["ISIN"] == "US80585Y3080"
     _, _, _, _ = process_yearly_data(rows, 2022, include_diagnostics=True)
     assert ("RUB", "2022-05-24") not in rate_calls
+
+
+def merger_record(description):
+    return {
+        "date": "2022-04-01",
+        "type": "MERGER",
+        "ticker": "OLD",
+        "qty": Decimal("-15"),
+        "price": Decimal(0),
+        "currency": "USD",
+        "commission": Decimal(0),
+        "ratio": None,
+        "source": description,
+    }
+
+
+def corp_actions(*records):
+    return {"trades": [], "dividends": [], "taxes": [], "corp_actions": list(records)}
+
+
+MERGER_TEXT = "OLD Merged(Acquisition) WITH NEW 59 {word} 500 (OLD, OLD CORP, XX1)"
+
+
+def test_case_variant_corporate_action_is_skipped_across_imports(encrypted_database):
+    first = save_to_database(
+        corp_actions(merger_record(MERGER_TEXT.format(word="FOR")))
+    )
+    second = save_to_database(
+        corp_actions(merger_record(MERGER_TEXT.format(word="for")))
+    )
+
+    assert first == {"inserted": 1, "skipped": 0}
+    assert second == {"inserted": 0, "skipped": 1}
+    with DBConnector(encrypted_database, key="test-key") as db:
+        rows = db.get_trades_for_calculation()
+    assert [row["Description"] for row in rows] == [MERGER_TEXT.format(word="FOR")]
+
+
+def test_case_variant_corporate_action_is_skipped_within_one_import(
+    encrypted_database,
+):
+    result = save_to_database(
+        corp_actions(
+            merger_record(MERGER_TEXT.format(word="FOR")),
+            merger_record(MERGER_TEXT.format(word="for")),
+        )
+    )
+
+    assert result == {"inserted": 1, "skipped": 1}
+
+
+def test_corporate_actions_with_different_words_are_kept(encrypted_database):
+    result = save_to_database(
+        corp_actions(
+            merger_record(MERGER_TEXT.format(word="FOR")),
+            merger_record(MERGER_TEXT.format(word="TO")),
+        )
+    )
+
+    assert result == {"inserted": 2, "skipped": 0}
