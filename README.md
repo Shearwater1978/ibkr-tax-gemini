@@ -1,11 +1,11 @@
-# 🇵🇱 IBKR Tax Calculator (PIT-38 Poland) v2.2.0
+# 🇵🇱 IBKR Tax Calculator (PIT-38 Poland) v3.0.0
 
 **Automated Capital Gains & Dividend Tax Calculator for Polish Residents using Interactive Brokers.**
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Security](https://img.shields.io/badge/Security-SQLCipher%20AES--256-red)
-![Version](https://img.shields.io/badge/Release-v2.2.0-orange)
+![Version](https://img.shields.io/badge/Release-v3.0.0-orange)
 
 ![Demo: import with Docker, then the portal and the PDF report on the sample statements](docs/demo.gif)
 

@@ -1,6 +1,6 @@
 # IBKR Tax Calculator (PIT-38 Poland)
 
-**Current release: v2.2.0**
+**Current release: v3.0.0**
 
 Local Python and Electron application for importing Interactive Brokers
 Activity Statements or Flex Query reports, calculating FIFO capital gains and
