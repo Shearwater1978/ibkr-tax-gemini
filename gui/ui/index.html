@@ -85,6 +85,15 @@
         .search { width: 100%; padding: 9px 12px; margin-bottom: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); }
         .table-scroll { max-height: 360px; overflow-y: auto; }
         .table-scroll th { position: sticky; top: 0; background: var(--card); }
+        .table-scroll.more-below { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); }
+        .scroll-wrap { position: relative; }
+        .more-pill { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 5px 14px; border-radius: 999px;
+            border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.35); transition: opacity 0.2s, background 0.2s; }
+        .more-pill:hover { background: var(--line); }
+        .more-pill .arrow { display: inline-block; margin-right: 4px; color: var(--blue); animation: nudge 1.6s ease-in-out 3; }
+        .more-pill.gone { opacity: 0; pointer-events: none; }
+        @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
         th.sortable { cursor: pointer; user-select: none; }
         th.sortable:hover { color: var(--text); }
         .coverage-table tfoot td { font-weight: 600; border-top: 2px solid var(--line); border-bottom: none; }
@@ -155,7 +164,7 @@
                         <button id="btnPdf" class="btn btn-success hidden" onclick="openReport('pdf')">Open PDF</button>
                     </div>
                 </div>
-                <div class="metrics-grid" style="margin-bottom:0">
+                <div class="metrics-grid" style="margin-bottom:0; grid-template-columns:repeat(4,1fr)">
                     <div class="metric-box" style="background:var(--card-2)">
                         <div class="metric-label">Realized P&amp;L</div>
                         <div class="metric-val" id="pl">0.00 PLN</div>
@@ -171,18 +180,26 @@
                         <div class="metric-val" id="inv">0</div>
                         <div class="metric-sub">Remaining inventory</div>
                     </div>
+                    <div class="metric-box" style="background:var(--card-2)">
+                        <div class="metric-label">Tickers</div>
+                        <div class="metric-val" id="tickerCount">0</div>
+                        <div class="metric-sub" id="tickerCountSub">With sales or dividends</div>
+                    </div>
                 </div>
                 <div class="breakdown">
                     <div class="donut-wrap">
-                        <div class="donut" id="donut"><div class="donut-hole">By ticker</div></div>
+                        <div class="donut" id="donut" role="img" aria-label="Share by ticker; details in the table"><div class="donut-hole">By ticker</div></div>
                     </div>
                     <div>
                     <input id="tickerFilter" class="search" type="search" placeholder="Filter ticker..." oninput="renderTickerTable()">
-                    <div class="table-scroll">
+                    <div class="scroll-wrap">
+                    <div class="table-scroll" id="tickerScroll">
                     <table class="coverage-table" id="tickerTable">
                         <thead><tr><th>Ticker</th><th>Sales</th><th>P&amp;L (<span class="curCode">PLN</span>)</th><th>Dividends (<span class="curCode">PLN</span>)</th><th>Share</th></tr></thead>
                         <tbody></tbody>
                     </table>
+                    </div>
+                    <button class="more-pill gone" id="tickerMore" type="button" onclick="scrollTickerTable()"><span class="arrow">&darr;</span><span id="tickerMoreText"></span></button>
                     </div>
                     </div>
                 </div>
@@ -1171,8 +1188,11 @@
                 : 'Showing 0 of 0';
             document.getElementById('pfPrev').disabled = pfState.page === 0;
             document.getElementById('pfNext').disabled = pfState.page >= pages - 1;
-        }        const MAX_SLICES = 10;
+        }
+
+        const MAX_SLICES = 10;
         let breakdownRows = [];
+        let donutSlices = [];
 
         function renderBreakdown(rows) {
             const weight = r => Math.abs(r.profit) + Math.abs(r.dividends);
@@ -1183,12 +1203,14 @@
 
             const top = breakdownRows.slice(0, MAX_SLICES);
             const otherShare = breakdownRows.slice(MAX_SLICES).reduce((s, r) => s + r.share, 0);
-            const slices = top.map((r, i) => ({ share: r.share, color: PALETTE[i % PALETTE.length] }));
-            if (otherShare > 0) slices.push({ share: otherShare, color: '#5b5b73' });
+            const slices = top.map((r, i) => ({ share: r.share, color: PALETTE[i % PALETTE.length], rows: [r] }));
+            if (otherShare > 0) slices.push({ share: otherShare, color: '#5b5b73', rows: breakdownRows.slice(MAX_SLICES), other: true });
 
             let acc = 0;
+            donutSlices = [];
             const stops = slices.map(sl => {
                 const stop = `${sl.color} ${acc}% ${acc + sl.share}%`;
+                donutSlices.push({ ...sl, from: acc, to: acc + sl.share });
                 acc += sl.share;
                 return stop;
             });
@@ -1212,7 +1234,69 @@
                     `<td>${fmt(r.dividends)}</td>` +
                     `<td>${r.share.toFixed(2)}%</td></tr>`;
             }).join('');
+            updateScrollHint();
         }
+
+        // Fade the bottom edge and count the rows while more rows sit below.
+        const tickerScroll = document.getElementById('tickerScroll');
+
+        function updateScrollHint() {
+            const shown = document.querySelectorAll('#tickerTable tbody tr').length;
+            const all = breakdownRows.length;
+            const more = tickerScroll.scrollHeight - tickerScroll.scrollTop - tickerScroll.clientHeight > 2;
+            tickerScroll.classList.toggle('more-below', more);
+            const bottom = tickerScroll.getBoundingClientRect().bottom;
+            const below = [...document.querySelectorAll('#tickerTable tbody tr')]
+                .filter(tr => tr.getBoundingClientRect().bottom > bottom + 1).length;
+            document.getElementById('tickerMoreText').innerText = `${below} more`;
+            document.getElementById('tickerMore').classList.toggle('gone', !more);
+            document.getElementById('tickerCount').innerText = all;
+            document.getElementById('tickerCountSub').innerText =
+                shown === all ? 'With sales or dividends' : `${shown} match the filter`;
+        }
+
+        function scrollTickerTable() {
+            tickerScroll.scrollBy({ top: tickerScroll.clientHeight * 0.8, behavior: 'smooth' });
+        }
+
+        tickerScroll.addEventListener('scroll', updateScrollHint, { passive: true });
+        new ResizeObserver(updateScrollHint).observe(tickerScroll);
+
+        // Hovering a chart slice shows what it stands for; "Other" sums the rest.
+        const donut = document.getElementById('donut');
+
+        function donutSliceAt(e) {
+            const r = donut.getBoundingClientRect();
+            const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+            const dist = Math.hypot(dx, dy);
+            const hole = donut.querySelector('.donut-hole').offsetWidth / 2;
+            if (dist < hole || dist > r.width / 2) return null;
+            const pct = ((Math.atan2(dx, -dy) * 180 / Math.PI + 360) % 360) / 3.6;
+            return donutSlices.find(sl => pct >= sl.from && pct < sl.to) || null;
+        }
+
+        function showDonutCard(e) {
+            const sl = donutSliceAt(e);
+            donut.style.cursor = sl ? 'default' : '';
+            if (!sl) { hideTickerCard(); return; }
+            const sum = key => sl.rows.reduce((s, r) => s + r[key], 0);
+            const sign = n => (n > 0 ? 'pos' : n < 0 ? 'neg' : '');
+            const row = (label, val, cls = '') => `<div class="row"><span>${label}</span><span class="${cls}">${val}</span></div>`;
+            const title = sl.other ? `Other (${sl.rows.length} tickers)` : escapeHtml(sl.rows[0].ticker);
+            const profit = sum('profit'), dividends = sum('dividends');
+            tickerCard.innerHTML = `<b><span class="dot" style="background:${sl.color}"></span>${title}</b>` +
+                row('Share', `${sl.share.toFixed(2)}%`) +
+                row('Realized P&amp;L', `${money(profit)} ${curCode}`, sign(profit)) +
+                row('Dividends', `${money(dividends)} ${curCode}`) +
+                row('Total result', `${money(profit + dividends)} ${curCode}`, sign(profit + dividends));
+            tickerCard.classList.remove('hidden');
+            const w = tickerCard.offsetWidth, h = tickerCard.offsetHeight;
+            tickerCard.style.left = `${Math.max(8, Math.min(e.clientX + 14, window.innerWidth - w - 8))}px`;
+            tickerCard.style.top = `${e.clientY + 14 + h > window.innerHeight ? Math.max(8, e.clientY - h - 14) : e.clientY + 14}px`;
+        }
+
+        donut.addEventListener('mousemove', showDonutCard);
+        donut.addEventListener('mouseleave', () => { donut.style.cursor = ''; hideTickerCard(); });
         async function checkCoverage() {
             const status = document.getElementById('coverage-status');
             const results = document.getElementById('coverage-results');

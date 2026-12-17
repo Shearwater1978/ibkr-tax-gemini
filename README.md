@@ -227,8 +227,11 @@ It needs only Python and the `.env` from the installation steps.
     and the current view stays open (errors switch to the Workspace view).
     The **currency** selector next to it shows amounts in PLN, USD or EUR at
     the NBP rate of the year's last day (display only; reports stay in PLN).
-    Click any ticker to open its sales, dividends and open lots in a new tab
-    (in the desktop GUI: in the same window),
+    The **Tickers** tile counts the tickers with sales or dividends in the year.
+    Hover a slice of the Dashboard chart to see which ticker it is (the grey
+    slice groups the rest). When the ticker table has more rows, a **↓ N more**
+    button at its bottom scrolls it. Click any ticker to open its sales, dividends and open lots
+    in a new tab (in the desktop GUI: in the same window),
     or hover it for a short summary.
 
 Stop the backend with `Ctrl+C`. The backend only accepts requests from

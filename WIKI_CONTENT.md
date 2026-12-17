@@ -266,6 +266,10 @@ CLI. It uses a single window: a click on a ticker shows the ticker page in
 place with the top bar still available, and **← Back**, the **Tax Architect**
 link or `Esc` returns to the previous view
 (in a browser the ticker page opens in a new tab).
+The **Tickers** tile counts the tickers with sales or dividends in the year.
+Hovering a slice of the Dashboard chart names its ticker (the grey slice groups
+the rest); when the ticker table has more rows, a **↓ N more** button at its
+bottom scrolls it.
 
 On start the dashboard shows the stored results of the latest year at once and
 then imports `data/` in the background; it refreshes only if the import added
