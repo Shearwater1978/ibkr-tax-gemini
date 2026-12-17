@@ -7,6 +7,10 @@
 ![Security](https://img.shields.io/badge/Security-SQLCipher%20AES--256-red)
 ![Version](https://img.shields.io/badge/Release-v2.2.0-orange)
 
+![Demo: import with Docker, then the portal and the PDF report on the sample statements](docs/demo.gif)
+
+*The portal on the fictional [sample statements](sample_statements/). Shown in a light style; the portal itself currently has a dark theme.*
+
 ## 🚀 Key Features
 
 * **Privacy First:** All financial data is stored in a local **SQLCipher (AES-256)** encrypted database.
@@ -301,6 +305,7 @@ is installed into your Python or Node setup. You need Docker with Compose v2;
 | `make dedupe` | `docker compose run --rm app python tools/dedupe_transactions.py` | List duplicate records |
 | `make dedupe-apply` | `docker compose run --rm app python tools/dedupe_transactions.py --apply` | Delete those duplicates |
 | `make shell` | `docker compose run --rm app bash` | Shell in the container |
+| `make demo` | `cd gui && npm run demo` | Record `docs/demo.gif` from the sample statements (needs Docker, ffmpeg and Node; run it before merging UI changes) |
 
 How it works and what to know:
 

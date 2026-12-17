@@ -11,7 +11,7 @@ RUN := $(COMPOSE) run --rm app
 DIRS := "$${DATA_DIR:-./data}" "$${DB_DIR:-./db}" "$${OUTPUT_DIR:-./output}"
 
 .DEFAULT_GOAL := help
-.PHONY: help build dirs up down logs import report coverage dedupe dedupe-apply shell
+.PHONY: help build dirs up down logs import report coverage dedupe dedupe-apply shell demo
 
 help: ## Show the available targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  make %-14s %s\n", $$1, $$2}'
@@ -34,6 +34,9 @@ logs: ## Follow the portal logs
 
 import: dirs ## Import the CSV statements from data/
 	$(RUN) python main.py --import-data
+
+demo: ## Record docs/demo.gif from the sample statements (needs Docker, ffmpeg, Node)
+	cd gui && { test -d node_modules || npm install --no-audit --no-fund; } && npm run demo
 
 report: dirs ## Write Excel and PDF reports: make report YEAR=2025
 	@test -n "$(YEAR)" || { echo "Usage: make report YEAR=2025"; exit 2; }

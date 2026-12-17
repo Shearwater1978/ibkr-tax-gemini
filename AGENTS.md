@@ -60,6 +60,7 @@ pytest -v
 ```
 - Add or update tests for any behavior change (`tests/`). Tests must not use real credentials, the real DB, or live network (mock NBP/IBKR).
 - Docs-only changes need no test run.
+- UI changes (`gui/ui/`, `gui/*.js`): re-record the README demo with `make demo` (Docker, ffmpeg, Node; synthetic sample statements only) and commit the new `docs/demo.gif` (kept under 5 MB).
 
 ## 6. Spec-driven workflow (OpenSpec)
 - Non-trivial features/behavior changes go through OpenSpec (`openspec/`, schema `spec-driven`) using the skills in `.github/skills/` (`openspec-propose`, `-apply-change`, `-update-change`, `-sync-specs`, `-archive-change`, `-explore`).
