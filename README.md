@@ -42,6 +42,25 @@
     DATABASE_PATH=db/ibkr_history.db.enc
     ```
 
+## 🧪 Try it with sample statements
+
+No IBKR reports at hand? [`sample_statements/`](sample_statements/) holds
+fictional Activity Statements for the last three years: a `Demo User` account
+with 25 real instruments (dividend and growth stocks, equity and bond ETFs, in
+USD and EUR), invented prices, 10–12 trades a month, dividends with withholding
+tax and a stock split. Nothing in them comes from a real account.
+
+```bash
+cp sample_statements/*.csv data/
+python main.py --import-data     # or, with Docker: make import
+```
+
+Then calculate a year or open the dashboard or portal as described below. Use
+a separate `DATABASE_PATH` if this checkout already holds your own data, and
+remove the sample files from `data/` before importing real statements. The
+samples are produced by `tools/generate_sample_statements.py`; see
+[sample_statements/README.md](sample_statements/README.md) to regenerate them.
+
 ## 🏃 Usage
 
 The `main.py` script is now the single entry point for all operations.

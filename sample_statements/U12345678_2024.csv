@@ -1,0 +1,395 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,BrokerName,Interactive Brokers Central Europe Zrt.
+Statement,Data,Title,Activity Statement
+Statement,Data,Period,"January 1, 2024 - December 31, 2024"
+Statement,Data,WhenGenerated,"2025-01-01, 10:00:00 EST"
+Account Information,Header,Field Name,Field Value
+Account Information,Data,Name,Demo User
+Account Information,Data,Account,U12345678
+Account Information,Data,Account Type,Individual
+Account Information,Data,Customer Type,Individual
+Account Information,Data,Account Capabilities,Cash
+Account Information,Data,Base Currency,USD
+Net Asset Value,Header,Asset Class,Prior Total,Current Long,Current Short,Current Total,Change
+Net Asset Value,Data,Cash,0.00,6176.24,0,6176.24,6176.24
+Net Asset Value,Data,Stock,0.00,60289.22,0,60289.22,60289.22
+Net Asset Value,Data,Total,0.00,66465.46,0,66465.46,66465.46
+Open Positions,Header,DataDiscriminator,Asset Category,Currency,Symbol,Quantity,Mult,Cost Price,Cost Basis,Close Price,Value,Unrealized P/L,Code
+Open Positions,Data,Summary,Stocks,USD,KO,65,1,61.64,4006.70,64.13,4168.45,161.75,
+Open Positions,Data,Summary,Stocks,USD,PEP,11,1,203.47,2238.18,229.42,2523.62,285.44,
+Open Positions,Data,Summary,Stocks,USD,JNJ,22,1,159.68,3512.95,167.05,3675.10,162.15,
+Open Positions,Data,Summary,Stocks,USD,PG,6,1,122.83,736.96,128.79,772.74,35.78,
+Open Positions,Data,Summary,Stocks,USD,O,9,1,69.58,626.23,69.09,621.81,-4.42,
+Open Positions,Data,Summary,Stocks,USD,MO,18,1,41.25,742.42,44.74,805.32,62.90,
+Open Positions,Data,Summary,Stocks,USD,VZ,76,1,41.52,3155.58,41.98,3190.48,34.90,
+Open Positions,Data,Summary,Stocks,USD,XOM,34,1,80.72,2744.61,92.36,3140.24,395.63,
+Open Positions,Data,Summary,Stocks,USD,ABBV,11,1,152.96,1682.61,141.43,1555.73,-126.88,
+Open Positions,Data,Summary,Stocks,USD,AAPL,23,1,214.60,4935.86,222.10,5108.30,172.44,
+Open Positions,Data,Summary,Stocks,USD,MSFT,8,1,446.09,3568.74,441.00,3528.00,-40.74,
+Open Positions,Data,Summary,Stocks,USD,NVDA,96,1,42.61,4090.74,75.33,7231.68,3140.94,
+Open Positions,Data,Summary,Stocks,USD,AMZN,19,1,103.64,1969.07,91.19,1732.61,-236.46,
+Open Positions,Data,Summary,Stocks,USD,GOOGL,19,1,124.13,2358.53,142.88,2714.72,356.19,
+Open Positions,Data,Summary,Stocks,USD,META,7,1,334.70,2342.93,311.02,2177.14,-165.79,
+Open Positions,Data,Summary,Stocks,USD,TSLA,19,1,177.80,3378.29,139.35,2647.65,-730.64,
+Open Positions,Data,Summary,Stocks,USD,AMD,28,1,108.32,3032.97,96.27,2695.56,-337.41,
+Open Positions,Data,Summary,Stocks,USD,VOO,1,1,394.89,394.89,419.29,419.29,24.40,
+Open Positions,Data,Summary,Stocks,USD,SCHD,29,1,76.62,2221.97,76.59,2221.11,-0.86,
+Open Positions,Data,Summary,Stocks,USD,QQQ,4,1,386.62,1546.49,349.84,1399.36,-147.13,
+Open Positions,Data,Summary,Stocks,EUR,VWRL,15,1,101.47,1522.12,99.82,1497.30,-24.82,
+Open Positions,Data,Summary,Stocks,USD,BND,10,1,73.07,730.71,74.78,747.80,17.09,
+Open Positions,Data,Summary,Stocks,USD,TLT,20,1,89.49,1789.73,83.69,1673.80,-115.93,
+Open Positions,Data,Summary,Stocks,USD,IEF,16,1,102.24,1635.79,102.96,1647.36,11.57,
+Open Positions,Data,Summary,Stocks,EUR,IEGA,20,1,108.88,2177.63,105.29,2105.80,-71.83,
+Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,Date/Time,Quantity,T. Price,C. Price,Proceeds,Comm/Fee,Basis,Realized P/L,MTM P/L,Code
+Trades,Data,Order,Stocks,USD,NVDA,"2024-01-04, 13:58:00",3,446.64,446.64,-1339.92,-1.00,1340.92,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AAPL,"2024-01-10, 12:58:00",3,184.92,184.92,-554.76,-1.00,555.76,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TSLA,"2024-01-15, 09:35:00",2,227.82,227.82,-455.64,-1.00,456.64,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AAPL,"2024-01-18, 09:49:00",-1,187.51,187.51,187.51,-1.00,-185.25,1.26,0.00,C
+Trades,Data,Order,Stocks,USD,TSLA,"2024-01-23, 13:36:00",-1,242.15,242.15,242.15,-1.00,-228.32,12.83,0.00,C
+Trades,Data,Order,Stocks,USD,AAPL,"2024-01-23, 10:18:00",2,188.42,188.42,-376.84,-1.00,377.84,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,NVDA,"2024-01-24, 13:20:00",1,408.74,408.74,-408.74,-1.00,409.74,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VOO,"2024-01-26, 09:59:00",1,441.84,441.84,-441.84,-1.00,442.84,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PEP,"2024-01-26, 14:04:00",2,174.63,174.63,-349.26,-1.00,350.26,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AAPL,"2024-01-29, 13:45:00",4,193.47,193.47,-773.88,-1.00,774.88,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,O,"2024-02-01, 09:53:00",21,58.21,58.21,-1222.41,-1.00,1223.41,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,KO,"2024-02-05, 15:36:00",8,59.79,59.79,-478.32,-1.00,479.32,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,NVDA,"2024-02-06, 12:37:00",2,349.59,349.59,-699.18,-1.00,700.18,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PEP,"2024-02-06, 15:35:00",-1,176.69,176.69,176.69,-1.00,-175.13,0.56,0.00,C
+Trades,Data,Order,Stocks,USD,VOO,"2024-02-12, 15:08:00",2,437.98,437.98,-875.96,-1.00,876.96,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,NVDA,"2024-02-14, 12:41:00",1,374.58,374.58,-374.58,-1.00,375.58,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VOO,"2024-02-21, 11:02:00",-1,417.27,417.27,417.27,-1.00,-442.84,-26.57,0.00,C
+Trades,Data,Order,Stocks,USD,PEP,"2024-02-21, 12:44:00",-1,179.02,179.02,179.02,-1.00,-175.13,2.89,0.00,C
+Trades,Data,Order,Stocks,USD,BND,"2024-02-22, 09:36:00",8,72.62,72.62,-580.96,-1.00,581.96,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,IEF,"2024-02-26, 15:33:00",12,99.62,99.62,-1195.44,-1.00,1196.44,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,BND,"2024-02-27, 11:32:00",-2,72.62,72.62,145.24,-1.00,-145.49,-1.25,0.00,C
+Trades,Data,Order,Stocks,USD,KO,"2024-02-28, 12:06:00",-4,57.37,57.37,229.48,-1.00,-239.66,-11.18,0.00,C
+Trades,Data,Order,Stocks,USD,MSFT,"2024-03-11, 11:24:00",2,399.91,399.91,-799.82,-1.00,800.82,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AAPL,"2024-03-13, 15:26:00",2,196.78,196.78,-393.56,-1.00,394.56,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,JNJ,"2024-03-15, 09:49:00",7,155.53,155.53,-1088.71,-1.00,1089.71,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,IEGA,"2024-03-18, 11:24:00",9,110.75,110.75,-996.75,-1.25,998.00,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VZ,"2024-03-18, 09:48:00",17,37.88,37.88,-643.96,-1.00,644.96,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PEP,"2024-03-19, 14:39:00",2,185.50,185.50,-371.00,-1.00,372.00,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,GOOGL,"2024-03-19, 14:35:00",6,121.98,121.98,-731.88,-1.00,732.88,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,KO,"2024-03-22, 12:52:00",7,57.87,57.87,-405.09,-1.00,406.09,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,BND,"2024-03-25, 12:08:00",-3,72.43,72.43,217.29,-1.00,-218.24,-1.95,0.00,C
+Trades,Data,Order,Stocks,USD,ABBV,"2024-03-29, 11:41:00",4,146.02,146.02,-584.08,-1.00,585.08,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,XOM,"2024-04-03, 15:03:00",12,87.84,87.84,-1054.08,-1.00,1055.08,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,O,"2024-04-05, 10:14:00",-7,57.86,57.86,405.02,-1.00,-407.80,-3.78,0.00,C
+Trades,Data,Order,Stocks,USD,AAPL,"2024-04-12, 11:30:00",4,204.90,204.90,-819.60,-1.00,820.60,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,BND,"2024-04-12, 10:20:00",-1,73.23,73.23,73.23,-1.00,-72.75,-0.52,0.00,C
+Trades,Data,Order,Stocks,EUR,IEGA,"2024-04-15, 11:28:00",4,108.86,108.86,-435.44,-1.25,436.69,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PEP,"2024-04-19, 13:09:00",3,195.46,195.46,-586.38,-1.00,587.38,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,XOM,"2024-04-24, 14:28:00",-4,79.36,79.36,317.44,-1.00,-351.69,-35.25,0.00,C
+Trades,Data,Order,Stocks,USD,TSLA,"2024-04-24, 14:19:00",-1,153.46,153.46,153.46,-1.00,-228.32,-75.86,0.00,C
+Trades,Data,Order,Stocks,USD,PG,"2024-04-25, 11:21:00",5,132.11,132.11,-660.55,-1.00,661.55,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,VWRL,"2024-04-29, 12:34:00",5,106.87,106.87,-534.35,-1.25,535.60,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,MSFT,"2024-05-01, 11:21:00",2,429.20,429.20,-858.40,-1.00,859.40,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,GOOGL,"2024-05-03, 11:36:00",7,124.19,124.19,-869.33,-1.00,870.33,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,KO,"2024-05-16, 14:43:00",14,58.63,58.63,-820.82,-1.00,821.82,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AAPL,"2024-05-16, 11:03:00",-3,221.80,221.80,665.40,-1.00,-559.43,104.97,0.00,C
+Trades,Data,Order,Stocks,USD,BND,"2024-05-17, 09:52:00",-1,72.99,72.99,72.99,-1.00,-72.75,-0.76,0.00,C
+Trades,Data,Order,Stocks,USD,PEP,"2024-05-20, 11:42:00",-1,187.50,187.50,187.50,-1.00,-186.00,0.50,0.00,C
+Trades,Data,Order,Stocks,USD,JNJ,"2024-05-21, 13:29:00",-2,162.01,162.01,324.02,-1.00,-311.35,11.67,0.00,C
+Trades,Data,Order,Stocks,USD,XOM,"2024-05-22, 15:46:00",-2,88.39,88.39,176.78,-1.00,-175.85,-0.07,0.00,C
+Trades,Data,Order,Stocks,USD,MO,"2024-05-24, 13:50:00",18,41.19,41.19,-741.42,-1.00,742.42,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,GOOGL,"2024-05-27, 14:32:00",6,125.72,125.72,-754.32,-1.00,755.32,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,NVDA,"2024-05-31, 12:44:00",1,390.88,390.88,-390.88,-1.00,391.88,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMD,"2024-06-13, 10:21:00",11,126.05,126.05,-1386.55,-1.00,1387.55,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,MSFT,"2024-06-19, 15:52:00",1,541.37,541.37,-541.37,-1.00,542.37,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,SCHD,"2024-06-20, 15:54:00",12,74.65,74.65,-895.80,-1.00,896.80,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PEP,"2024-06-20, 12:19:00",5,204.52,204.52,-1022.60,-1.00,1023.60,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMZN,"2024-06-24, 10:09:00",11,107.53,107.53,-1182.83,-1.00,1183.83,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,VWRL,"2024-06-24, 10:47:00",5,101.06,101.06,-505.30,-1.25,506.55,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMD,"2024-06-25, 15:53:00",9,126.71,126.71,-1140.39,-1.00,1141.39,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,BND,"2024-06-25, 13:04:00",14,73.00,73.00,-1022.00,-1.00,1023.00,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,JNJ,"2024-06-27, 11:42:00",2,161.93,161.93,-323.86,-1.00,324.86,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMD,"2024-06-28, 12:26:00",6,120.58,120.58,-723.48,-1.00,724.48,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TLT,"2024-07-01, 11:40:00",11,91.59,91.59,-1007.49,-1.00,1008.49,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AAPL,"2024-07-02, 12:13:00",3,221.51,221.51,-664.53,-1.00,665.53,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMD,"2024-07-04, 11:48:00",10,116.08,116.08,-1160.80,-1.00,1161.80,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TSLA,"2024-07-05, 12:57:00",6,171.12,171.12,-1026.72,-1.00,1027.72,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMD,"2024-07-10, 14:56:00",-13,126.21,126.21,1640.73,-1.00,-1641.19,-1.46,0.00,C
+Trades,Data,Order,Stocks,USD,NVDA,"2024-07-23, 12:09:00",28,43.27,43.27,-1211.56,-1.00,1212.56,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,NVDA,"2024-07-23, 12:45:00",-29,43.27,43.27,1254.83,-1.00,-1296.22,-42.39,0.00,C
+Trades,Data,Order,Stocks,USD,ABBV,"2024-07-25, 11:58:00",-1,139.08,139.08,139.08,-1.00,-146.27,-8.19,0.00,C
+Trades,Data,Order,Stocks,USD,TLT,"2024-07-26, 11:39:00",-2,91.16,91.16,182.32,-1.00,-183.36,-2.04,0.00,C
+Trades,Data,Order,Stocks,USD,IEF,"2024-07-30, 09:58:00",-4,102.23,102.23,408.92,-1.00,-398.81,9.11,0.00,C
+Trades,Data,Order,Stocks,USD,ABBV,"2024-07-31, 15:50:00",-1,138.23,138.23,138.23,-1.00,-146.27,-9.04,0.00,C
+Trades,Data,Order,Stocks,USD,AMD,"2024-07-31, 10:20:00",-6,114.57,114.57,687.42,-1.00,-760.93,-74.51,0.00,C
+Trades,Data,Order,Stocks,USD,XOM,"2024-08-06, 14:09:00",17,74.40,74.40,-1264.80,-1.00,1265.80,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,JNJ,"2024-08-07, 15:04:00",8,166.85,166.85,-1334.80,-1.00,1335.80,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,VWRL,"2024-08-12, 15:41:00",-3,95.63,95.63,286.89,-1.25,-321.36,-35.72,0.00,C
+Trades,Data,Order,Stocks,USD,VOO,"2024-08-13, 10:35:00",-1,405.21,405.21,405.21,-1.00,-438.48,-34.27,0.00,C
+Trades,Data,Order,Stocks,USD,KO,"2024-08-21, 13:07:00",18,57.58,57.58,-1036.44,-1.00,1037.44,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,QQQ,"2024-08-22, 10:17:00",3,398.59,398.59,-1195.77,-1.00,1196.77,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VOO,"2024-08-22, 12:59:00",2,394.39,394.39,-788.78,-1.00,789.78,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,IEF,"2024-08-22, 15:24:00",4,102.55,102.55,-410.20,-1.00,411.20,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,SCHD,"2024-08-26, 13:14:00",13,78.77,78.77,-1024.01,-1.00,1025.01,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,XOM,"2024-08-29, 13:32:00",5,85.01,85.01,-425.05,-1.00,426.05,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,VWRL,"2024-08-30, 11:09:00",8,100.01,100.01,-800.08,-1.25,801.33,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TSLA,"2024-09-02, 10:44:00",8,179.44,179.44,-1435.52,-1.00,1436.52,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMZN,"2024-09-10, 14:02:00",8,98.03,98.03,-784.24,-1.00,785.24,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TLT,"2024-09-12, 11:29:00",11,87.60,87.60,-963.60,-1.00,964.60,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VOO,"2024-09-13, 15:12:00",-1,377.69,377.69,377.69,-1.00,-438.48,-61.79,0.00,C
+Trades,Data,Order,Stocks,USD,TSLA,"2024-09-13, 12:09:00",5,182.61,182.61,-913.05,-1.00,914.05,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,XOM,"2024-09-18, 14:06:00",6,87.37,87.37,-524.22,-1.00,525.22,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,IEGA,"2024-09-18, 10:21:00",-4,107.11,107.11,428.44,-1.25,-443.56,-16.37,0.00,C
+Trades,Data,Order,Stocks,USD,AMD,"2024-09-19, 13:56:00",6,100.87,100.87,-605.22,-1.00,606.22,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,KO,"2024-09-23, 09:57:00",18,61.30,61.30,-1103.40,-1.00,1104.40,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,O,"2024-09-24, 11:41:00",-4,63.72,63.72,254.88,-1.00,-233.03,20.85,0.00,C
+Trades,Data,Order,Stocks,USD,SCHD,"2024-09-25, 13:12:00",4,74.79,74.79,-299.16,-1.00,300.16,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,IEF,"2024-09-30, 15:11:00",-6,103.93,103.93,623.58,-1.00,-598.22,24.36,0.00,C
+Trades,Data,Order,Stocks,USD,QQQ,"2024-10-07, 13:13:00",-1,406.78,406.78,406.78,-1.00,-398.92,6.86,0.00,C
+Trades,Data,Order,Stocks,USD,VZ,"2024-10-09, 13:49:00",34,42.18,42.18,-1434.12,-1.00,1435.12,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,META,"2024-10-11, 10:36:00",3,332.48,332.48,-997.44,-1.00,998.44,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VZ,"2024-10-16, 14:51:00",25,42.98,42.98,-1074.50,-1.00,1075.50,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,IEF,"2024-10-21, 09:52:00",6,102.27,102.27,-613.62,-1.00,614.62,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AAPL,"2024-10-22, 12:58:00",4,219.90,219.90,-879.60,-1.00,880.60,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,IEGA,"2024-10-23, 10:44:00",11,107.75,107.75,-1185.25,-1.25,1186.50,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,BND,"2024-10-28, 13:09:00",-5,73.36,73.36,366.80,-1.00,-365.03,0.77,0.00,C
+Trades,Data,Order,Stocks,USD,NVDA,"2024-10-29, 14:26:00",9,52.42,52.42,-471.78,-1.00,472.78,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PG,"2024-10-31, 10:10:00",5,120.73,120.73,-603.65,-1.00,604.65,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,O,"2024-11-04, 13:13:00",9,69.47,69.47,-625.23,-1.00,626.23,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,META,"2024-11-06, 12:52:00",3,332.19,332.19,-996.57,-1.00,997.57,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,META,"2024-11-14, 14:49:00",1,345.92,345.92,-345.92,-1.00,346.92,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,QQQ,"2024-11-15, 09:50:00",2,373.82,373.82,-747.64,-1.00,748.64,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AAPL,"2024-11-20, 13:26:00",4,243.36,243.36,-973.44,-1.00,974.44,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,IEF,"2024-11-21, 14:44:00",4,102.39,102.39,-409.56,-1.00,410.56,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,NVDA,"2024-11-21, 10:20:00",8,60.29,60.29,-482.32,-1.00,483.32,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PG,"2024-11-21, 10:04:00",-4,125.58,125.58,502.32,-1.00,-529.24,-27.92,0.00,C
+Trades,Data,Order,Stocks,USD,AMD,"2024-11-22, 12:34:00",5,82.53,82.53,-412.65,-1.00,413.65,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VOO,"2024-11-25, 15:35:00",-1,439.15,439.15,439.15,-1.00,-394.89,43.26,0.00,C
+Trades,Data,Order,Stocks,USD,ABBV,"2024-11-26, 10:14:00",3,158.95,158.95,-476.85,-1.00,477.85,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,MSFT,"2024-12-04, 15:09:00",3,440.03,440.03,-1320.09,-1.00,1321.09,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,JNJ,"2024-12-05, 12:04:00",6,151.84,151.84,-911.04,-1.00,912.04,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,ABBV,"2024-12-09, 13:45:00",6,151.87,151.87,-911.22,-1.00,912.22,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,O,"2024-12-12, 14:33:00",-10,71.03,71.03,710.30,-1.00,-582.58,126.72,0.00,C
+Trades,Data,Order,Stocks,USD,KO,"2024-12-12, 14:59:00",-24,62.41,62.41,1497.84,-1.00,-1408.87,87.97,0.00,C
+Trades,Data,Order,Stocks,USD,MSFT,"2024-12-17, 11:31:00",1,444.47,444.47,-444.47,-1.00,445.47,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,KO,"2024-12-19, 15:07:00",15,64.62,64.62,-969.30,-1.00,970.30,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,KO,"2024-12-20, 12:27:00",13,64.22,64.22,-834.86,-1.00,835.86,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AAPL,"2024-12-23, 14:48:00",1,235.33,235.33,-235.33,-1.00,236.33,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PEP,"2024-12-23, 11:59:00",2,220.10,220.10,-440.20,-1.00,441.20,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,JNJ,"2024-12-24, 09:50:00",1,160.89,160.89,-160.89,-1.00,161.89,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,MSFT,"2024-12-30, 12:08:00",-1,451.17,451.17,451.17,-1.00,-400.41,49.76,0.00,C
+Corporate Actions,Header,Asset Category,Currency,Report Date,Date/Time,Description,Quantity,Proceeds,Value,Realized P/L,Code
+Corporate Actions,Data,Stocks,USD,2024-06-10,"2024-06-07, 20:25:00","NVDA(US67066G1040) Split 10 for 1 (NVDA, NVIDIA CORP, US67066G1040)",72,0,0,0,
+Deposits & Withdrawals,Header,Currency,Settle Date,Description,Amount
+Deposits & Withdrawals,Data,USD,2024-01-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2024-01-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2024-02-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2024-02-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2024-03-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2024-03-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2024-04-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2024-04-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2024-05-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2024-05-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2024-06-03,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2024-06-03,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2024-07-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2024-07-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2024-08-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2024-08-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2024-09-02,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2024-09-02,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2024-10-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2024-10-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2024-11-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2024-11-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2024-12-02,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2024-12-02,Electronic Fund Transfer,700.00
+Dividends,Header,Currency,Date,Description,Amount
+Dividends,Data,USD,2024-02-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),5.54
+Dividends,Data,USD,2024-02-15,AAPL(US0378331005) Cash Dividend USD 0.25 per Share (Ordinary Dividend),2.00
+Dividends,Data,USD,2024-03-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),5.54
+Dividends,Data,USD,2024-03-15,MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend),1.66
+Dividends,Data,USD,2024-03-15,NVDA(US67066G1040) Cash Dividend USD 0.04 per Share (Ordinary Dividend),0.28
+Dividends,Data,USD,2024-03-15,VOO(US9229083632) Cash Dividend USD 1.74 per Share (Ordinary Dividend),3.48
+Dividends,Data,USD,2024-03-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),1.35
+Dividends,Data,USD,2024-03-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),3.36
+Dividends,Data,USD,2024-04-15,KO(US1912161007) Cash Dividend USD 0.485 per Share (Ordinary Dividend),5.34
+Dividends,Data,USD,2024-04-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),3.70
+Dividends,Data,USD,2024-04-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),0.45
+Dividends,Data,USD,2024-04-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),3.36
+Dividends,Data,USD,2024-05-15,PG(US7427181091) Cash Dividend USD 1.0065 per Share (Ordinary Dividend),5.03
+Dividends,Data,USD,2024-05-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),3.70
+Dividends,Data,USD,2024-05-15,VZ(US92343V1044) Cash Dividend USD 0.6775 per Share (Ordinary Dividend),11.52
+Dividends,Data,USD,2024-05-15,ABBV(US00287Y1091) Cash Dividend USD 1.64 per Share (Ordinary Dividend),6.56
+Dividends,Data,USD,2024-05-15,AAPL(US0378331005) Cash Dividend USD 0.25 per Share (Ordinary Dividend),3.50
+Dividends,Data,USD,2024-05-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),0.45
+Dividends,Data,USD,2024-05-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),3.36
+Dividends,Data,USD,2024-06-17,PEP(US7134481081) Cash Dividend USD 1.355 per Share (Ordinary Dividend),5.42
+Dividends,Data,USD,2024-06-17,JNJ(US4781601046) Cash Dividend USD 1.24 per Share (Ordinary Dividend),6.20
+Dividends,Data,USD,2024-06-17,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),3.70
+Dividends,Data,USD,2024-06-17,XOM(US30231G1022) Cash Dividend USD 0.99 per Share (Ordinary Dividend),5.94
+Dividends,Data,USD,2024-06-17,MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend),3.32
+Dividends,Data,USD,2024-06-17,NVDA(US67066G1040) Cash Dividend USD 0.004 per Share (Ordinary Dividend),0.32
+Dividends,Data,USD,2024-06-17,VOO(US9229083632) Cash Dividend USD 1.74 per Share (Ordinary Dividend),3.48
+Dividends,Data,EUR,2024-06-17,VWRL(IE00B3RBWM25) Cash Dividend EUR 0.58 per Share (Ordinary Dividend),2.90
+Dividends,Data,USD,2024-06-17,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),0.23
+Dividends,Data,USD,2024-06-17,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),3.36
+Dividends,Data,USD,2024-07-15,KO(US1912161007) Cash Dividend USD 0.485 per Share (Ordinary Dividend),12.13
+Dividends,Data,USD,2024-07-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),3.70
+Dividends,Data,USD,2024-07-15,MO(US02209S1033) Cash Dividend USD 1.02 per Share (Ordinary Dividend),18.36
+Dividends,Data,USD,2024-07-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),3.38
+Dividends,Data,USD,2024-07-15,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),3.63
+Dividends,Data,USD,2024-07-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),3.36
+Dividends,Data,EUR,2024-07-15,IEGA(IE00B4WXJJ64) Cash Dividend EUR 1.05 per Share (Ordinary Dividend),13.65
+Dividends,Data,USD,2024-08-15,PG(US7427181091) Cash Dividend USD 1.0065 per Share (Ordinary Dividend),5.03
+Dividends,Data,USD,2024-08-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),3.70
+Dividends,Data,USD,2024-08-15,VZ(US92343V1044) Cash Dividend USD 0.6775 per Share (Ordinary Dividend),11.52
+Dividends,Data,USD,2024-08-15,ABBV(US00287Y1091) Cash Dividend USD 1.64 per Share (Ordinary Dividend),3.28
+Dividends,Data,USD,2024-08-15,AAPL(US0378331005) Cash Dividend USD 0.25 per Share (Ordinary Dividend),3.50
+Dividends,Data,USD,2024-08-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),3.38
+Dividends,Data,USD,2024-08-15,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),2.97
+Dividends,Data,USD,2024-08-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),2.24
+Dividends,Data,USD,2024-09-16,PEP(US7134481081) Cash Dividend USD 1.355 per Share (Ordinary Dividend),12.20
+Dividends,Data,USD,2024-09-16,JNJ(US4781601046) Cash Dividend USD 1.24 per Share (Ordinary Dividend),18.60
+Dividends,Data,USD,2024-09-16,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),3.70
+Dividends,Data,USD,2024-09-16,XOM(US30231G1022) Cash Dividend USD 0.99 per Share (Ordinary Dividend),27.72
+Dividends,Data,USD,2024-09-16,MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend),4.15
+Dividends,Data,USD,2024-09-16,NVDA(US67066G1040) Cash Dividend USD 0.004 per Share (Ordinary Dividend),0.32
+Dividends,Data,USD,2024-09-16,VOO(US9229083632) Cash Dividend USD 1.74 per Share (Ordinary Dividend),3.48
+Dividends,Data,USD,2024-09-16,SCHD(US8085247976) Cash Dividend USD 0.66 per Share (Ordinary Dividend),16.50
+Dividends,Data,USD,2024-09-16,QQQ(US46090E1038) Cash Dividend USD 0.72 per Share (Ordinary Dividend),2.16
+Dividends,Data,EUR,2024-09-16,VWRL(IE00B3RBWM25) Cash Dividend EUR 0.58 per Share (Ordinary Dividend),8.70
+Dividends,Data,USD,2024-09-16,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),3.38
+Dividends,Data,USD,2024-09-16,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),6.60
+Dividends,Data,USD,2024-09-16,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),3.36
+Dividends,Data,USD,2024-10-15,KO(US1912161007) Cash Dividend USD 0.485 per Share (Ordinary Dividend),29.59
+Dividends,Data,USD,2024-10-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),2.64
+Dividends,Data,USD,2024-10-15,MO(US02209S1033) Cash Dividend USD 1.02 per Share (Ordinary Dividend),18.36
+Dividends,Data,USD,2024-10-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),3.38
+Dividends,Data,USD,2024-10-15,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),6.60
+Dividends,Data,USD,2024-10-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),1.68
+Dividends,Data,USD,2024-11-15,PG(US7427181091) Cash Dividend USD 1.0065 per Share (Ordinary Dividend),10.07
+Dividends,Data,USD,2024-11-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),5.02
+Dividends,Data,USD,2024-11-15,VZ(US92343V1044) Cash Dividend USD 0.6775 per Share (Ordinary Dividend),51.49
+Dividends,Data,USD,2024-11-15,ABBV(US00287Y1091) Cash Dividend USD 1.64 per Share (Ordinary Dividend),3.28
+Dividends,Data,USD,2024-11-15,AAPL(US0378331005) Cash Dividend USD 0.25 per Share (Ordinary Dividend),4.50
+Dividends,Data,USD,2024-11-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),2.25
+Dividends,Data,USD,2024-11-15,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),6.60
+Dividends,Data,USD,2024-11-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),3.36
+Dividends,Data,USD,2024-12-16,KO(US1912161007) Cash Dividend USD 0.485 per Share (Ordinary Dividend),17.95
+Dividends,Data,USD,2024-12-16,JNJ(US4781601046) Cash Dividend USD 1.24 per Share (Ordinary Dividend),26.04
+Dividends,Data,USD,2024-12-16,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),2.38
+Dividends,Data,USD,2024-12-16,XOM(US30231G1022) Cash Dividend USD 0.99 per Share (Ordinary Dividend),33.66
+Dividends,Data,USD,2024-12-16,MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend),6.64
+Dividends,Data,USD,2024-12-16,NVDA(US67066G1040) Cash Dividend USD 0.004 per Share (Ordinary Dividend),0.38
+Dividends,Data,USD,2024-12-16,META(US30303M1027) Cash Dividend USD 0.525 per Share (Ordinary Dividend),3.68
+Dividends,Data,USD,2024-12-16,VOO(US9229083632) Cash Dividend USD 1.74 per Share (Ordinary Dividend),1.74
+Dividends,Data,USD,2024-12-16,SCHD(US8085247976) Cash Dividend USD 0.66 per Share (Ordinary Dividend),19.14
+Dividends,Data,USD,2024-12-16,QQQ(US46090E1038) Cash Dividend USD 0.72 per Share (Ordinary Dividend),2.88
+Dividends,Data,EUR,2024-12-16,VWRL(IE00B3RBWM25) Cash Dividend EUR 0.58 per Share (Ordinary Dividend),8.70
+Dividends,Data,USD,2024-12-16,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),2.25
+Dividends,Data,USD,2024-12-16,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),6.60
+Dividends,Data,USD,2024-12-16,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),4.48
+Withholding Tax,Header,Currency,Date,Description,Amount
+Withholding Tax,Data,USD,2024-02-15,O(US7561091049) US Tax Withholding,-0.83
+Withholding Tax,Data,USD,2024-02-15,AAPL(US0378331005) US Tax Withholding,-0.30
+Withholding Tax,Data,USD,2024-03-15,O(US7561091049) US Tax Withholding,-0.83
+Withholding Tax,Data,USD,2024-03-15,MSFT(US5949181045) US Tax Withholding,-0.25
+Withholding Tax,Data,USD,2024-03-15,NVDA(US67066G1040) US Tax Withholding,-0.04
+Withholding Tax,Data,USD,2024-03-15,VOO(US9229083632) US Tax Withholding,-0.52
+Withholding Tax,Data,USD,2024-03-15,BND(US9219378356) US Tax Withholding,-0.20
+Withholding Tax,Data,USD,2024-03-15,IEF(US4642874402) US Tax Withholding,-0.50
+Withholding Tax,Data,USD,2024-04-15,KO(US1912161007) US Tax Withholding,-0.80
+Withholding Tax,Data,USD,2024-04-15,O(US7561091049) US Tax Withholding,-0.56
+Withholding Tax,Data,USD,2024-04-15,BND(US9219378356) US Tax Withholding,-0.07
+Withholding Tax,Data,USD,2024-04-15,IEF(US4642874402) US Tax Withholding,-0.50
+Withholding Tax,Data,USD,2024-05-15,PG(US7427181091) US Tax Withholding,-0.75
+Withholding Tax,Data,USD,2024-05-15,O(US7561091049) US Tax Withholding,-0.56
+Withholding Tax,Data,USD,2024-05-15,VZ(US92343V1044) US Tax Withholding,-1.73
+Withholding Tax,Data,USD,2024-05-15,ABBV(US00287Y1091) US Tax Withholding,-0.98
+Withholding Tax,Data,USD,2024-05-15,AAPL(US0378331005) US Tax Withholding,-0.53
+Withholding Tax,Data,USD,2024-05-15,BND(US9219378356) US Tax Withholding,-0.07
+Withholding Tax,Data,USD,2024-05-15,IEF(US4642874402) US Tax Withholding,-0.50
+Withholding Tax,Data,USD,2024-06-17,PEP(US7134481081) US Tax Withholding,-0.81
+Withholding Tax,Data,USD,2024-06-17,JNJ(US4781601046) US Tax Withholding,-0.93
+Withholding Tax,Data,USD,2024-06-17,O(US7561091049) US Tax Withholding,-0.56
+Withholding Tax,Data,USD,2024-06-17,XOM(US30231G1022) US Tax Withholding,-0.89
+Withholding Tax,Data,USD,2024-06-17,MSFT(US5949181045) US Tax Withholding,-0.50
+Withholding Tax,Data,USD,2024-06-17,NVDA(US67066G1040) US Tax Withholding,-0.05
+Withholding Tax,Data,USD,2024-06-17,VOO(US9229083632) US Tax Withholding,-0.52
+Withholding Tax,Data,USD,2024-06-17,BND(US9219378356) US Tax Withholding,-0.03
+Withholding Tax,Data,USD,2024-06-17,IEF(US4642874402) US Tax Withholding,-0.50
+Withholding Tax,Data,USD,2024-07-15,KO(US1912161007) US Tax Withholding,-1.82
+Withholding Tax,Data,USD,2024-07-15,O(US7561091049) US Tax Withholding,-0.56
+Withholding Tax,Data,USD,2024-07-15,MO(US02209S1033) US Tax Withholding,-2.75
+Withholding Tax,Data,USD,2024-07-15,BND(US9219378356) US Tax Withholding,-0.51
+Withholding Tax,Data,USD,2024-07-15,TLT(US4642874329) US Tax Withholding,-0.54
+Withholding Tax,Data,USD,2024-07-15,IEF(US4642874402) US Tax Withholding,-0.50
+Withholding Tax,Data,USD,2024-08-15,PG(US7427181091) US Tax Withholding,-0.75
+Withholding Tax,Data,USD,2024-08-15,O(US7561091049) US Tax Withholding,-0.56
+Withholding Tax,Data,USD,2024-08-15,VZ(US92343V1044) US Tax Withholding,-1.73
+Withholding Tax,Data,USD,2024-08-15,ABBV(US00287Y1091) US Tax Withholding,-0.49
+Withholding Tax,Data,USD,2024-08-15,AAPL(US0378331005) US Tax Withholding,-0.53
+Withholding Tax,Data,USD,2024-08-15,BND(US9219378356) US Tax Withholding,-0.51
+Withholding Tax,Data,USD,2024-08-15,TLT(US4642874329) US Tax Withholding,-0.45
+Withholding Tax,Data,USD,2024-08-15,IEF(US4642874402) US Tax Withholding,-0.34
+Withholding Tax,Data,USD,2024-09-16,PEP(US7134481081) US Tax Withholding,-1.83
+Withholding Tax,Data,USD,2024-09-16,JNJ(US4781601046) US Tax Withholding,-2.79
+Withholding Tax,Data,USD,2024-09-16,O(US7561091049) US Tax Withholding,-0.56
+Withholding Tax,Data,USD,2024-09-16,XOM(US30231G1022) US Tax Withholding,-4.16
+Withholding Tax,Data,USD,2024-09-16,MSFT(US5949181045) US Tax Withholding,-0.62
+Withholding Tax,Data,USD,2024-09-16,NVDA(US67066G1040) US Tax Withholding,-0.05
+Withholding Tax,Data,USD,2024-09-16,VOO(US9229083632) US Tax Withholding,-0.52
+Withholding Tax,Data,USD,2024-09-16,SCHD(US8085247976) US Tax Withholding,-2.48
+Withholding Tax,Data,USD,2024-09-16,QQQ(US46090E1038) US Tax Withholding,-0.32
+Withholding Tax,Data,USD,2024-09-16,BND(US9219378356) US Tax Withholding,-0.51
+Withholding Tax,Data,USD,2024-09-16,TLT(US4642874329) US Tax Withholding,-0.99
+Withholding Tax,Data,USD,2024-09-16,IEF(US4642874402) US Tax Withholding,-0.50
+Withholding Tax,Data,USD,2024-10-15,KO(US1912161007) US Tax Withholding,-4.44
+Withholding Tax,Data,USD,2024-10-15,O(US7561091049) US Tax Withholding,-0.40
+Withholding Tax,Data,USD,2024-10-15,MO(US02209S1033) US Tax Withholding,-2.75
+Withholding Tax,Data,USD,2024-10-15,BND(US9219378356) US Tax Withholding,-0.51
+Withholding Tax,Data,USD,2024-10-15,TLT(US4642874329) US Tax Withholding,-0.99
+Withholding Tax,Data,USD,2024-10-15,IEF(US4642874402) US Tax Withholding,-0.25
+Withholding Tax,Data,USD,2024-11-15,PG(US7427181091) US Tax Withholding,-1.51
+Withholding Tax,Data,USD,2024-11-15,O(US7561091049) US Tax Withholding,-0.75
+Withholding Tax,Data,USD,2024-11-15,VZ(US92343V1044) US Tax Withholding,-7.72
+Withholding Tax,Data,USD,2024-11-15,ABBV(US00287Y1091) US Tax Withholding,-0.49
+Withholding Tax,Data,USD,2024-11-15,AAPL(US0378331005) US Tax Withholding,-0.68
+Withholding Tax,Data,USD,2024-11-15,BND(US9219378356) US Tax Withholding,-0.34
+Withholding Tax,Data,USD,2024-11-15,TLT(US4642874329) US Tax Withholding,-0.99
+Withholding Tax,Data,USD,2024-11-15,IEF(US4642874402) US Tax Withholding,-0.50
+Withholding Tax,Data,USD,2024-12-16,KO(US1912161007) US Tax Withholding,-2.69
+Withholding Tax,Data,USD,2024-12-16,JNJ(US4781601046) US Tax Withholding,-3.91
+Withholding Tax,Data,USD,2024-12-16,O(US7561091049) US Tax Withholding,-0.36
+Withholding Tax,Data,USD,2024-12-16,XOM(US30231G1022) US Tax Withholding,-5.05
+Withholding Tax,Data,USD,2024-12-16,MSFT(US5949181045) US Tax Withholding,-1.00
+Withholding Tax,Data,USD,2024-12-16,NVDA(US67066G1040) US Tax Withholding,-0.06
+Withholding Tax,Data,USD,2024-12-16,META(US30303M1027) US Tax Withholding,-0.55
+Withholding Tax,Data,USD,2024-12-16,VOO(US9229083632) US Tax Withholding,-0.26
+Withholding Tax,Data,USD,2024-12-16,SCHD(US8085247976) US Tax Withholding,-2.87
+Withholding Tax,Data,USD,2024-12-16,QQQ(US46090E1038) US Tax Withholding,-0.43
+Withholding Tax,Data,USD,2024-12-16,BND(US9219378356) US Tax Withholding,-0.34
+Withholding Tax,Data,USD,2024-12-16,TLT(US4642874329) US Tax Withholding,-0.99
+Withholding Tax,Data,USD,2024-12-16,IEF(US4642874402) US Tax Withholding,-0.67
+Financial Instrument Information,Header,Asset Category,Symbol,Description,Conid,Security ID,Underlying,Listing Exch,Multiplier,Type,Code
+Financial Instrument Information,Data,Stocks,KO,COCA-COLA CO/THE,4100000,US1912161007,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,PEP,PEPSICO INC,4107919,US7134481081,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,JNJ,JOHNSON & JOHNSON,4115838,US4781601046,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,PG,PROCTER & GAMBLE CO/THE,4123757,US7427181091,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,O,REALTY INCOME CORP,4131676,US7561091049,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,MO,ALTRIA GROUP INC,4139595,US02209S1033,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,VZ,VERIZON COMMUNICATIONS INC,4147514,US92343V1044,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,XOM,EXXON MOBIL CORP,4155433,US30231G1022,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,ABBV,ABBVIE INC,4163352,US00287Y1091,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,AAPL,APPLE INC,265598,US0378331005,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,MSFT,MICROSOFT CORP,4179190,US5949181045,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,NVDA,NVIDIA CORP,4187109,US67066G1040,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,AMZN,AMAZON.COM INC,4195028,US0231351067,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,GOOGL,ALPHABET INC-CL A,4202947,US02079K3059,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,META,META PLATFORMS INC-CLASS A,4210866,US30303M1027,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,TSLA,TESLA INC,4218785,US88160R1014,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,AMD,ADVANCED MICRO DEVICES,4226704,US0079031078,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,VOO,VANGUARD S&P 500 ETF,4234623,US9229083632,,ARCA,1,ETF,
+Financial Instrument Information,Data,Stocks,SCHD,SCHWAB US DIVIDEND EQUITY ETF,4242542,US8085247976,,ARCA,1,ETF,
+Financial Instrument Information,Data,Stocks,QQQ,INVESCO QQQ TRUST SERIES 1,4250461,US46090E1038,,NASDAQ,1,ETF,
+Financial Instrument Information,Data,Stocks,VWRL,VANGUARD FTSE ALL-WORLD UCITS,4258380,IE00B3RBWM25,,AEB,1,ETF,
+Financial Instrument Information,Data,Stocks,BND,VANGUARD TOTAL BOND MARKET,4266299,US9219378356,,NASDAQ,1,ETF,
+Financial Instrument Information,Data,Stocks,TLT,ISHARES 20+ YEAR TREASURY BD,4274218,US4642874329,,NASDAQ,1,ETF,
+Financial Instrument Information,Data,Stocks,IEF,ISHARES 7-10 YEAR TREASURY BD,4282137,US4642874402,,NASDAQ,1,ETF,
+Financial Instrument Information,Data,Stocks,IEGA,ISHARES CORE EUR GOVT BOND,4290056,IE00B4WXJJ64,,AEB,1,ETF,

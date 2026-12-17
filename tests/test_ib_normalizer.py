@@ -242,9 +242,7 @@ def test_real_statement_identity_is_persisted_by_import(mocker):
     mock_instance.initialize_schema = lambda: _init_schema(real_conn)
 
     statement = (
-        Path(__file__).parent.parent
-        / "example_reports_2020_2024"
-        / "U12345678_2020.csv"
+        Path(__file__).parent.parent / "sample_statements" / "U12345678_2024.csv"
     )
     parsed = parse_csv(str(statement))
     aapl_dividends = [

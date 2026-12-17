@@ -70,9 +70,7 @@ def test_extract_isin_uses_child_ticker_in_spinoff_description():
 
 def test_tracked_example_statement_supplies_identity():
     statement = (
-        Path(__file__).parent.parent
-        / "example_reports_2020_2024"
-        / "U12345678_2020.csv"
+        Path(__file__).parent.parent / "sample_statements" / "U12345678_2024.csv"
     )
     parsed = parse_csv(str(statement))
     aapl_dividend = next(
