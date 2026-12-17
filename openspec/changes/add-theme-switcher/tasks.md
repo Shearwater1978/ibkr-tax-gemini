@@ -8,7 +8,7 @@
 ## 2. Switch
 
 - [x] 2.1 Add the early `<head>` script: read `taxTheme` from `localStorage` and set `data-theme`; light when nothing valid is stored or storage throws. Verify: a fresh profile opens light; with `taxTheme=dark` the first paint is dark.
-- [ ] 2.2 Add the sun/moon button to the top bar (`aria-label`, `title`, icon of the next theme). It flips the theme and saves it; the "Other" slice uses `var(--other-slice)`, so the donut follows without a redraw. Verify: clicking switches without reload and survives a reload, both in the browser and in the desktop app (ticker page included).
+- [ ] 2.2 Add the sun/moon toggle switch to the top bar (`role="switch"`, `aria-checked`, `title`; the knob shows the active theme). It flips the theme and saves it; the "Other" slice uses `var(--other-slice)`, so the donut follows without a redraw. Verify: clicking switches without reload and survives a reload, both in the browser and in the desktop app (ticker page included).
 - [x] 2.3 Add a test in `tests/` that checks `index.html` has the light default, the dark variable block, the early theme script and the switch button. Verify: `pytest -v` passes.
 
 ## 3. Demo and docs

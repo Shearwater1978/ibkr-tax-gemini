@@ -19,7 +19,7 @@
             --success-soft: #e2f4ea; --success-soft-hover: #cdecdb; --on-accent: #ffffff; --accent-hover: #0f63b5;
             --disabled-bg: #e6e8ed; --disabled-text: #9aa0ad; --spinner-track: rgba(0,0,0,0.1);
             --shadow: rgba(16,24,40,0.12); --card-shadow: 0 1px 3px rgba(16,24,40,0.08); --card-border: var(--line);
-            --other-slice: #9ca3b4; --logo-text: #ffffff;
+            --other-slice: #9ca3b4; --logo-text: #ffffff; --switch-knob: #f5a623; --switch-track: #fff4dc; --switch-icon: #ffffff;
         }
         /* Dark theme: the original palette. */
         :root[data-theme="dark"] {
@@ -31,7 +31,7 @@
             --success-soft: #2e5b4a; --success-soft-hover: #38705b; --on-accent: #08131c; --accent-hover: #4bbcff;
             --disabled-bg: #444; --disabled-text: #888; --spinner-track: rgba(255,255,255,0.15);
             --shadow: rgba(0,0,0,0.4); --card-shadow: none; --card-border: transparent;
-            --other-slice: #5b5b73; --logo-text: inherit;
+            --other-slice: #5b5b73; --logo-text: inherit; --switch-knob: #7c5cff; --switch-track: #2a2540; --switch-icon: #ffffff;
         }
         * { box-sizing: border-box; }
         body { margin: 0; font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); }
@@ -49,8 +49,16 @@
         .menu-item { display: block; width: 100%; text-align: left; background: transparent; border: none; color: var(--muted); padding: 9px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
         .menu-item:hover, .menu-item.active { background: var(--tab-active); color: var(--text); }
         .topbar-controls { display: flex; align-items: center; gap: 8px; margin-right: 12px; }
-        .theme-btn { width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 18px; line-height: 1; cursor: pointer; }
-        .theme-btn:hover { background: var(--tab-active); }
+        /* Light/dark toggle: the knob sits on the active theme's side. */
+        .theme-switch { position: relative; flex: none; width: 72px; height: 36px; padding: 0; border-radius: 999px; border: 1px solid var(--line);
+            background: var(--switch-track); cursor: pointer; transition: background 0.25s; }
+        .theme-switch:hover { border-color: var(--switch-knob); }
+        .theme-switch:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+        .theme-switch .ico { position: absolute; top: 50%; transform: translateY(-50%); font-size: 15px; line-height: 1; color: var(--muted); }
+        .theme-switch .sun { left: 10px; } .theme-switch .moon { right: 11px; }
+        .theme-switch .knob { position: absolute; top: 3px; left: 3px; width: 28px; height: 28px; border-radius: 50%; background: var(--switch-knob);
+            color: var(--switch-icon); font-size: 15px; line-height: 28px; text-align: center; box-shadow: 0 2px 6px var(--shadow); transition: transform 0.25s, background 0.25s; }
+        :root[data-theme="dark"] .theme-switch .knob { transform: translateX(36px); }
         .pill { background: var(--accent-soft); color: var(--blue); padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; }
 
         .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
@@ -135,7 +143,7 @@
         .ticker-card .row { display: flex; justify-content: space-between; gap: 18px; margin-top: 6px; }
         .ticker-card .row span:first-child { color: var(--muted); }
         body.ticker-mode .container:not(#tickerView) { display: none; }
-        body.ticker-mode:not(.in-app) .topbar > :not(.spacer):not(.topbar-controls):not(.theme-btn), body.ticker-mode:not(.in-app) #yearSelect { display: none; }
+        body.ticker-mode:not(.in-app) .topbar > :not(.spacer):not(.topbar-controls):not(.theme-switch), body.ticker-mode:not(.in-app) #yearSelect { display: none; }
         .btn-back { background: var(--card-2); color: var(--text); margin-bottom: 16px; }
         .btn-back:hover { background: var(--line); }
         #tickerView { display: none; }
@@ -169,7 +177,9 @@
             </select>
         </div>
         <span class="pill">SQLCipher • FIFO • NBP</span>
-        <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()"></button>
+        <button class="theme-switch" id="themeBtn" type="button" role="switch" aria-label="Dark theme" aria-checked="false" onclick="toggleTheme()">
+            <span class="ico sun" aria-hidden="true">&#9728;</span><span class="ico moon" aria-hidden="true">&#9790;</span><span class="knob" id="themeKnob" aria-hidden="true"></span>
+        </button>
     </div>
 
     <div class="container">
@@ -479,11 +489,11 @@
         }
 
         function updateThemeButton() {
-            const next = currentTheme() === 'dark' ? 'light' : 'dark';
+            const dark = currentTheme() === 'dark';
             const btn = document.getElementById('themeBtn');
-            btn.textContent = next === 'dark' ? '\u263E' : '\u2600';
-            btn.title = `Switch to ${next} theme`;
-            btn.setAttribute('aria-label', btn.title);
+            document.getElementById('themeKnob').textContent = dark ? '\u263E' : '\u2600';
+            btn.setAttribute('aria-checked', String(dark));
+            btn.title = `Switch to ${dark ? 'light' : 'dark'} theme`;
         }
 
         function toggleTheme() {

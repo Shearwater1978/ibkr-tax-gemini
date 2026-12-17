@@ -362,7 +362,7 @@ async function recordPortal(rec, pdfPath, importOutput) {
   await t.js(`setCurrency('PLN'); 1`); await wait(600);
 
   // Theme switch, there and back.
-  await t.click('#themeBtn'); await wait(1600);
+  await t.click('#themeBtn'); await wait(1300);
   await t.click('#themeBtn', 200); await wait(700);
 
   // Reports.
@@ -425,7 +425,7 @@ function encodeGif(dir) {
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   run('ffmpeg', [
     '-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(dir, 'c%05d.png'),
-    '-vf', 'scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];'
+    '-vf', 'scale=960:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=112:stats_mode=diff[p];'
       + '[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle',
     '-loop', '0', OUT,
   ]);

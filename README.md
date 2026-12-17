@@ -228,7 +228,7 @@ The GUI starts a local backend on `127.0.0.1:8000`, waits for its `/health`
 endpoint, and uses the same encrypted database and report output as the CLI.
 It works in a single window: clicking a ticker shows its page in place, with
 the top bar still available; **← Back**, the **Tax Architect** link or `Esc`
-returns to the previous view. The ☀/☾ button in the top bar switches between
+returns to the previous view. The ☀/☾ toggle in the top bar switches between
 the light (default) and dark theme; the choice is remembered.
 
 ### Web portal (browser)
