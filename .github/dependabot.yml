@@ -1,0 +1,22 @@
+# Dependabot version updates. Security alerts work without this file;
+# this makes Dependabot open the fix PRs itself.
+# Python is not listed: requirements.txt has no pinned versions to bump.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/gui"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      gui-minor-and-patch:
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns: ["*"]
