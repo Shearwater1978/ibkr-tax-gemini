@@ -12,7 +12,7 @@
 * **Privacy First:** All financial data is stored in a local **SQLCipher (AES-256)** encrypted database.
     The SQLCipher driver and a non-empty `SQLCIPHER_KEY` are required; the application refuses plaintext SQLite.
 * **Universal Parser:** Supports both **Activity Statements** and **Flex Queries**.
-* **Smart NBP Rates:** T-1 rule compliant, using **Batch Caching** logic.
+* **Smart NBP Rates:** T-1 rule compliant, fetched in monthly batches and stored in the encrypted database, so completed months are downloaded only once.
 * **FIFO Algorithm:** Strictly follows tax laws for Cost Basis.
 * **PIT-38 Ready:** Generates a PDF report compatible with Polish tax forms.
 
@@ -46,6 +46,9 @@ The `main.py` script is now the single entry point for all operations.
 # 1. Import Data
 # Automatically scans the project 'data/' folder and adds only new records.
 # Repeated imports are idempotent and report inserted/skipped counts.
+# The import also downloads the NBP rates the transactions need and stores them
+# in the database; later calculations do not ask NBP for completed months.
+# Without network the import still succeeds and the rates are fetched later.
 python main.py --import-data
 
 # 2. Generate Report
@@ -126,6 +129,64 @@ The next lines say what to do:
 - **No duplicate records found.** The history lacks the acquisitions before the
   reported date: import the broker statements that cover them.
 
+### NBP rates in the database
+
+The import stores the NBP rates the calculation needs in the encrypted
+database, next to the transactions:
+
+- Rates of every completed month that has a rate-bearing transaction (buy, sell,
+  dividend, priced transfer in a non-PLN currency), plus the USD and EUR
+  year-end rates shown on the dashboard, are downloaded once and reused by
+  every later calculation. Archive years never require a new NBP request.
+- The current month is not stored as final: NBP still publishes rates for it,
+  so it is requested again in the next run.
+- The T-1 rule and the rates themselves are unchanged; results are identical
+  to downloading the rates from NBP.
+- Without network the import still saves the transactions and prints
+  `WARNING: NBP rates were not fully downloaded ...`; the next import or the
+  calculation fetches the missing rates. No warning means all rates are stored.
+
+**Upgrading an existing database.** Nothing has to be deleted or recreated. The
+two new tables (`nbp_rate_months`, `nbp_rates`) are created automatically the
+first time the updated application opens the database; `transactions` is not
+changed. To fill the rates for all stored years, run once with network access:
+
+```bash
+python main.py --import-data
+```
+
+To check, calculate any past year without network access: it completes using
+the stored rates. An older version of the application ignores the new tables,
+so switching back is safe. If the database is lost, recreating it from the
+reports with `--import-data` downloads the rates again.
+
+### Stored results
+
+Every import (`--import-data`, the portal's import, IB live and Web API sync)
+also calculates every year that has transactions and stores the results in the
+encrypted database (table `year_results`). The dashboard shows a stored result
+immediately instead of recalculating it:
+
+- A stored result is used only while the transactions that year's calculation
+  reads (everything up to 31 December) and the calculation version are
+  unchanged. New transactions in 2025 leave 2024 and earlier untouched; a
+  corrected 2021 purchase recalculates 2021 and every later year. An
+  application update that changes the calculation recalculates everything.
+- A year that stops with a diagnostic (for example `UNMATCHED_SELL`) is stored
+  with it, so the dashboard shows the error at once; the other years are still
+  stored and the import succeeds. Temporary NBP errors are never stored.
+- Excel and PDF files are no longer written during the calculation. **Open
+  Excel** / **Open PDF** on the Dashboard creates the file from the current data
+  and then opens it; an export failure is shown in the status line.
+- The CLI (`python main.py --target-year ...`) still calculates directly and
+  writes the reports requested with `--export-excel` / `--export-pdf`.
+
+**Upgrading an existing database.** The `year_results` table is created
+automatically. Run `python main.py --import-data` once (or start the portal,
+which imports on start) to store the results of all years; until then a year is
+calculated and stored the first time it is opened. Older application versions
+ignore the table.
+
 ### Desktop GUI
 
 Install Python dependencies, then start the Electron dashboard:
@@ -152,13 +213,15 @@ It needs only Python and the `.env` from the installation steps.
     root so it finds `.env` and the encrypted database.
 
 2.  Open **http://127.0.0.1:8000/** in a browser. The backend serves the portal
-    itself. On start the portal imports the statement files from `data/`,
-    loads the available years and calculates the latest one, so the Dashboard
-    fills in without any clicks. If it shows "Backend is unavailable", check
+    itself. On start the portal loads the available years and shows the stored
+    results of the latest one, so the Dashboard fills in without any clicks and
+    without recalculating. It then imports the statement files from `data/` in
+    the background; only if that adds records does it refresh the Dashboard. If it shows "Backend is unavailable", check
     that the backend is running. (Opening `gui/ui/index.html` directly from
     disk also works.)
 
-3.  To look at another year, choose it in the top bar and press **Calculate**.
+3.  To look at another year, choose it in the top bar: its results load at once
+    and the current view stays open (errors switch to the Workspace view).
     The **currency** selector next to it shows amounts in PLN, USD or EUR at
     the NBP rate of the year's last day (display only; reports stay in PLN).
     Click any ticker to open its sales, dividends and open lots in a new tab,
@@ -170,7 +233,7 @@ machines.
 
 | View | What it shows |
 |------|---------------|
-| Dashboard | P&L and dividend totals, per-ticker breakdown, buttons to open the Excel/PDF reports |
+| Dashboard | P&L and dividend totals, per-ticker breakdown, buttons that create and open the Excel/PDF reports |
 | Reports → Dividends | Every dividend payment of the year with filter, sorting and totals |
 | Reports → Analytics | Per-ticker realized P&L, dividends and total result |
 | Reports → Portfolio | Open FIFO lots per ticker: cost basis, original-currency cost, and market value / unrealized P&L from current Yahoo Finance quotes (shown as `-` when no quote exists; needs internet) |

@@ -2,9 +2,18 @@
 
 from unittest.mock import patch, MagicMock
 
+import pytest
+
 import main
 from src.ib_connector import IBConnectionError
 from src.ib_web_connector import IBWebConnectionError
+
+
+@pytest.fixture(autouse=True)
+def no_rate_refresh():
+    # Syncs refresh rates and results in the real database; tests must not.
+    with patch.object(main, "refresh_after_import") as refresh:
+        yield refresh
 
 
 def _mock_connector(snapshot):
@@ -16,7 +25,7 @@ def _mock_connector(snapshot):
     return mock_instance
 
 
-def test_run_ib_sync_routine_success():
+def test_run_ib_sync_routine_success(no_rate_refresh):
     snapshot = {"fills": [], "positions": [], "account_summary": [], "open_orders": []}
     normalized = {
         "trades": [
@@ -44,6 +53,7 @@ def test_run_ib_sync_routine_success():
     assert result["status"] == "success"
     assert result["inserted"] == 1
     assert result["skipped"] == 0
+    no_rate_refresh.assert_called_once_with(main.DBConnector)
     assert result["trades"] == [
         {
             "ticker": "AAPL",

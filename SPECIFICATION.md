@@ -21,11 +21,13 @@ Modular architecture separating Data Ingestion, Encryption, Logic, and Reporting
 
 ### 2.3. FX Engine (`src/nbp.py`)
 * **Algorithm:** Smart Batch Caching. Fetches monthly chunks to minimize API calls (12 calls/year).
+* **Persistence (`src/rate_store.py`):** completed months are stored in the encrypted DB (`nbp_rate_months`, `nbp_rates`, rates as exact text) and downloaded during import; the current month is never treated as final.
 * **Compliance:** Implements strict T-1 (business day lookback) rule.
 
 ### 2.4. Core Logic
 * **FIFO:** Queue-based matching (First-In-First-Out).
 * **Tax Linking:** Associates Withholding Tax records with Dividends.
+* **Stored results (`src/year_results.py`):** every import calculates all years and stores them in `year_results` with a fingerprint of the transactions up to 31 December and `CALCULATION_VERSION`; the GUI API reuses a result only while the fingerprint matches. Bump `CALCULATION_VERSION` whenever a code change can alter results for unchanged data.
 
 ## 3. Database Schema
 Single source of truth: `transactions` table (TradeId, Date, EventType, Ticker, Quantity, Price, Amount, Fee).

@@ -3,6 +3,7 @@
 <head>
     <title>IBKR Tax Architect v2.1</title>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' http://127.0.0.1:8000; base-uri 'none'; form-action 'none'">
     <style>
         :root {
             --bg: #23232f; --nav: #1c1c26; --card: #2d2d3b; --card-2: #363647;
@@ -100,7 +101,7 @@
         .ticker-card .row { display: flex; justify-content: space-between; gap: 18px; margin-top: 6px; }
         .ticker-card .row span:first-child { color: var(--muted); }
         body.ticker-mode .container:not(#tickerView) { display: none; }
-        body.ticker-mode .topbar > :not(.spacer):not(.topbar-controls), body.ticker-mode #yearSelect, body.ticker-mode #calcBtn { display: none; }
+        body.ticker-mode .topbar > :not(.spacer):not(.topbar-controls), body.ticker-mode #yearSelect { display: none; }
         #tickerView { display: none; }
         body.ticker-mode #tickerView { display: block; }
         #ib-web-trades { font-size: 13px; color: var(--muted); margin: 12px 0 0; padding-left: 18px; }
@@ -127,10 +128,9 @@
                 <option value="USD" disabled>USD</option>
                 <option value="EUR" disabled>EUR</option>
             </select>
-            <select id="yearSelect" aria-label="Year">
+            <select id="yearSelect" aria-label="Year" onchange="calculate({ background: true })">
                 <option value="" disabled selected>Loading...</option>
             </select>
-            <button class="btn btn-primary" id="calcBtn" onclick="calculate()">Calculate</button>
         </div>
         <span class="pill">SQLCipher • FIFO • NBP</span>
     </div>
@@ -347,10 +347,10 @@
 
             <div class="card">
                 <h3>Tax Calculation</h3>
-                <p class="hint">Choose a year in the top bar and press Calculate.</p>
+                <p class="hint">Choose a year in the top bar: its results load automatically.</p>
                 <div id="loader" class="loading-box hidden">
                     <div class="spinner"></div>
-                    <span id="loader-text">Calculating FIFO &amp; NBP Rates...</span>
+                    <span id="loader-text">Loading results...</span>
                 </div>
                 <div id="status"></div>
             </div>
@@ -441,11 +441,13 @@
                 return;
             }
             if (await waitForBackend()) {
-                await runImport();
+                // Stored results first; the import runs afterwards and
+                // refreshes the dashboard only if it added records.
                 await loadYears();
                 if (/^\d{4}$/.test(document.getElementById('yearSelect').value)) {
-                    calculate();
+                    await calculate();
                 }
+                runImport({ background: true });
             }
         };
 
@@ -467,8 +469,9 @@
             return false;
         }
 
-        async function loadYears(retries = 5, delay = 1000) {
+        async function loadYears(retries = 5, delay = 1000, keepSelection = false) {
             const select = document.getElementById('yearSelect');
+            const previous = select.value;
             
             for (let i = 0; i < retries; i++) {
                 try {
@@ -487,7 +490,9 @@
                             opt.innerText = y;
                             select.appendChild(opt);
                         });
-                        select.value = data.years[0];
+                        select.value = keepSelection && data.years.includes(Number(previous))
+                            ? previous
+                            : data.years[0];
                         statusEl.innerText = ""; // Clear status on success
                     } else {
                         const opt = document.createElement('option');
@@ -508,7 +513,7 @@
             }
         }
 
-        async function runImport() {
+        async function runImport({ background = false } = {}) {
             importStatusEl.innerText = "Parsing CSVs... please wait.";
             try {
                 const res = await fetch(`${API_URL}/import`, { method: 'POST' });
@@ -519,7 +524,13 @@
                 }
                 if (data.message && data.count !== undefined) {
                     importStatusEl.innerText = data.message + ` (${data.count} records)`;
-                    loadYears();
+                    const hadYear = /^\d{4}$/.test(document.getElementById('yearSelect').value);
+                    await loadYears(5, 1000, true);
+                    const hasYear = /^\d{4}$/.test(document.getElementById('yearSelect').value);
+                    // New records change the stored results: show the refreshed year.
+                    if (hasYear && (data.inserted > 0 || !hadYear)) {
+                        await calculate({ background });
+                    }
                 } else {
                     importStatusEl.innerText = "Import completed, but response was invalid.";
                 }
@@ -600,21 +611,20 @@
             }
         }
 
-        async function calculate() {
+        async function calculate({ background = false } = {}) {
             const yearSelect = document.getElementById('yearSelect');
             const year = yearSelect.value;
-            const calcBtn = document.getElementById('calcBtn');
             const loader = document.getElementById('loader');
             const resultsCard = document.getElementById('resultsCard');
 
             if(!year || year === "No Data found") return;
-            showPage('page-workspace');
+            if (!background) showPage('page-workspace');
 
             // 1. Подготовка UI
             statusEl.innerText = "";
             statusEl.className = "";
             loader.classList.remove('hidden');    // Показываем спиннер
-            calcBtn.disabled = true;              // Блокируем кнопку
+            yearSelect.disabled = true;           // One year at a time
             // Previous results stay on the Dashboard until replaced
 
             try {
@@ -627,6 +637,7 @@
                         : (data.detail || "Calculation Error");
                     statusEl.innerText = detail;
                     statusEl.className = "status-error";
+                    showPage('page-workspace');  // the error is shown there
                     return;
                 }
 
@@ -652,18 +663,19 @@
                 document.getElementById('emptyCard').classList.add('hidden');
                 document.getElementById('resultsTitle').innerText = `Results for ${year}`;
                 statusEl.innerText = data.complete
-                    ? `Reports for ${year} are ready!`
+                    ? `Results for ${year} are ready.`
                     : `Calculation complete with export errors for ${year}.`;
                 statusEl.className = data.complete ? "status-success" : "status-error";
-                showPage('page-dashboard');
+                if (!background) showPage('page-dashboard');
 
             } catch (e) {
                 statusEl.innerText = "Connection lost. Check if Backend is running.";
                 statusEl.className = "status-error";
+                showPage('page-workspace');
             } finally {
                 // 4. Очистка (выполняется всегда)
                 loader.classList.add('hidden'); // Скрываем спиннер
-                calcBtn.disabled = false;       // Разблокируем кнопку
+                yearSelect.disabled = false;
             }
         }
 
@@ -1186,11 +1198,26 @@
         // Новая функция для открытия файлов
         async function openReport(type) {
             const year = document.getElementById('yearSelect').value;
+            const label = type === 'pdf' ? 'PDF' : 'Excel';
+            statusEl.innerText = `Preparing ${label} report for ${year}...`;
+            statusEl.className = "";
             try {
-                // Вызываем бэкенд, чтобы он открыл файл в системе
-                await fetch(`${API_URL}/open/${type}/${year}`);
+                // The backend writes the report from current data, then opens it.
+                const res = await fetch(`${API_URL}/open/${type}/${year}`);
+                if (!res.ok) {
+                    const data = await res.json().catch(() => ({}));
+                    const detail = typeof data.detail === "object"
+                        ? `${data.detail.code}: ${data.detail.message}`
+                        : (data.detail || "Export failed");
+                    statusEl.innerText = `${label} report failed: ${detail}`;
+                    statusEl.className = "status-error";
+                    return;
+                }
+                statusEl.innerText = `${label} report for ${year} opened.`;
+                statusEl.className = "status-success";
             } catch (e) {
-                alert("Could not open file. Make sure it is not already open in another program.");
+                statusEl.innerText = `Could not open the ${label} report. Make sure it is not already open in another program.`;
+                statusEl.className = "status-error";
             }
         }
     </script>

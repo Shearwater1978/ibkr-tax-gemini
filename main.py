@@ -18,6 +18,8 @@ from src.processing import process_yearly_data
 from src.diagnostics import CalculationError, ReportExportError
 from src.fifo_coverage import check_coverage, planned_sales_from_items
 from src.duplicates import unmatched_inventory_hint
+from src.rate_store import persistent_rates
+from src.year_results import refresh_after_import
 
 # Import parser functions to enable data loading from main.py
 from src.parser import parse_csv, save_to_database
@@ -260,6 +262,7 @@ def run_import_routine():
             f"{result.get('identity_resolved', 0)} identity-resolved, "
             f"{result.get('identity_unresolved', 0)} unresolved."
         )
+        refresh_after_import(DBConnector)
         return result
     else:
         print("WARNING: No valid data found in files.")
@@ -315,6 +318,7 @@ def run_ib_sync_routine():
         f"IB sync summary: {result['inserted']} inserted, "
         f"{result['skipped']} skipped."
     )
+    refresh_after_import(DBConnector)
     return {
         "status": "success",
         "message": "IB live sync finished",
@@ -345,6 +349,7 @@ def run_ib_web_sync_routine():
         }
 
     result = save_to_database(normalized, include_identity_counts=True)
+    refresh_after_import(DBConnector)
     return {
         "status": "success",
         "message": "IB Web API sync finished",
@@ -490,9 +495,10 @@ def main():
     print("INFO: Running FIFO matching and NBP currency conversion...")
     try:
         # process_yearly_data works with original PascalCase DB keys
-        realized_gains, dividends, inventory, diagnostics = process_yearly_data(
-            raw_trades, args.target_year, include_diagnostics=True
-        )
+        with persistent_rates(DBConnector):
+            realized_gains, dividends, inventory, diagnostics = process_yearly_data(
+                raw_trades, args.target_year, include_diagnostics=True
+            )
     except CalculationError as e:
         print_calculation_error(e, raw_trades)
         sys.exit(1)

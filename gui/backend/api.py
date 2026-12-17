@@ -35,7 +35,9 @@ from src.diagnostics import CalculationError, ReportExportError
 from src.excel_exporter import export_to_excel
 from src.processing import process_yearly_data
 from src.nbp import get_nbp_rate
+from src.rate_store import DISPLAY_CURRENCIES, persistent_rates, year_end_rate_date
 from src.fifo_coverage import PlannedSale, check_coverage
+from src.year_results import result_for_year
 from src.duplicates import unmatched_inventory_hint
 from src.ib_connector import (
     IBConnector,
@@ -303,9 +305,9 @@ def coverage_check(request: CoverageRequest):
 
 
 def get_fx_rates(year: int) -> dict:
-    rate_date = min(date(year, 12, 31), date.today()).isoformat()
+    rate_date = year_end_rate_date(year)
     rates = {}
-    for currency in ("USD", "EUR"):
+    for currency in DISPLAY_CURRENCIES:
         try:
             rates[currency] = float(get_nbp_rate(currency, rate_date))
         except Exception:
@@ -359,149 +361,110 @@ def get_prices(tickers: str):
     }
 
 
+def _diagnostic_error(exc: CalculationError) -> HTTPException:
+    diagnostic = exc.diagnostic
+    return HTTPException(
+        status_code=422,
+        detail={
+            "code": diagnostic.code,
+            "message": diagnostic.message,
+            "ticker": diagnostic.ticker,
+            "date": diagnostic.date,
+            "currency": diagnostic.currency,
+            "quantity": diagnostic.quantity,
+            "isin": diagnostic.isin,
+            "previous_isin": diagnostic.previous_isin,
+            "new_isin": diagnostic.new_isin,
+        },
+    )
+
+
 @app.get("/calculate/{year}")
 def calculate_report(year: int):
+    get_file_paths(year)  # rejects implausible years with 422
+    try:
+        # Stored result while the data is unchanged; files are made on open.
+        payload = result_for_year(DBConnector, year, process=process_yearly_data)
+        if payload is None:
+            raise HTTPException(status_code=404, detail="No data found")
+        with persistent_rates(DBConnector):
+            fx = get_fx_rates(year)
+        response = {
+            "status": "success",
+            "by_ticker": payload["by_ticker"],
+            "dividends": payload["dividends"],
+            "sales": payload["sales"],
+            "fx": fx,
+            "complete": True,
+            "inventory": payload["inventory"],
+            "broker_nav": find_broker_nav(project_root / "data", year),
+            "errors": [],
+            "pdf_available": generate_pdf is not None,
+            "excel_available": True,
+            "summary": payload["summary"],
+        }
+        if payload.get("diagnostics"):
+            response["diagnostics"] = payload["diagnostics"]
+        return response
+    except HTTPException:
+        raise
+    except CalculationError as exc:
+        raise _diagnostic_error(exc) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail="Calculation failed") from exc
+
+
+def export_report(kind: str, year: int) -> Path:
+    """Write the Excel or PDF report of a year from the current data."""
+    excel_path, pdf_path = get_file_paths(year)
+    if kind == "pdf" and generate_pdf is None:
+        raise HTTPException(status_code=503, detail="PDF generator is unavailable")
     try:
         with DBConnector() as db:
             raw_trades = db.get_trades_for_calculation(target_year=year)
         if not raw_trades:
             raise HTTPException(status_code=404, detail="No data found")
-
-        realized_gains, dividends, inventory, diagnostics = process_yearly_data(
-            raw_trades, year, include_diagnostics=True
-        )
-        output_dir = project_root / "output"
-        output_dir.mkdir(parents=True, exist_ok=True)
-        excel_path, pdf_path = get_file_paths(year)
-        errors = []
-
-        excel_generated = False
-        try:
+        with persistent_rates(DBConnector):
+            realized_gains, dividends, inventory, diagnostics = process_yearly_data(
+                raw_trades, year, include_diagnostics=True
+            )
+        excel_path.parent.mkdir(parents=True, exist_ok=True)
+        if kind == "excel":
             sheets, ticker_summary = collect_all_trade_data(
                 realized_gains, dividends, inventory, diagnostics
             )
             export_to_excel(sheets, str(excel_path), {"Year": year}, ticker_summary)
-            excel_generated = excel_path.is_file()
-        except ReportExportError as exc:
-            errors.append({"type": "excel", "message": str(exc)})
-
-        pdf_generated = False
-        if generate_pdf is not None:
-            try:
-                pdf_data = prepare_data_for_pdf(
-                    year,
-                    raw_trades,
-                    realized_gains,
-                    dividends,
-                    inventory,
-                    diagnostics,
-                )
-                generate_pdf(pdf_data, str(pdf_path))
-                pdf_generated = pdf_path.is_file()
-            except Exception:
-                errors.append({"type": "pdf", "message": "PDF export failed"})
-
-        by_ticker: dict = {}
-        for r in realized_gains:
-            row = by_ticker.setdefault(
-                r["ticker"],
-                {"ticker": r["ticker"], "profit": 0.0, "dividends": 0.0, "sales": 0},
+            path = excel_path
+        else:
+            pdf_data = prepare_data_for_pdf(
+                year, raw_trades, realized_gains, dividends, inventory, diagnostics
             )
-            row["profit"] += r["profit_loss"]
-            row["sales"] += 1
-        for d in dividends:
-            row = by_ticker.setdefault(
-                d["ticker"],
-                {"ticker": d["ticker"], "profit": 0.0, "dividends": 0.0, "sales": 0},
-            )
-            row["dividends"] += d["gross_amount_pln"]
-
-        response = {
-            "status": "success",
-            "by_ticker": sorted(by_ticker.values(), key=lambda x: x["ticker"]),
-            "dividends": [
-                {
-                    "ex_date": d["ex_date"],
-                    "ticker": d["ticker"],
-                    "currency": d["currency"],
-                    "rate": d["rate"],
-                    "gross_pln": d["gross_amount_pln"],
-                    "tax_withheld_pln": d["tax_withheld_pln"],
-                }
-                for d in dividends
-            ],
-            "sales": [
-                {
-                    "ticker": r["ticker"],
-                    "sale_date": r.get("sale_date"),
-                    "quantity": r.get("quantity"),
-                    "sale_price": r.get("sale_price"),
-                    "currency": r.get("currency"),
-                    "sale_amount_pln": r.get("sale_amount"),
-                    "cost_basis_pln": r.get("cost_basis"),
-                    "profit_loss_pln": r["profit_loss"],
-                }
-                for r in realized_gains
-            ],
-            "fx": get_fx_rates(year),
-            "complete": not errors,
-            "inventory": [
-                {
-                    "ticker": lot["ticker"],
-                    "buy_date": lot["buy_date"],
-                    "quantity": lot["quantity"],
-                    "cost_per_share": lot["cost_per_share"],
-                    "total_cost": lot["total_cost"],
-                    "currency": lot["currency"],
-                }
-                for lot in inventory
-            ],
-            "broker_nav": find_broker_nav(project_root / "data", year),
-            "errors": errors,
-            "pdf_available": pdf_generated,
-            "excel_available": excel_generated,
-            "summary": {
-                "pln_profit": sum(r["profit_loss"] for r in realized_gains),
-                "pln_dividend_gross": sum(d["gross_amount_pln"] for d in dividends),
-                "open_positions_count": len(inventory),
-            },
-        }
-        if diagnostics:
-            response["diagnostics"] = [asdict(diagnostic) for diagnostic in diagnostics]
-        return response
+            generate_pdf(pdf_data, str(pdf_path))
+            path = pdf_path
     except HTTPException:
         raise
     except CalculationError as exc:
-        diagnostic = exc.diagnostic
-        raise HTTPException(
-            status_code=422,
-            detail={
-                "code": diagnostic.code,
-                "message": diagnostic.message,
-                "ticker": diagnostic.ticker,
-                "date": diagnostic.date,
-                "currency": diagnostic.currency,
-                "quantity": diagnostic.quantity,
-                "isin": diagnostic.isin,
-                "previous_isin": diagnostic.previous_isin,
-                "new_isin": diagnostic.new_isin,
-            },
-        ) from exc
+        raise _diagnostic_error(exc) from exc
+    except ReportExportError as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
     except Exception as exc:
-        raise HTTPException(status_code=500, detail="Calculation failed") from exc
+        raise HTTPException(
+            status_code=500, detail=f"{kind.upper()} export failed"
+        ) from exc
+    if not path.is_file():
+        raise HTTPException(status_code=500, detail=f"{kind.upper()} export failed")
+    return path
 
 
 @app.get("/open/excel/{year}")
 def open_excel(year: int):
-    excel_path, _ = get_file_paths(year)
-    open_file_system(excel_path)
+    open_file_system(export_report("excel", year))
     return {"status": "success"}
 
 
 @app.get("/open/pdf/{year}")
 def open_pdf(year: int):
-    _, pdf_path = get_file_paths(year)
-    open_file_system(pdf_path)
+    open_file_system(export_report("pdf", year))
     return {"status": "success"}
 
 

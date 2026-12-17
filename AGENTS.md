@@ -31,7 +31,7 @@ Project: **IBKR Tax Assistant** — Python tool that turns Interactive Brokers d
 
 ## 2a. Tax-logic invariants (do not change without an OpenSpec change)
 - **FIFO** matching (queue-based), per instrument identity.
-- **NBP FX rates**: strict **T-1** (previous business day) rule; monthly batch caching (cache in `cache/`, git-ignored).
+- **NBP FX rates**: strict **T-1** (previous business day) rule; monthly batch caching; completed months are stored in the encrypted DB (`nbp_rates`, `nbp_rate_months`) and downloaded during import.
 - Withholding tax is linked to its dividends; split/corporate-action handling must stay covered by tests.
 - Parser normalizes dates to ISO, strips metadata/total rows; `transactions` table is the single source of truth.
 - Results must be reproducible and covered by tests — never "fix" numbers by editing fixtures to match output.
@@ -63,7 +63,7 @@ pytest -v
 
 ## 6. Spec-driven workflow (OpenSpec)
 - Non-trivial features/behavior changes go through OpenSpec (`openspec/`, schema `spec-driven`) using the skills in `.github/skills/` (`openspec-propose`, `-apply-change`, `-update-change`, `-sync-specs`, `-archive-change`, `-explore`).
-- Specs live in `openspec/specs/` (calculation-reliability, database-security, desktop-dashboard, fifo-coverage-check, gui-api, ib-live-api, ib-web-api, isin-change-handling, pit-38-filling, transaction-import, web-portal). Keep code, specs, and docs consistent; update [README.md](README.md) / [SPECIFICATION.md](SPECIFICATION.md) when behavior changes.
+- Specs live in `openspec/specs/` (calculation-reliability, database-security, desktop-dashboard, fifo-coverage-check, gui-api, ib-live-api, ib-web-api, isin-change-handling, pit-38-filling, transaction-import, web-portal, year-results). Keep code, specs, and docs consistent; update [README.md](README.md) / [SPECIFICATION.md](SPECIFICATION.md) when behavior changes.
 - Explore/propose/update modes never edit code.
 
 ## 7. Agent behavior
