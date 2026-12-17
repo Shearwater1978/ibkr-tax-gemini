@@ -723,3 +723,42 @@ def test_prices_rejects_invalid_input():
     client = TestClient(api.app)
     assert client.get("/prices?tickers=").status_code == 422
     assert client.get("/prices?tickers=../x").status_code == 422
+
+
+def test_coverage_calculation_error_returns_422_with_hint():
+    removal = "OLD(XX1) Merged(Acquisition) WITH XX2 59 {} 500 (OLD, CORP, XX1)"
+    rows = [
+        {
+            "TradeId": trade_id,
+            "Date": date_value,
+            "EventType": event_type,
+            "Ticker": "OLD",
+            "Quantity": quantity,
+            "Price": 0.0,
+            "Currency": "PLN",
+            "Amount": 0.0,
+            "Fee": 0.0,
+            "Description": description,
+            "SplitRatio": None,
+        }
+        for trade_id, date_value, event_type, quantity, description in (
+            (1, "2021-11-10", "BUY", 15.0, "IBKR Trade"),
+            (2, "2022-04-01", "MERGER", -15.0, removal.format("FOR")),
+            (3, "2022-04-01", "MERGER", -15.0, removal.format("for")),
+        )
+    ]
+    with patch.object(api, "DBConnector", return_value=FakeDatabase(rows)):
+        response = TestClient(api.app).post(
+            "/coverage",
+            json={
+                "planned_sales": [
+                    {"ticker": "OLD", "quantity": 1, "as_of": "2024-12-31"}
+                ]
+            },
+        )
+
+    assert response.status_code == 422
+    detail = response.json()["detail"]
+    assert detail["code"] == "UNMATCHED_SELL"
+    assert detail["ticker"] == "OLD"
+    assert any("dedupe_transactions.py --apply" in line for line in detail["hint"])

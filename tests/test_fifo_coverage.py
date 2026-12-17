@@ -162,3 +162,87 @@ def test_coverage_selects_identity_active_on_as_of_date_and_reports_isin():
     assert {lot["isin"] for lot in before_change["lots"]} == {"OLD-ISIN"}
     assert after_change["available"] == 3.0
     assert [lot["isin"] for lot in after_change["lots"]] == ["NEW-ISIN"]
+
+
+MERGER = "OLD(XX1) Merged(Acquisition) WITH XX2 59 {word} 500 ({ticker}, CORP, XX)"
+
+
+def merger_history(duplicate=False):
+    rows = [
+        row("BUY", "2021-11-10", ticker="OLD", quantity=15, TradeId=1),
+        row(
+            "MERGER",
+            "2022-04-01",
+            ticker="OLD",
+            quantity=-15,
+            TradeId=2,
+            Description=MERGER.format(word="FOR", ticker="OLD"),
+        ),
+        row(
+            "MERGER",
+            "2022-04-01",
+            ticker="NEW",
+            quantity=1.77,
+            TradeId=3,
+            Description=MERGER.format(word="FOR", ticker="NEW"),
+        ),
+        row("BUY", "2024-01-01", ticker="AAPL", quantity=10, TradeId=5),
+    ]
+    if duplicate:
+        rows.append(
+            row(
+                "MERGER",
+                "2022-04-01",
+                ticker="OLD",
+                quantity=-15,
+                TradeId=4,
+                Description=MERGER.format(word="for", ticker="OLD"),
+            )
+        )
+    return rows
+
+
+def test_broken_unrelated_instrument_does_not_block_coverage():
+    result = check_coverage(
+        merger_history(duplicate=True), [PlannedSale("AAPL", 10, "2024-12-31")]
+    )
+
+    assert result["status"] == "COVERED"
+    assert result["results"][0]["available"] == 10.0
+
+
+def test_merger_shares_keep_original_acquisition_date():
+    result = check_coverage(merger_history(), [PlannedSale("NEW", 1, "2022-12-31")])
+
+    coverage = result["results"][0]
+    assert coverage["status"] == "COVERED"
+    assert coverage["available"] == pytest.approx(1.77)
+    assert [lot["acquisition_date"] for lot in coverage["lots"]] == ["2021-11-10"]
+
+
+def test_broken_linked_instrument_still_fails_requested_ticker():
+    from src.diagnostics import UnmatchedInventoryError
+
+    with pytest.raises(UnmatchedInventoryError, match="OLD"):
+        check_coverage(
+            merger_history(duplicate=True), [PlannedSale("NEW", 1, "2022-12-31")]
+        )
+
+
+@pytest.mark.parametrize(
+    "items, message",
+    [
+        ({"ticker": "AAPL"}, "JSON array"),
+        (["AAPL"], "#1 must be a JSON object"),
+        (
+            [{"ticker": "AAPL", "quantity": 1, "as_of": "2024-01-01", "note": "x"}],
+            "unexpected key\\(s\\): note",
+        ),
+        ([{"ticker": "AAPL", "quantity": 1}], "missing key\\(s\\): as_of"),
+    ],
+)
+def test_planned_sales_file_errors(items, message):
+    from src.fifo_coverage import planned_sales_from_items
+
+    with pytest.raises(ValueError, match=message):
+        planned_sales_from_items(items)

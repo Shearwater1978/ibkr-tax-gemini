@@ -64,7 +64,32 @@ python main.py --planned-sale AAPL:10:2024-12-31 --coverage-output json
 python main.py --coverage-file planned-sales.json
 ```
 
-The JSON file contains an array of objects with `ticker`, `quantity`, and `as_of`.
+Example `planned-sales.json`:
+
+```json
+[
+  {"ticker": "AAPL", "quantity": 10, "as_of": "2024-12-31"},
+  {"ticker": "MSFT", "quantity": "2.5", "as_of": "2024-12-31"},
+  {"ticker": "TTE", "quantity": 4, "as_of": "2025-03-15"}
+]
+```
+
+File rules:
+
+- The file is a JSON array of objects with exactly the keys `ticker`,
+  `quantity`, and `as_of`; any other key is rejected with an error.
+- `ticker` contains only letters and digits, case-insensitive. Aliases are
+  applied (`TOT` -> `TTE`, `FB` -> `META`).
+- `quantity` is a positive number, written as a number or a string (a string
+  keeps fractional quantities exact).
+- `as_of` is a date in `YYYY-MM-DD` format.
+- A ticker may appear only once. `--coverage-file` and `--planned-sale` can be
+  combined; their items are merged and still must not repeat a ticker.
+
+Each ticker is checked against its own history and the history of instruments
+it came from through corporate actions (for example the old shares of a
+merger), so a problem in an unrelated instrument does not block the check.
+
 The report includes per-asset status, available and missing quantity, and FIFO
 lot evidence. `NOT_COVERED` with `history_found: false` means no broker history
 was imported for that asset; it is distinct from an imported history with zero
@@ -73,6 +98,33 @@ remaining holdings.
 Calculations stop with a diagnostic if an NBP rate is unavailable or a sale
 cannot be matched to inventory. Export failures are also reported as errors;
 the application does not present incomplete tax totals as valid reports.
+
+### Unmatched inventory and duplicate records
+
+If a sale or corporate action removes more shares than the imported history
+holds, the calculation (and a coverage check that needs that instrument) stops
+with a message such as:
+
+```text
+CRITICAL ERROR [UNMATCHED_SELL]: Sell exceeds available inventory for XYZ (US0000000000) on 2022-04-01 by 15.0.
+```
+
+The next lines say what to do:
+
+- **Duplicate records found.** Overlapping broker exports can describe the same
+  event with different letter case or spacing (for example `59 FOR 500` and
+  `59 for 500`), so it was imported twice. Back up the database file, then review
+  and remove the duplicates:
+
+  ```bash
+  python tools/dedupe_transactions.py          # preview only, changes nothing
+  python tools/dedupe_transactions.py --apply  # delete the duplicates
+  ```
+
+  The earliest stored record of each group is kept. New imports already skip
+  such duplicates and count them as skipped.
+- **No duplicate records found.** The history lacks the acquisitions before the
+  reported date: import the broker statements that cover them.
 
 ### Desktop GUI
 

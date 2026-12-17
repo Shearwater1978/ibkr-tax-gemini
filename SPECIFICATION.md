@@ -17,6 +17,7 @@ Modular architecture separating Data Ingestion, Encryption, Logic, and Reporting
 * **Dynamic Mapping:** Adapts to Activity Statements and Flex Queries.
 * **Normalization:** Unifies date formats (`MM/DD/YYYY` -> ISO).
 * **Sanitization:** Filters metadata and total rows.
+* **Deduplication:** Skips records whose `SourceKey` already exists, and trade or corporate-action records that differ from a stored one only by letter case or spacing in the description (`src/duplicates.py`). Stored duplicates of that kind are removed explicitly with `tools/dedupe_transactions.py --apply`.
 
 ### 2.3. FX Engine (`src/nbp.py`)
 * **Algorithm:** Smart Batch Caching. Fetches monthly chunks to minimize API calls (12 calls/year).
