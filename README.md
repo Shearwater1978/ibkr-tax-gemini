@@ -12,7 +12,7 @@
 * **Privacy First:** All financial data is stored in a local **SQLCipher (AES-256)** encrypted database.
     The SQLCipher driver and a non-empty `SQLCIPHER_KEY` are required; the application refuses plaintext SQLite.
 * **Universal Parser:** Supports both **Activity Statements** and **Flex Queries**.
-* **Smart NBP Rates:** T-1 rule compliant, using **Batch Caching** logic.
+* **Smart NBP Rates:** T-1 rule compliant, fetched in monthly batches and stored in the encrypted database, so completed months are downloaded only once.
 * **FIFO Algorithm:** Strictly follows tax laws for Cost Basis.
 * **PIT-38 Ready:** Generates a PDF report compatible with Polish tax forms.
 
@@ -46,6 +46,9 @@ The `main.py` script is now the single entry point for all operations.
 # 1. Import Data
 # Automatically scans the project 'data/' folder and adds only new records.
 # Repeated imports are idempotent and report inserted/skipped counts.
+# The import also downloads the NBP rates the transactions need and stores them
+# in the database; later calculations do not ask NBP for completed months.
+# Without network the import still succeeds and the rates are fetched later.
 python main.py --import-data
 
 # 2. Generate Report

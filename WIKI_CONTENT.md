@@ -61,6 +61,7 @@ project-root/
 |  |- fifo_coverage.py             Non-destructive coverage preflight
 |  |- duplicates.py                Case-variant duplicate detection and hints
 |  |- nbp.py                       NBP exchange-rate lookup and caching
+|  |- rate_store.py                NBP rates stored in the database
 |  |- excel_exporter.py            Excel output
 |  `- report_pdf.py                PDF output
 |- gui/
@@ -206,7 +207,10 @@ taxable sales.
 ### NBP Rates
 
 For non-PLN events, the application uses the official NBP rate from the last
-working day before the event and caches rate lookups where possible.
+working day before the event. Rates are fetched in monthly batches; completed
+months are stored in the encrypted database during import and reused by every
+later calculation, so archive years never require a new NBP request. The current
+month is not stored as final and is requested again in the next run.
 
 ### Dividends and Withholding Tax
 
@@ -264,7 +268,8 @@ CLI.
   record of each group is kept). Otherwise import the complete acquisition
   history, not only the current tax year; use FIFO coverage preflight before
   relying on a planned sale.
-- **Missing NBP rate:** verify network access to the NBP API and retry the
+- **Missing NBP rate:** verify network access to the NBP API and run
+  `python main.py --import-data` (it stores the missing rates) or retry the
   calculation.
 - **PDF generator unavailable:** install the dependencies from `requirements.txt`.
 - **GUI backend unavailable:** start the GUI from the repository's `gui/`

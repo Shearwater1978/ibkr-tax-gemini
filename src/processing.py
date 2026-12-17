@@ -12,6 +12,13 @@ from src.diagnostics import CalculationDiagnostic
 from src.instrument_identity import TICKER_ALIASES, resolve_instrument_identities
 
 
+def needs_exchange_rate(event_type, quantity, price, fee) -> bool:
+    """Whether the calculation converts this event with an NBP rate."""
+    return event_type in {"BUY", "SELL", "DIVIDEND"} or (
+        event_type == "TRANSFER" and quantity > 0 and (price != 0 or fee != 0)
+    )
+
+
 def process_yearly_data(
     raw_trades: List[Dict[str, Any]], target_year: int, include_diagnostics=False
 ):
@@ -72,10 +79,7 @@ def process_yearly_data(
 
         # --- 2. Get Exchange Rate (NBP) ---
         rate = Decimal("1.0")
-        needs_exchange_rate = event_type in {"BUY", "SELL", "DIVIDEND"} or (
-            event_type == "TRANSFER" and quantity > 0 and (price != 0 or fee != 0)
-        )
-        if currency != "PLN" and needs_exchange_rate:
+        if currency != "PLN" and needs_exchange_rate(event_type, quantity, price, fee):
             rate = get_nbp_rate(currency, date_str)
 
         # --- 3. Event Routing ---
