@@ -486,7 +486,9 @@ SBOM (`.spdx.json`, the list of dependencies), and `SHA256SUMS`. The workflow
 attestation for the archive and the SBOM with Sigstore. No key is involved: the signature is tied to
 the workflow's identity, and it is recorded in the public Sigstore transparency log.
 
-Download the assets of a release and check them (needs the [GitHub CLI](https://cli.github.com/)):
+Download the assets of a release and check them. This needs a recent [GitHub CLI](https://cli.github.com/):
+older versions (for example 2.54) fail with `unsupported tlog public key type`, because they do not
+know the current Sigstore keys; update `gh` and run the check again.
 
 ```bash
 gh release download v3.0.0 --repo Shearwater1978/ibkr-tax-gemini --dir release-check
@@ -503,10 +505,18 @@ For a stricter check, add
 `--signer-workflow Shearwater1978/ibkr-tax-gemini/.github/workflows/release.yml`: verification then
 fails for a file signed by any other workflow of this repository.
 
+A successful `gh attestation verify` may print nothing; exit code 0 means the check passed. Add
+`--format json` to see what was verified.
+
 A passing `gh attestation verify` proves that the archive was built **from this repository by this
-workflow**, from the commit the attestation names, and has not changed since. It does not prove that
+workflow** and has not changed since. It does not prove that
 the code is free of bugs or vulnerabilities, and the checksums alone prove only that the files match
 `SHA256SUMS`, which comes from the same release.
+
+The attestation names the commit the workflow ran from. For a release built when it was published,
+that is the release tag's commit. When the workflow is run by hand for an existing tag (as was done
+for v3.0.0), it names the commit on `main` that the workflow ran from, and the archive is built
+from the tag given as input.
 
 ## ⚠️ Disclaimer
 Educational purpose only. Not financial advice.
