@@ -160,6 +160,33 @@ the stored rates. An older version of the application ignores the new tables,
 so switching back is safe. If the database is lost, recreating it from the
 reports with `--import-data` downloads the rates again.
 
+### Stored results
+
+Every import (`--import-data`, the portal's import, IB live and Web API sync)
+also calculates every year that has transactions and stores the results in the
+encrypted database (table `year_results`). The dashboard shows a stored result
+immediately instead of recalculating it:
+
+- A stored result is used only while the transactions that year's calculation
+  reads (everything up to 31 December) and the calculation version are
+  unchanged. New transactions in 2025 leave 2024 and earlier untouched; a
+  corrected 2021 purchase recalculates 2021 and every later year. An
+  application update that changes the calculation recalculates everything.
+- A year that stops with a diagnostic (for example `UNMATCHED_SELL`) is stored
+  with it, so the dashboard shows the error at once; the other years are still
+  stored and the import succeeds. Temporary NBP errors are never stored.
+- Excel and PDF files are no longer written during the calculation. **Open
+  Excel** / **Open PDF** on the Dashboard creates the file from the current data
+  and then opens it; an export failure is shown in the status line.
+- The CLI (`python main.py --target-year ...`) still calculates directly and
+  writes the reports requested with `--export-excel` / `--export-pdf`.
+
+**Upgrading an existing database.** The `year_results` table is created
+automatically. Run `python main.py --import-data` once (or start the portal,
+which imports on start) to store the results of all years; until then a year is
+calculated and stored the first time it is opened. Older application versions
+ignore the table.
+
 ### Desktop GUI
 
 Install Python dependencies, then start the Electron dashboard:
@@ -186,13 +213,15 @@ It needs only Python and the `.env` from the installation steps.
     root so it finds `.env` and the encrypted database.
 
 2.  Open **http://127.0.0.1:8000/** in a browser. The backend serves the portal
-    itself. On start the portal imports the statement files from `data/`,
-    loads the available years and calculates the latest one, so the Dashboard
-    fills in without any clicks. If it shows "Backend is unavailable", check
+    itself. On start the portal loads the available years and shows the stored
+    results of the latest one, so the Dashboard fills in without any clicks and
+    without recalculating. It then imports the statement files from `data/` in
+    the background; only if that adds records does it refresh the Dashboard. If it shows "Backend is unavailable", check
     that the backend is running. (Opening `gui/ui/index.html` directly from
     disk also works.)
 
-3.  To look at another year, choose it in the top bar and press **Calculate**.
+3.  To look at another year, choose it in the top bar: its results load at once
+    and the current view stays open (errors switch to the Workspace view).
     The **currency** selector next to it shows amounts in PLN, USD or EUR at
     the NBP rate of the year's last day (display only; reports stay in PLN).
     Click any ticker to open its sales, dividends and open lots in a new tab,
@@ -204,7 +233,7 @@ machines.
 
 | View | What it shows |
 |------|---------------|
-| Dashboard | P&L and dividend totals, per-ticker breakdown, buttons to open the Excel/PDF reports |
+| Dashboard | P&L and dividend totals, per-ticker breakdown, buttons that create and open the Excel/PDF reports |
 | Reports → Dividends | Every dividend payment of the year with filter, sorting and totals |
 | Reports → Analytics | Per-ticker realized P&L, dividends and total result |
 | Reports → Portfolio | Open FIFO lots per ticker: cost basis, original-currency cost, and market value / unrealized P&L from current Yahoo Finance quotes (shown as `-` when no quote exists; needs internet) |

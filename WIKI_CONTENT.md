@@ -62,6 +62,7 @@ project-root/
 |  |- duplicates.py                Case-variant duplicate detection and hints
 |  |- nbp.py                       NBP exchange-rate lookup and caching
 |  |- rate_store.py                NBP rates stored in the database
+|  |- year_results.py              Per-year results stored at import
 |  |- excel_exporter.py            Excel output
 |  `- report_pdf.py                PDF output
 |- gui/
@@ -221,9 +222,11 @@ Run `python main.py --import-data` once with network access to download and
 store the rates for all stored years. The import prints
 `WARNING: NBP rates were not fully downloaded ...` if NBP could not be reached;
 otherwise every needed rate is stored. A calculation of a past year then works
-without network access. Older application versions ignore the new tables. If
-the database is lost, recreate it from the reports with `--import-data`; the
-rates are downloaded again.
+without network access. The same import also stores the results of every year in
+the automatically created `year_results` table; until then a year is calculated
+and stored the first time the dashboard opens it. Older application versions
+ignore the new tables. If the database is lost, recreate it from the reports
+with `--import-data`; the rates are downloaded and the results stored again.
 
 ### Dividends and Withholding Tax
 
@@ -260,6 +263,15 @@ npm start
 The Electron shell starts the local backend at `127.0.0.1:8000`, waits for the
 health endpoint, and uses the same encrypted database and report files as the
 CLI.
+
+On start the dashboard shows the stored results of the latest year at once and
+then imports `data/` in the background; it refreshes only if the import added
+records. Every import calculates all years and stores the results (table
+`year_results`). A stored result is reused while the transactions up to that
+year's 31 December and the calculation version are unchanged; otherwise the year
+is recalculated. A blocking diagnostic such as `UNMATCHED_SELL` is stored too;
+temporary NBP errors are not. **Open Excel** / **Open PDF** create the report
+from the current data and then open it; the CLI exports are unchanged.
 
 ## Security and Data Handling
 

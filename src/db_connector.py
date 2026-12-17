@@ -140,7 +140,36 @@ class DBConnector:
             "Currency TEXT NOT NULL, RateDate TEXT NOT NULL, Rate TEXT NOT NULL, "
             "PRIMARY KEY (Currency, RateDate))"
         )
+        # Calculation result per year (JSON) and the fingerprint of the data
+        # and calculation version it was produced from.
+        self.conn.execute(
+            "CREATE TABLE IF NOT EXISTS year_results ("
+            "Year INTEGER PRIMARY KEY, Fingerprint TEXT NOT NULL, "
+            "Payload TEXT NOT NULL)"
+        )
         self.conn.commit()
+
+    def load_year_result(self, year):
+        """Return (fingerprint, payload_json) or None."""
+        row = self.conn.execute(
+            "SELECT Fingerprint, Payload FROM year_results WHERE Year = ?", (year,)
+        ).fetchone()
+        return (row[0], row[1]) if row else None
+
+    def save_year_result(self, year, fingerprint, payload):
+        self.conn.execute(
+            "INSERT OR REPLACE INTO year_results (Year, Fingerprint, Payload) "
+            "VALUES (?, ?, ?)",
+            (year, fingerprint, payload),
+        )
+        self.conn.commit()
+
+    def get_transaction_years(self):
+        rows = self.conn.execute(
+            "SELECT DISTINCT SUBSTR(Date, 1, 4) FROM transactions "
+            "WHERE Date IS NOT NULL"
+        ).fetchall()
+        return sorted({int(row[0]) for row in rows if row[0] and str(row[0]).isdigit()})
 
     def load_nbp_months(self):
         """Stored months as {(currency, year, month): {date: rate_text}}."""

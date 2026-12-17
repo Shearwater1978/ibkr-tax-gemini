@@ -1,4 +1,5 @@
 from datetime import date
+from pathlib import Path
 from decimal import Decimal
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -486,21 +487,75 @@ def test_calculation_returns_open_lot_details():
     assert {"status", "complete", "errors", "dividends", "by_ticker"} <= set(data)
 
 
-def test_calculation_marks_failed_export_unavailable():
+def test_calculation_reports_export_availability_without_writing_files(tmp_path):
     database = FakeDatabase([{"TradeId": 1}])
     with patch.object(api, "DBConnector", return_value=database), patch.object(
         api, "process_yearly_data", return_value=([], [], [], [])
-    ), patch.object(api, "collect_all_trade_data", return_value=({}, {})), patch.object(
-        api, "export_to_excel", side_effect=ReportExportError("write failed")
-    ), patch.object(
+    ), patch.object(api, "export_to_excel") as excel, patch.object(
         api, "generate_pdf", None
+    ), patch.object(
+        api, "project_root", tmp_path
     ):
         response = TestClient(api.app).get("/calculate/2025")
 
     assert response.status_code == 200
-    assert response.json()["complete"] is False
-    assert response.json()["excel_available"] is False
+    assert response.json()["complete"] is True
+    assert response.json()["excel_available"] is True
     assert response.json()["pdf_available"] is False
+    excel.assert_not_called()
+    assert not (tmp_path / "output").exists()
+
+
+def test_open_generates_report_then_opens_it(tmp_path, no_system_viewer):
+    def write_excel(sheets, path, meta, summary):
+        Path(path).write_bytes(b"xlsx")
+
+    with patch.object(
+        api, "DBConnector", return_value=FakeDatabase([{"TradeId": 1}])
+    ), patch.object(
+        api, "process_yearly_data", return_value=([], [], [], [])
+    ), patch.object(
+        api, "collect_all_trade_data", return_value=({}, {})
+    ), patch.object(
+        api, "export_to_excel", side_effect=write_excel
+    ), patch.object(
+        api, "project_root", tmp_path
+    ), patch.object(
+        api.platform, "system", return_value="Darwin"
+    ):
+        response = TestClient(api.app).get("/open/excel/2025")
+
+    report = tmp_path / "output" / "tax_report_2025.xlsx"
+    assert response.status_code == 200
+    assert report.is_file()
+    no_system_viewer.assert_called_once_with(("open", str(report)))
+
+
+def test_open_reports_export_failure_and_opens_nothing(tmp_path, no_system_viewer):
+    with patch.object(
+        api, "DBConnector", return_value=FakeDatabase([{"TradeId": 1}])
+    ), patch.object(
+        api, "process_yearly_data", return_value=([], [], [], [])
+    ), patch.object(
+        api, "collect_all_trade_data", return_value=({}, {})
+    ), patch.object(
+        api, "export_to_excel", side_effect=ReportExportError("write failed")
+    ), patch.object(
+        api, "project_root", tmp_path
+    ):
+        response = TestClient(api.app).get("/open/excel/2025")
+
+    assert response.status_code == 500
+    assert response.json()["detail"] == "write failed"
+    no_system_viewer.assert_not_called()
+
+
+def test_open_pdf_without_generator_is_unavailable(no_system_viewer):
+    with patch.object(api, "generate_pdf", None):
+        response = TestClient(api.app).get("/open/pdf/2025")
+
+    assert response.status_code == 503
+    no_system_viewer.assert_not_called()
 
 
 def test_calculation_returns_identity_change_diagnostic_without_failing():
@@ -561,9 +616,20 @@ def test_calculation_omits_identity_diagnostics_when_no_change_exists():
     assert "diagnostics" not in response.json()
 
 
+@pytest.fixture(autouse=True)
+def no_system_viewer():
+    # Opening a report must never launch a real application from tests.
+    with patch.object(api.subprocess, "call") as call, patch.object(
+        api.os, "startfile", create=True
+    ):
+        yield call
+
+
 def test_missing_report_returns_404():
-    response = TestClient(api.app).get("/open/excel/2099")
+    with patch.object(api, "DBConnector", return_value=FakeDatabase([])):
+        response = TestClient(api.app).get("/open/excel/2099")
     assert response.status_code == 404
+    assert response.json()["detail"] == "No data found"
 
 
 def test_coverage_returns_one_result_per_planned_sale():

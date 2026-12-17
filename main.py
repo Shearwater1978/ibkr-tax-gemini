@@ -18,7 +18,8 @@ from src.processing import process_yearly_data
 from src.diagnostics import CalculationError, ReportExportError
 from src.fifo_coverage import check_coverage, planned_sales_from_items
 from src.duplicates import unmatched_inventory_hint
-from src.rate_store import persistent_rates, refresh_rates
+from src.rate_store import persistent_rates
+from src.year_results import refresh_after_import
 
 # Import parser functions to enable data loading from main.py
 from src.parser import parse_csv, save_to_database
@@ -261,7 +262,7 @@ def run_import_routine():
             f"{result.get('identity_resolved', 0)} identity-resolved, "
             f"{result.get('identity_unresolved', 0)} unresolved."
         )
-        refresh_rates(DBConnector)
+        refresh_after_import(DBConnector)
         return result
     else:
         print("WARNING: No valid data found in files.")
@@ -317,7 +318,7 @@ def run_ib_sync_routine():
         f"IB sync summary: {result['inserted']} inserted, "
         f"{result['skipped']} skipped."
     )
-    refresh_rates(DBConnector)
+    refresh_after_import(DBConnector)
     return {
         "status": "success",
         "message": "IB live sync finished",
@@ -348,7 +349,7 @@ def run_ib_web_sync_routine():
         }
 
     result = save_to_database(normalized, include_identity_counts=True)
-    refresh_rates(DBConnector)
+    refresh_after_import(DBConnector)
     return {
         "status": "success",
         "message": "IB Web API sync finished",
