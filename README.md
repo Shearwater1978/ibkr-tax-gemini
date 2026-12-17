@@ -3,7 +3,7 @@
 **Automated Capital Gains & Dividend Tax Calculator for Polish Residents using Interactive Brokers.**
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 ![Security](https://img.shields.io/badge/Security-SQLCipher%20AES--256-red)
 ![Version](https://img.shields.io/badge/Release-v3.0.0-orange)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Shearwater1978/ibkr-tax-gemini/badge)](https://scorecard.dev/viewer/?uri=github.com/Shearwater1978/ibkr-tax-gemini)
