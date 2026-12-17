@@ -450,5 +450,35 @@ For forks and maintainers, under **Settings**:
 * **Actions → General**: workflow permissions "Read repository contents"; do not allow Actions to
   approve pull requests.
 
+### Verify a release
+
+Each GitHub release carries, as assets, the source archive `ibkr-tax-gemini-<version>.tar.gz`, its
+SBOM (`.spdx.json`, the list of dependencies), and `SHA256SUMS`. The workflow
+`.github/workflows/release.yml` builds them on a GitHub-hosted runner and signs a build-provenance
+attestation for the archive and the SBOM with Sigstore. No key is involved: the signature is tied to
+the workflow's identity, and it is recorded in the public Sigstore transparency log.
+
+Download the assets of a release and check them (needs the [GitHub CLI](https://cli.github.com/)):
+
+```bash
+gh release download v3.0.0 --repo Shearwater1978/ibkr-tax-gemini --dir release-check
+cd release-check
+
+# The files are the ones the workflow produced (nothing corrupted or replaced).
+sha256sum -c SHA256SUMS --ignore-missing      # macOS: shasum -a 256 -c SHA256SUMS --ignore-missing
+
+# The archive was built from this repository by its release workflow.
+gh attestation verify ibkr-tax-gemini-3.0.0.tar.gz --repo Shearwater1978/ibkr-tax-gemini
+```
+
+For a stricter check, add
+`--signer-workflow Shearwater1978/ibkr-tax-gemini/.github/workflows/release.yml`: verification then
+fails for a file signed by any other workflow of this repository.
+
+A passing `gh attestation verify` proves that the archive was built **from this repository by this
+workflow**, from the commit the attestation names, and has not changed since. It does not prove that
+the code is free of bugs or vulnerabilities, and the checksums alone prove only that the files match
+`SHA256SUMS`, which comes from the same release.
+
 ## ⚠️ Disclaimer
 Educational purpose only. Not financial advice.
