@@ -20,3 +20,10 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+
+  # Base image in the Dockerfile.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 2

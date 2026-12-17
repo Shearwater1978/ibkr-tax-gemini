@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
 
@@ -38,11 +38,11 @@ jobs:
 
     - name: Set up Python 3.12
       if: steps.change_scope.outputs.run_checks == 'true'
-      uses: actions/setup-python@v7  # Updated to v5 (recommended)
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: "3.12"
         cache: 'pip' # Bonus: Enable dependency caching for speed
-        
+
     - name: Install dependencies
       if: steps.change_scope.outputs.run_checks == 'true'
       run: |
@@ -77,7 +77,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
 
