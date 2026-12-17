@@ -16,14 +16,11 @@ const webPreferences = {
   preload: path.join(__dirname, 'preload.js')
 };
 
-// Every window (including ones opened from ticker links) may show only the
-// bundled dashboard page; other navigations and new windows are refused.
+// The app uses a single window: the page shows tickers in place, so every
+// new-window request is refused, and the window may show only the bundled
+// dashboard page.
 app.on('web-contents-created', (_event, contents) => {
-  contents.setWindowOpenHandler(({ url }) =>
-    isAppPage(url)
-      ? { action: 'allow', overrideBrowserWindowOptions: { webPreferences } }
-      : { action: 'deny' }
-  );
+  contents.setWindowOpenHandler(() => ({ action: 'deny' }));
   contents.on('will-navigate', (event, url) => {
     if (!isAppPage(url)) event.preventDefault();
   });
