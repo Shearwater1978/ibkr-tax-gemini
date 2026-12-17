@@ -17,12 +17,12 @@ The desktop application MUST detect when its local backend is ready before issui
 
 ### Requirement: Calculation workflow
 
-The dashboard MUST allow the user to select an available year, start one calculation at a time, show progress state, and display realized P&L, gross dividends, and open positions after success.
+The dashboard MUST load the results of the selected year as soon as the year is selected, one year at a time, show progress state while loading, and display realized P&L, gross dividends, and open positions after success.
 
 #### Scenario: Successful calculation
 
-- **WHEN** the user selects a year and starts calculation
-- **THEN** the calculate action is disabled while running and the returned summary is displayed when the report is ready
+- **WHEN** the user selects a year
+- **THEN** the year selector is disabled while loading and the returned summary is displayed when the results are ready
 
 ### Requirement: Error presentation
 

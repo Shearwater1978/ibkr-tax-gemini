@@ -20,7 +20,7 @@ The portal MUST provide top-level navigation with Dashboard, Tax Calculation, Da
 
 ### Requirement: Calculation on its own tab
 
-The year selector, calculate action, progress indicator, and calculation status or error messages MUST be located on the Tax Calculation tab, and the calculate action MUST be disabled while a calculation is running.
+The progress indicator and the calculation status or error messages MUST be located on the Tax Calculation tab, and the year selector MUST be disabled while results are loading.
 
 #### Scenario: Calculation fails
 
@@ -201,17 +201,17 @@ The top bar MUST group the Dividends, Analytics, and Portfolio views under a "Re
 
 ### Requirement: Global calculation controls
 
-The top bar MUST contain the year selector and a Calculate button available on every view. Starting a calculation MUST show the Workspace view with its progress indicator and status, and the Calculate button MUST be disabled while a calculation is running.
+The top bar MUST contain the year selector on every view. Selecting a year MUST load that year's results without any further action, keeping the current view; the year selector MUST be disabled while results are loading. There MUST NOT be a separate Calculate button. If loading fails, the Workspace view MUST be shown with the error.
 
 #### Scenario: Calculate from a report view
 
-- **WHEN** the user selects a year and presses Calculate while viewing Dividends
-- **THEN** the Workspace view with the progress indicator is shown, and on success the Dashboard is shown with the new results
+- **WHEN** the user selects another year while viewing Dividends
+- **THEN** the Dividends view stays open and shows the selected year's results
 
 #### Scenario: Calculation fails
 
-- **WHEN** a calculation started from the top bar fails
-- **THEN** the Workspace view remains visible with the error and previous results are unchanged
+- **WHEN** loading the selected year fails
+- **THEN** the Workspace view is shown with the error and previous results are unchanged
 
 ### Requirement: Workspace tab
 
@@ -229,21 +229,26 @@ The portal MUST provide a single Workspace tab that shows, on one page, the Tax 
 
 ### Requirement: Automatic data loading on start
 
-When the portal starts and the backend is ready, it MUST import the statement files, load the available years, select the latest year, and calculate it without any user action, showing the Dashboard when finished. A failed import MUST NOT prevent calculating already stored data. When no years are available, the portal MUST NOT calculate and MUST leave manual import available.
+On start, once the backend is ready, the portal MUST show the stored results of the latest year on the Dashboard without user action and then import the statement files; it MUST reload the years and refresh the results when that import adds records. A failed import MUST NOT prevent showing stored data. With no years the portal MUST NOT calculate, MUST leave manual import available, and MUST show the latest year once an import adds records.
 
 #### Scenario: Start with data
 
-- **WHEN** the portal starts with stored or importable data
-- **THEN** the Dashboard shows results for the latest year without interaction
+- **WHEN** the portal starts with stored data
+- **THEN** the Dashboard shows results for the latest year without waiting for the import
+
+#### Scenario: Import adds records
+
+- **WHEN** the start-up import adds records
+- **THEN** the years are reloaded and the Dashboard shows the recalculated latest year
 
 #### Scenario: Import fails
 
 - **WHEN** the automatic import fails but years exist in storage
-- **THEN** the latest year is still calculated and the import error is visible in the Workspace
+- **THEN** the latest year is still shown and the import error is visible in the Workspace
 
 #### Scenario: No data
 
-- **WHEN** no years are available
+- **WHEN** no years are available and the import adds none
 - **THEN** no calculation runs and the empty state remains
 
 ### Requirement: Currency switcher
