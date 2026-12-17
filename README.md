@@ -9,7 +9,7 @@
 
 ![Demo: import with Docker, then the portal and the PDF report on the sample statements](docs/demo.gif)
 
-*The portal on the fictional [sample statements](sample_statements/). Shown in a light style; the portal itself currently has a dark theme.*
+*The portal on the fictional [sample statements](sample_statements/).*
 
 ## 🚀 Key Features
 
@@ -228,11 +228,12 @@ The GUI starts a local backend on `127.0.0.1:8000`, waits for its `/health`
 endpoint, and uses the same encrypted database and report output as the CLI.
 It works in a single window: clicking a ticker shows its page in place, with
 the top bar still available; **← Back**, the **Tax Architect** link or `Esc`
-returns to the previous view.
+returns to the previous view. The ☀/☾ button in the top bar switches between
+the light (default) and dark theme; the choice is remembered.
 
 ### Web portal (browser)
 
-The same dark, tabbed portal also runs in a normal browser, without Electron.
+The same tabbed portal, with the same light/dark switch, also runs in a normal browser, without Electron.
 It needs only Python and the `.env` from the installation steps.
 
 1.  Start the backend (keep this terminal open):

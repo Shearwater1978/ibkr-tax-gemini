@@ -14,8 +14,8 @@ const os = require('os');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..', '..');
-// The GIF is recorded light. The portal has only a dark theme so far, so the light
-// look is injected CSS for the recording only; DEMO_THEME=dark records it as it is.
+// The portal's theme for the recording (light by default); the terminal and browser
+// frame drawn around it follow it.
 const THEME = process.env.DEMO_THEME === 'dark' ? 'dark' : 'light';
 const OUT = path.join(ROOT, 'docs', 'demo.gif');
 const IMAGE = 'ibkr-tax-assistant:demo';
@@ -163,15 +163,6 @@ function tour(win) {
   return { js, moveTo, center, click, scrollBy };
 }
 
-const LIGHT_PORTAL = `
-  html:root { --bg: #f4f5f8; --nav: #ffffff; --card: #ffffff; --card-2: #f7f8fb; --text: #1d2230; --muted: #687085;
-    --line: #e2e5ec; --blue: #1673cf; --green: #128458; --red: #d03b3b; --amber: #b87300; --violet: #6a4ee0; }
-  html .card, html .metric-box { box-shadow: 0 1px 3px rgba(16,24,40,.08); border: 1px solid var(--line); }
-  html .tab.active, html .menu-item:hover, html .menu-item.active { background: #e8ebf3; }
-  html .pill, html .btn-outline, html .loading-box { background: #e7f0fb; } html .btn-outline:hover { background: #d6e6f8; }
-  html .btn-primary { color: #fff; } html .btn-success { background: #e2f4ea; } html .btn-success:hover { background: #cdecdb; }
-  html .btn:disabled { background: #e6e8ed; color: #9aa0ad; } html .spinner { border-color: rgba(0,0,0,.1); }
-  html .logo { color: #fff; } html .menu-list, html .ticker-card { box-shadow: 0 8px 24px rgba(16,24,40,.12); }`;
 const LIGHT_TERMINAL = `
   html, body { background: #e9ecf2; } .win { background: #ffffff; box-shadow: 0 20px 60px rgba(16,24,40,.18); }
   .bar { background: #eef0f4; color: #687085; } pre { color: #1d2230; } .c { color: #000; } .o { color: #5b6275; }
@@ -181,7 +172,6 @@ const LIGHT_CHROME = `
   .bar { background: #fff; border-bottom: 1px solid #e2e5ec; } .nav { color: #8a90a0; }
   .url { background: #f0f2f6; color: #1d2230; } .url span { color: #687085; }`;
 const themed = (html, light) => (THEME === 'light' ? html.replace('</style>', `${light}</style>`) : html);
-const styleTab = win => (THEME === 'light' ? win.webContents.insertCSS(LIGHT_PORTAL) : null);
 
 const esc = text => String(text).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const htmlUrl = html => `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
@@ -315,8 +305,10 @@ async function recordPortal(rec, pdfPath, importOutput) {
     tickerTab.pendingUrl = url;
     return { action: 'deny' };
   });
+  // The theme is the portal's own setting, kept in its localStorage.
   await win.loadURL(URL);
-  await styleTab(win);
+  await win.webContents.executeJavaScript(`localStorage.setItem('taxTheme', '${THEME}'); 1`);
+  await win.loadURL(URL);
   const t = tour(win);
   await t.js(CURSOR);
   // Stored results and the start-up import settle first.
@@ -352,7 +344,6 @@ async function recordPortal(rec, pdfPath, importOutput) {
   for (let i = 0; i < 40 && !tickerTab; i++) await wait(100);
   if (tickerTab) {
     await tickerTab.loadURL(tickerTab.pendingUrl);
-    await styleTab(tickerTab);
     const tab = tour(tickerTab);
     await wait(400);
     rec.chrome = { tabs: [portalTab, { title: tickerTab.getTitle(), active: true }], url: shownUrl(tickerTab.pendingUrl) };
@@ -369,6 +360,10 @@ async function recordPortal(rec, pdfPath, importOutput) {
   await t.moveTo(...(await t.center('#currencySelect')), 600);
   await t.js(`setCurrency('USD'); 1`); await wait(1600);
   await t.js(`setCurrency('PLN'); 1`); await wait(600);
+
+  // Theme switch, there and back.
+  await t.click('#themeBtn'); await wait(1600);
+  await t.click('#themeBtn', 200); await wait(700);
 
   // Reports.
   for (const page of ['page-dividends', 'page-analytics', 'page-portfolio']) {

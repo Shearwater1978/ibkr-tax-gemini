@@ -31,6 +31,7 @@ Modular architecture separating Data Ingestion, Encryption, Logic, and Reporting
 
 ### 2.5. Deployment
 * **Local:** CLI (`main.py`), desktop app (Electron, `gui/`) or browser portal served by `gui/backend/api.py`.
+* **UI theme:** the desktop app and the portal share `gui/ui/index.html`, which has a light (default) and a dark theme. Every color is a CSS variable of `:root` (light) or `:root[data-theme="dark"]`; the top-bar switch stores the choice in `localStorage` (`taxTheme`), and a script in `<head>` applies it before the first paint. Reports are not themed.
 * **Docker (`Dockerfile`, `compose.yaml`, `Makefile`):** portal and CLI in a local image (Python 3.12, SQLCipher 4, non-root). `data/` (read-only), `db/` and `output/` are mounted, `.env` is passed at run time, and `.dockerignore` is an allow-list of code. The container sets `API_HOST=0.0.0.0` (published on host `127.0.0.1` only), `REPORT_DELIVERY=download` and `IB_INTEGRATIONS=false`.
 
 ## 3. Database Schema
