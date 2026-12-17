@@ -47,6 +47,7 @@ Project: **IBKR Tax Assistant** — Python tool that turns Interactive Brokers d
 
 ## 4. Code style and quality
 - Python **3.12**. Runtime dependencies in `requirements.txt`, test/lint/format tools in `requirements-dev.txt`; add new ones only when necessary.
+- After changing `requirements.txt`, regenerate the hashed `requirements-lock.txt` (command in README, "Pinned dependencies"); CI fails while they differ.
 - Formatting: **black 26.5.1** (`black --check .` must pass). Pre-commit also enforces trailing whitespace, EOF newline, YAML validity, no large files.
 - Lint: **flake8**, blocking set `E9,F63,F7,F82`, max line length 127.
 - Make surgical changes; no unrelated refactors. Comment only non-obvious code.

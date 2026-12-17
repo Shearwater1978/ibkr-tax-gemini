@@ -3,6 +3,7 @@
 *
 !main.py
 !requirements.txt
+!requirements-lock.txt
 !src/
 !gui/backend/
 !gui/ui/

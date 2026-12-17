@@ -4,6 +4,9 @@ on:
   # Trigger only on Pull Requests
   pull_request:
     branches: [ "main", "master" ]
+  # Weekly: new CVEs appear without code changes.
+  schedule:
+    - cron: "23 5 * * 1"
   # Allow manual trigger via GitHub UI
   workflow_dispatch:
 
@@ -11,13 +14,15 @@ permissions:
   contents: read
 
 jobs:
+  # Job name is a required status check; keep it.
   bandit:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         fetch-depth: 0
+        persist-credentials: false
 
     - name: Detect Python-relevant changes
       id: change_scope
@@ -25,7 +30,7 @@ jobs:
         BASE_SHA: ${{ github.event.pull_request.base.sha }}
         HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       run: |
-        if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+        if [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
           echo "run_checks=true" >> "$GITHUB_OUTPUT"
         else
           changed_files=$(git diff --name-only "$BASE_SHA...$HEAD_SHA")
@@ -38,26 +43,70 @@ jobs:
 
     - name: Set up Python 3.12
       if: steps.change_scope.outputs.run_checks == 'true'
-      uses: actions/setup-python@v7 # Updated to v5
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
       with:
         python-version: "3.12"
-        
+
     - name: Install Bandit
       if: steps.change_scope.outputs.run_checks == 'true'
-      run: pip install bandit
-      
+      run: pip install "bandit==1.9.4"
+
     - name: Run Bandit Scan
       if: steps.change_scope.outputs.run_checks == 'true'
       run: |
-        # Generate JSON report (won't break build due to --exit-zero, per configuration)
-        bandit -r src/ -f json -o bandit-report.json --exit-zero
-        
-        # Console output for logs (remove --exit-zero to fail build on High severities)
-        bandit -r src/ -ll
+        # Same scope and threshold as the pre-commit hook: all app code, medium+ fails.
+        bandit -r src gui/backend tools main.py -f json -o bandit-report.json --exit-zero
+        bandit -r src gui/backend tools main.py -ll
 
     - name: Upload Security Report
       if: steps.change_scope.outputs.run_checks == 'true'
-      uses: actions/upload-artifact@v7
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
         name: bandit-report
         path: bandit-report.json
+
+  # Known CVEs in the pinned runtime dependencies (PyPI advisory data).
+  pip-audit:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Set up Python 3.12
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.12"
+
+    - name: Install pip-audit
+      run: pip install "pip-audit==2.10.1"
+
+    - name: Audit pinned dependencies
+      # Look up every pinned version (with its hash) without resolving again.
+      run: pip-audit -r requirements-lock.txt --require-hashes --disable-pip --strict
+
+  # requirements-lock.txt must match requirements.txt.
+  lock:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Set up Python 3.12
+      uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+      with:
+        python-version: "3.12"
+
+    - name: Install pip-tools
+      run: pip install "pip-tools==7.7.0"
+
+    - name: Check the lock is current
+      run: |
+        # Re-resolving keeps existing pins; a diff means requirements.txt changed
+        # without regenerating the lock (see README, "Pinned dependencies").
+        pip-compile --quiet --generate-hashes --allow-unsafe --strip-extras \
+          --output-file requirements-lock.txt requirements.txt
+        git diff --exit-code requirements-lock.txt
