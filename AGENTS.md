@@ -31,7 +31,7 @@ Project: **IBKR Tax Assistant** — Python tool that turns Interactive Brokers d
 
 ## 2a. Tax-logic invariants (do not change without an OpenSpec change)
 - **FIFO** matching (queue-based), per instrument identity.
-- **NBP FX rates**: strict **T-1** (previous business day) rule; monthly batch caching (cache in `cache/`, git-ignored).
+- **NBP FX rates**: strict **T-1** (previous business day) rule; monthly batch caching; completed months are stored in the encrypted DB (`nbp_rates`, `nbp_rate_months`) and downloaded during import.
 - Withholding tax is linked to its dividends; split/corporate-action handling must stay covered by tests.
 - Parser normalizes dates to ISO, strips metadata/total rows; `transactions` table is the single source of truth.
 - Results must be reproducible and covered by tests — never "fix" numbers by editing fixtures to match output.

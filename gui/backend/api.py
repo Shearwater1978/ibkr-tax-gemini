@@ -35,6 +35,7 @@ from src.diagnostics import CalculationError, ReportExportError
 from src.excel_exporter import export_to_excel
 from src.processing import process_yearly_data
 from src.nbp import get_nbp_rate
+from src.rate_store import DISPLAY_CURRENCIES, persistent_rates, year_end_rate_date
 from src.fifo_coverage import PlannedSale, check_coverage
 from src.duplicates import unmatched_inventory_hint
 from src.ib_connector import (
@@ -303,9 +304,9 @@ def coverage_check(request: CoverageRequest):
 
 
 def get_fx_rates(year: int) -> dict:
-    rate_date = min(date(year, 12, 31), date.today()).isoformat()
+    rate_date = year_end_rate_date(year)
     rates = {}
-    for currency in ("USD", "EUR"):
+    for currency in DISPLAY_CURRENCIES:
         try:
             rates[currency] = float(get_nbp_rate(currency, rate_date))
         except Exception:
@@ -367,9 +368,11 @@ def calculate_report(year: int):
         if not raw_trades:
             raise HTTPException(status_code=404, detail="No data found")
 
-        realized_gains, dividends, inventory, diagnostics = process_yearly_data(
-            raw_trades, year, include_diagnostics=True
-        )
+        with persistent_rates(DBConnector):
+            realized_gains, dividends, inventory, diagnostics = process_yearly_data(
+                raw_trades, year, include_diagnostics=True
+            )
+            fx = get_fx_rates(year)
         output_dir = project_root / "output"
         output_dir.mkdir(parents=True, exist_ok=True)
         excel_path, pdf_path = get_file_paths(year)
@@ -443,7 +446,7 @@ def calculate_report(year: int):
                 }
                 for r in realized_gains
             ],
-            "fx": get_fx_rates(year),
+            "fx": fx,
             "complete": not errors,
             "inventory": [
                 {
