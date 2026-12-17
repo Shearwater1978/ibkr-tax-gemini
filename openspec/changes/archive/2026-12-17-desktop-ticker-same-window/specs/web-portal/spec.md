@@ -7,7 +7,7 @@
 
 ### Requirement: Ticker page
 
-Every ticker in the Dashboard, Dividends, Analytics, and Portfolio views MUST link to a ticker page. In a browser the page MUST open in a new tab; in the desktop application it MUST replace the current view in the same window, and returning MUST restore the previous view. For the most recently calculated year the page MUST show realized P&L, dividends, total result, open cost, and share of total open cost, and tables of its sales, dividend payments, and open lots in the selected display currency. It MUST link back to the portal, show an empty state when no calculation is available, and render ticker text without interpreting markup.
+Every ticker in the Dashboard, Dividends, Analytics, and Portfolio views MUST link to a ticker page for the most recently calculated year. In a browser the page MUST open in a new tab; in the desktop application it MUST replace the current view in the same window, and returning MUST restore the previous view. The page MUST link back to the portal and render ticker text without interpreting markup.
 
 #### Scenario: Open a ticker
 
@@ -28,6 +28,11 @@ Every ticker in the Dashboard, Dividends, Analytics, and Portfolio views MUST li
 
 - **WHEN** the ticker page is shown in the desktop application
 - **THEN** the top bar with the views, currency, and year stays available, and selecting a view leaves the ticker page
+
+#### Scenario: Ticker page content
+
+- **WHEN** the ticker page is opened and a calculation was saved
+- **THEN** it shows realized P&L, dividends, total result, open cost, and share of total open cost, and tables of the ticker's sales, dividend payments, and open lots in the selected display currency
 
 #### Scenario: No calculation available
 

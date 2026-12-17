@@ -48,7 +48,7 @@ The Dashboard MUST show an empty state with a link to the Tax Calculation tab un
 
 ### Requirement: Per-ticker breakdown
 
-The Dashboard MUST present a per-ticker breakdown as a proportional chart and a table with ticker, number of sales, P&L, gross dividends, and share. Share MUST be derived from the ticker's absolute P&L plus dividends relative to the total, and ticker symbols MUST be rendered as text, not markup.
+The Dashboard MUST present a per-ticker breakdown as a proportional chart and a table with ticker, number of sales, P&L, gross dividends, and share. Share MUST be derived from the ticker's absolute P&L plus dividends relative to the total, and ticker symbols MUST be rendered as text, not markup. The number of tickers MUST be shown, hovering a chart slice MUST identify it, and the table MUST indicate when more rows sit below its visible part.
 
 #### Scenario: Losing ticker
 
@@ -59,6 +59,21 @@ The Dashboard MUST present a per-ticker breakdown as a proportional chart and a 
 
 - **WHEN** a ticker value contains markup characters
 - **THEN** they are displayed literally and not interpreted
+
+#### Scenario: Ticker count
+
+- **WHEN** a calculation is shown on the Dashboard
+- **THEN** a tile shows the number of tickers with sales or dividends in the year, and while the table is filtered it also shows how many tickers match
+
+#### Scenario: Hover a chart slice
+
+- **WHEN** the user hovers a slice of the chart
+- **THEN** a card shows the ticker, or "Other" with the number of grouped tickers, with its share, realized P&L, dividends, and total result in the selected display currency
+
+#### Scenario: More rows below
+
+- **WHEN** the ticker table has rows below its visible part
+- **THEN** its bottom edge fades out and a control over it shows how many rows are below and scrolls the table down when selected, and both disappear once the end of the list is reached
 
 ### Requirement: Large portfolio usability
 
@@ -270,14 +285,34 @@ The top bar MUST offer a currency selector with PLN, USD, and EUR. Selecting a c
 - **WHEN** the display rate for a currency is missing from the calculation response
 - **THEN** that currency is disabled and PLN is shown
 
-### Requirement: Ticker page in a new tab
+### Requirement: Ticker page
 
-Every ticker in the Dashboard, Dividends, Analytics, and Portfolio views MUST link to a ticker page opened in a new browser tab. For the most recently calculated year the page MUST show realized P&L, dividends, total result, open cost, and share of total open cost, and tables of its sales, dividend payments, and open lots in the selected display currency. It MUST link back to the portal, show an empty state when no calculation is available, and render ticker text without interpreting markup.
+Every ticker in the Dashboard, Dividends, Analytics, and Portfolio views MUST link to a ticker page for the most recently calculated year. In a browser the page MUST open in a new tab; in the desktop application it MUST replace the current view in the same window, and returning MUST restore the previous view. The page MUST link back to the portal and render ticker text without interpreting markup.
 
 #### Scenario: Open a ticker
 
-- **WHEN** the user selects a ticker in any table
+- **WHEN** the user selects a ticker in any table in a browser
 - **THEN** a new browser tab opens with the ticker page and the original view stays unchanged
+
+#### Scenario: Open a ticker in the desktop application
+
+- **WHEN** the user selects a ticker in any table in the desktop application
+- **THEN** the ticker page is shown in the same window and no new window opens
+
+#### Scenario: Return from a ticker in the desktop application
+
+- **WHEN** the user selects Back, follows the link back, or presses Escape on the ticker page in the desktop application
+- **THEN** the previous view is shown again with its selected year, filters, and scroll position
+
+#### Scenario: Navigation on the ticker page in the desktop application
+
+- **WHEN** the ticker page is shown in the desktop application
+- **THEN** the top bar with the views, currency, and year stays available, and selecting a view leaves the ticker page
+
+#### Scenario: Ticker page content
+
+- **WHEN** the ticker page is opened and a calculation was saved
+- **THEN** it shows realized P&L, dividends, total result, open cost, and share of total open cost, and tables of the ticker's sales, dividend payments, and open lots in the selected display currency
 
 #### Scenario: No calculation available
 
