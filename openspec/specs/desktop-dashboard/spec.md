@@ -41,3 +41,12 @@ The desktop renderer MUST not receive unrestricted Node.js integration, and the 
 
 - **WHEN** the renderer loads the dashboard
 - **THEN** direct Node.js APIs are unavailable to page scripts and privileged operations remain behind the preload boundary
+
+### Requirement: Single application window
+
+The desktop application MUST show all of its views in one window and MUST refuse every request from the page to open another window.
+
+#### Scenario: Page requests a new window
+
+- **WHEN** the page asks to open a window, for example through a link with a new-tab target or a modifier click
+- **THEN** no window is opened and the current window stays as it is
