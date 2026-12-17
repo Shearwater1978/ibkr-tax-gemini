@@ -1,0 +1,407 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,BrokerName,Interactive Brokers Central Europe Zrt.
+Statement,Data,Title,Activity Statement
+Statement,Data,Period,"January 1, 2026 - November 30, 2026"
+Statement,Data,WhenGenerated,"2026-12-01, 10:00:00 EST"
+Account Information,Header,Field Name,Field Value
+Account Information,Data,Name,Demo User
+Account Information,Data,Account,U12345678
+Account Information,Data,Account Type,Individual
+Account Information,Data,Customer Type,Individual
+Account Information,Data,Account Capabilities,Cash
+Account Information,Data,Base Currency,USD
+Net Asset Value,Header,Asset Class,Prior Total,Current Long,Current Short,Current Total,Change
+Net Asset Value,Data,Cash,17160.21,21519.46,0,21519.46,4359.25
+Net Asset Value,Data,Stock,113177.57,215293.38,0,215293.38,102115.81
+Net Asset Value,Data,Total,130337.78,236812.84,0,236812.84,106475.06
+Open Positions,Header,DataDiscriminator,Asset Category,Currency,Symbol,Quantity,Mult,Cost Price,Cost Basis,Close Price,Value,Unrealized P/L,Code
+Open Positions,Data,Summary,Stocks,USD,KO,55,1,49.73,2735.17,58.20,3201.00,465.83,
+Open Positions,Data,Summary,Stocks,USD,PEP,32,1,217.33,6954.64,228.45,7310.40,355.76,
+Open Positions,Data,Summary,Stocks,USD,JNJ,35,1,158.57,5549.88,149.19,5221.65,-328.23,
+Open Positions,Data,Summary,Stocks,USD,PG,91,1,139.11,12658.88,164.40,14960.40,2301.52,
+Open Positions,Data,Summary,Stocks,USD,O,68,1,89.45,6082.91,105.02,7141.36,1058.45,
+Open Positions,Data,Summary,Stocks,USD,MO,148,1,45.70,6764.15,50.09,7413.32,649.17,
+Open Positions,Data,Summary,Stocks,USD,VZ,202,1,39.35,7949.43,35.97,7265.94,-683.49,
+Open Positions,Data,Summary,Stocks,USD,XOM,56,1,75.89,4250.01,68.99,3863.44,-386.57,
+Open Positions,Data,Summary,Stocks,USD,ABBV,40,1,134.06,5362.35,136.86,5474.40,112.05,
+Open Positions,Data,Summary,Stocks,USD,AAPL,39,1,259.27,10111.42,396.88,15478.32,5366.90,
+Open Positions,Data,Summary,Stocks,USD,MSFT,5,1,603.74,3018.71,674.41,3372.05,353.34,
+Open Positions,Data,Summary,Stocks,USD,NVDA,138,1,85.80,11840.39,227.59,31407.42,19567.03,
+Open Positions,Data,Summary,Stocks,USD,AMZN,106,1,83.85,8888.40,76.48,8106.88,-781.52,
+Open Positions,Data,Summary,Stocks,USD,GOOGL,57,1,130.50,7438.53,133.64,7617.48,178.95,
+Open Positions,Data,Summary,Stocks,USD,META,30,1,356.70,10700.88,392.20,11766.00,1065.12,
+Open Positions,Data,Summary,Stocks,USD,TSLA,18,1,253.13,4556.32,494.77,8905.86,4349.54,
+Open Positions,Data,Summary,Stocks,USD,AMD,69,1,81.93,5652.92,104.19,7189.11,1536.19,
+Open Positions,Data,Summary,Stocks,USD,VOO,17,1,460.15,7822.50,539.83,9177.11,1354.61,
+Open Positions,Data,Summary,Stocks,USD,SCHD,117,1,79.57,9309.89,81.03,9480.51,170.62,
+Open Positions,Data,Summary,Stocks,USD,QQQ,8,1,407.21,3257.69,538.50,4308.00,1050.31,
+Open Positions,Data,Summary,Stocks,EUR,VWRL,116,1,97.83,11347.86,103.92,12054.72,706.86,
+Open Positions,Data,Summary,Stocks,USD,BND,105,1,73.80,7749.26,76.12,7992.60,243.34,
+Open Positions,Data,Summary,Stocks,USD,TLT,11,1,84.56,930.15,57.18,628.98,-301.17,
+Open Positions,Data,Summary,Stocks,USD,IEF,82,1,105.66,8664.00,110.17,9033.94,369.94,
+Open Positions,Data,Summary,Stocks,EUR,IEGA,53,1,108.65,5758.56,104.09,5516.77,-241.79,
+Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,Date/Time,Quantity,T. Price,C. Price,Proceeds,Comm/Fee,Basis,Realized P/L,MTM P/L,Code
+Trades,Data,Order,Stocks,USD,IEF,"2026-01-01, 11:27:00",17,106.63,106.63,-1812.71,-1.00,1813.71,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PEP,"2026-01-06, 12:22:00",6,233.90,233.90,-1403.40,-1.00,1404.40,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,VWRL,"2026-01-08, 12:30:00",15,96.37,96.37,-1445.55,-1.25,1446.80,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,JNJ,"2026-01-09, 14:45:00",-4,164.33,164.33,657.32,-1.00,-586.74,69.58,0.00,C
+Trades,Data,Order,Stocks,EUR,IEGA,"2026-01-16, 09:37:00",-3,109.22,109.22,327.66,-1.25,-321.44,4.97,0.00,C
+Trades,Data,Order,Stocks,USD,MSFT,"2026-01-16, 11:10:00",2,546.72,546.72,-1093.44,-1.00,1094.44,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,O,"2026-01-26, 13:38:00",8,99.17,99.17,-793.36,-1.00,794.36,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VZ,"2026-01-26, 11:38:00",16,42.64,42.64,-682.24,-1.00,683.24,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,SCHD,"2026-01-27, 13:24:00",11,76.36,76.36,-839.96,-1.00,840.96,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AAPL,"2026-01-30, 15:03:00",2,269.90,269.90,-539.80,-1.00,540.80,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,QQQ,"2026-02-05, 12:22:00",-8,398.15,398.15,3185.20,-1.00,-2963.17,221.03,0.00,C
+Trades,Data,Order,Stocks,USD,XOM,"2026-02-06, 15:22:00",16,71.82,71.82,-1149.12,-1.00,1150.12,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VOO,"2026-02-10, 10:11:00",-11,398.21,398.21,4380.31,-1.00,-4921.42,-542.11,0.00,C
+Trades,Data,Order,Stocks,USD,KO,"2026-02-12, 10:54:00",-10,53.60,53.60,536.00,-1.00,-642.97,-107.97,0.00,C
+Trades,Data,Order,Stocks,USD,MO,"2026-02-12, 14:30:00",49,40.36,40.36,-1977.64,-1.00,1978.64,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TSLA,"2026-02-12, 11:58:00",12,166.26,166.26,-1995.12,-1.00,1996.12,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VZ,"2026-02-13, 10:32:00",45,41.53,41.53,-1868.85,-1.00,1869.85,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,GOOGL,"2026-02-25, 14:30:00",9,142.52,142.52,-1282.68,-1.00,1283.68,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,XOM,"2026-02-25, 11:03:00",13,79.99,79.99,-1039.87,-1.00,1040.87,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,BND,"2026-02-26, 12:45:00",20,75.21,75.21,-1504.20,-1.00,1505.20,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,ABBV,"2026-02-26, 14:56:00",5,150.30,150.30,-751.50,-1.00,752.50,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,MO,"2026-02-26, 10:41:00",-105,39.78,39.78,4176.90,-1.00,-4591.15,-415.25,0.00,C
+Trades,Data,Order,Stocks,USD,ABBV,"2026-03-03, 14:09:00",10,152.78,152.78,-1527.80,-1.00,1528.80,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMZN,"2026-03-05, 10:16:00",16,75.78,75.78,-1212.48,-1.00,1213.48,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,QQQ,"2026-03-05, 14:05:00",3,406.71,406.71,-1220.13,-1.00,1221.13,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PG,"2026-03-09, 11:29:00",11,144.05,144.05,-1584.55,-1.00,1585.55,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,ABBV,"2026-03-09, 10:15:00",-18,151.77,151.77,2731.86,-1.00,-2579.99,150.87,0.00,C
+Trades,Data,Order,Stocks,USD,VOO,"2026-03-17, 10:03:00",3,462.79,462.79,-1388.37,-1.00,1389.37,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TSLA,"2026-03-19, 13:45:00",-17,151.92,151.92,2582.64,-1.00,-3743.63,-1161.99,0.00,C
+Trades,Data,Order,Stocks,USD,MO,"2026-03-30, 10:27:00",34,42.94,42.94,-1459.96,-1.00,1460.96,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,MO,"2026-03-30, 15:44:00",44,42.94,42.94,-1889.36,-1.00,1890.36,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,XOM,"2026-03-31, 14:53:00",12,81.31,81.31,-975.72,-1.00,976.72,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PEP,"2026-04-01, 10:55:00",8,225.19,225.19,-1801.52,-1.00,1802.52,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,GOOGL,"2026-04-03, 12:54:00",-8,141.80,141.80,1134.40,-1.00,-977.22,156.18,0.00,C
+Trades,Data,Order,Stocks,USD,AMD,"2026-04-03, 15:53:00",15,75.74,75.74,-1136.10,-1.00,1137.10,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,JNJ,"2026-04-08, 12:44:00",-3,154.37,154.37,463.11,-1.00,-451.09,11.02,0.00,C
+Trades,Data,Order,Stocks,USD,GOOGL,"2026-04-13, 10:17:00",8,142.56,142.56,-1140.48,-1.00,1141.48,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,META,"2026-04-13, 15:44:00",3,370.86,370.86,-1112.58,-1.00,1113.58,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMD,"2026-04-13, 14:20:00",14,83.89,83.89,-1174.46,-1.00,1175.46,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,IEF,"2026-04-14, 10:58:00",14,105.40,105.40,-1475.60,-1.00,1476.60,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,IEF,"2026-04-15, 10:50:00",11,105.28,105.28,-1158.08,-1.00,1159.08,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,META,"2026-04-15, 10:02:00",2,349.62,349.62,-699.24,-1.00,700.24,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,XOM,"2026-04-20, 09:54:00",13,71.60,71.60,-930.80,-1.00,931.80,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMD,"2026-04-27, 10:34:00",5,99.21,99.21,-496.05,-1.00,497.05,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,ABBV,"2026-05-01, 10:55:00",-8,141.38,141.38,1131.04,-1.00,-1200.62,-70.58,0.00,C
+Trades,Data,Order,Stocks,EUR,IEGA,"2026-05-01, 10:40:00",18,108.15,108.15,-1946.70,-1.25,1947.95,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,META,"2026-05-04, 09:42:00",4,346.10,346.10,-1384.40,-1.00,1385.40,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VZ,"2026-05-06, 13:58:00",38,41.38,41.38,-1572.44,-1.00,1573.44,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,KO,"2026-05-06, 14:14:00",27,48.07,48.07,-1297.89,-1.00,1298.89,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMZN,"2026-05-06, 14:12:00",12,74.93,74.93,-899.16,-1.00,900.16,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,QQQ,"2026-05-12, 12:22:00",-3,454.50,454.50,1363.50,-1.00,-1126.54,235.96,0.00,C
+Trades,Data,Order,Stocks,USD,IEF,"2026-05-14, 10:21:00",9,104.61,104.61,-941.49,-1.00,942.49,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TSLA,"2026-05-20, 11:43:00",5,232.87,232.87,-1164.35,-1.00,1165.35,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,IEGA,"2026-05-26, 10:30:00",9,109.53,109.53,-985.77,-1.25,987.02,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMZN,"2026-05-27, 13:12:00",9,70.91,70.91,-638.19,-1.00,639.19,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,BND,"2026-06-02, 13:05:00",-30,75.20,75.20,2256.00,-1.00,-2163.68,91.32,0.00,C
+Trades,Data,Order,Stocks,USD,MSFT,"2026-06-09, 14:51:00",-2,648.30,648.30,1296.60,-1.00,-953.29,342.31,0.00,C
+Trades,Data,Order,Stocks,USD,NVDA,"2026-06-15, 12:56:00",15,96.95,96.95,-1454.25,-1.00,1455.25,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMD,"2026-06-15, 12:51:00",16,101.46,101.46,-1623.36,-1.00,1624.36,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,ABBV,"2026-06-17, 10:04:00",-5,160.06,160.06,800.30,-1.00,-764.40,34.90,0.00,C
+Trades,Data,Order,Stocks,USD,IEF,"2026-06-19, 10:49:00",9,103.81,103.81,-934.29,-1.00,935.29,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,MSFT,"2026-06-26, 12:11:00",2,723.26,723.26,-1446.52,-1.00,1447.52,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TSLA,"2026-06-26, 11:26:00",5,234.29,234.29,-1171.45,-1.00,1172.45,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,VWRL,"2026-06-26, 12:29:00",12,95.65,95.65,-1147.80,-1.25,1149.05,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TSLA,"2026-06-29, 10:57:00",2,222.70,222.70,-445.40,-1.00,446.40,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PG,"2026-06-29, 10:09:00",7,151.85,151.85,-1062.95,-1.00,1063.95,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,IEGA,"2026-07-06, 12:07:00",12,110.63,110.63,-1327.56,-1.25,1328.81,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,IEF,"2026-07-13, 13:45:00",8,105.33,105.33,-842.64,-1.00,843.64,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PEP,"2026-07-14, 10:29:00",7,212.96,212.96,-1490.72,-1.00,1491.72,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,VWRL,"2026-07-16, 14:39:00",17,97.75,97.75,-1661.75,-1.25,1663.00,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VOO,"2026-07-16, 11:05:00",1,483.85,483.85,-483.85,-1.00,484.85,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,KO,"2026-07-17, 15:32:00",-15,50.78,50.78,761.70,-1.00,-833.48,-72.78,0.00,C
+Trades,Data,Order,Stocks,USD,O,"2026-07-20, 09:44:00",12,97.84,97.84,-1174.08,-1.00,1175.08,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,O,"2026-07-21, 14:44:00",10,99.30,99.30,-993.00,-1.00,994.00,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PG,"2026-07-23, 14:53:00",4,155.76,155.76,-623.04,-1.00,624.04,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,VWRL,"2026-07-30, 14:47:00",12,95.80,95.80,-1149.60,-1.25,1150.85,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,META,"2026-07-30, 10:49:00",2,331.08,331.08,-662.16,-1.00,663.16,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMD,"2026-07-30, 13:04:00",-39,138.38,138.38,5396.82,-1.00,-2627.34,2768.48,0.00,C
+Trades,Data,Order,Stocks,USD,QQQ,"2026-08-03, 11:31:00",2,505.50,505.50,-1011.00,-1.00,1012.00,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AAPL,"2026-08-06, 14:49:00",4,373.08,373.08,-1492.32,-1.00,1493.32,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,MO,"2026-08-14, 13:20:00",35,50.12,50.12,-1754.20,-1.00,1755.20,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VZ,"2026-08-14, 14:13:00",39,39.41,39.41,-1536.99,-1.00,1537.99,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,SCHD,"2026-08-14, 13:20:00",10,78.35,78.35,-783.50,-1.00,784.50,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TSLA,"2026-08-17, 13:13:00",4,298.08,298.08,-1192.32,-1.00,1193.32,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,SCHD,"2026-08-17, 13:34:00",17,77.16,77.16,-1311.72,-1.00,1312.72,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,XOM,"2026-08-20, 15:40:00",-47,73.49,73.49,3454.03,-1.00,-3591.08,-138.05,0.00,C
+Trades,Data,Order,Stocks,USD,ABBV,"2026-08-20, 15:02:00",8,130.16,130.16,-1041.28,-1.00,1042.28,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TLT,"2026-08-27, 13:39:00",-8,64.56,64.56,516.48,-1.00,-677.21,-161.73,0.00,C
+Trades,Data,Order,Stocks,USD,VZ,"2026-09-02, 10:10:00",41,37.30,37.30,-1529.30,-1.00,1530.30,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,IEF,"2026-09-04, 10:45:00",-26,107.12,107.12,2785.12,-1.00,-2678.63,105.49,0.00,C
+Trades,Data,Order,Stocks,USD,SCHD,"2026-09-04, 10:50:00",24,78.53,78.53,-1884.72,-1.00,1885.72,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VOO,"2026-09-04, 15:26:00",3,484.33,484.33,-1452.99,-1.00,1453.99,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,JNJ,"2026-09-08, 10:13:00",10,174.26,174.26,-1742.60,-1.00,1743.60,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,KO,"2026-09-09, 12:48:00",28,51.26,51.26,-1435.28,-1.00,1436.28,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,AMZN,"2026-09-15, 15:50:00",11,76.17,76.17,-837.87,-1.00,838.87,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,XOM,"2026-09-24, 14:13:00",17,72.22,72.22,-1227.74,-1.00,1228.74,0.00,0.00,O
+Trades,Data,Order,Stocks,EUR,IEGA,"2026-09-24, 14:27:00",6,106.06,106.06,-636.36,-1.25,637.61,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VOO,"2026-09-28, 14:20:00",1,500.93,500.93,-500.93,-1.00,501.93,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,SCHD,"2026-10-01, 11:19:00",13,77.10,77.10,-1002.30,-1.00,1003.30,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,PEP,"2026-10-07, 13:07:00",4,219.44,219.44,-877.76,-1.00,878.76,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TSLA,"2026-10-14, 10:53:00",1,411.46,411.46,-411.46,-1.00,412.46,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,GOOGL,"2026-10-16, 12:35:00",-12,141.51,141.51,1698.12,-1.00,-1426.23,270.89,0.00,C
+Trades,Data,Order,Stocks,USD,VZ,"2026-10-20, 12:25:00",40,36.96,36.96,-1478.40,-1.00,1479.40,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,MO,"2026-10-23, 09:49:00",22,51.44,51.44,-1131.68,-1.00,1132.68,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,ABBV,"2026-10-27, 11:08:00",8,131.16,131.16,-1049.28,-1.00,1050.28,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,TSLA,"2026-10-28, 15:15:00",-21,421.47,421.47,8850.87,-1.00,-3596.61,5253.26,0.00,C
+Trades,Data,Order,Stocks,USD,MO,"2026-10-29, 12:01:00",-64,51.20,51.20,3276.80,-1.00,-2667.22,608.58,0.00,C
+Trades,Data,Order,Stocks,USD,AAPL,"2026-10-29, 09:49:00",-13,362.12,362.12,4707.56,-1.00,-2622.65,2083.91,0.00,C
+Trades,Data,Order,Stocks,USD,ABBV,"2026-11-06, 13:11:00",19,131.81,131.81,-2504.39,-1.00,2505.39,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,GOOGL,"2026-11-09, 12:09:00",15,130.20,130.20,-1953.00,-1.00,1954.00,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,BND,"2026-11-11, 12:02:00",26,77.87,77.87,-2024.62,-1.00,2025.62,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,NVDA,"2026-11-11, 10:15:00",10,240.33,240.33,-2403.30,-1.00,2404.30,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,META,"2026-11-17, 10:52:00",6,346.30,346.30,-2077.80,-1.00,2078.80,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,JNJ,"2026-11-18, 13:42:00",11,150.46,150.46,-1655.06,-1.00,1656.06,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,VZ,"2026-11-18, 11:22:00",-76,35.57,35.57,2703.32,-1.00,-3309.18,-606.86,0.00,C
+Trades,Data,Order,Stocks,USD,TLT,"2026-11-19, 15:11:00",-3,57.39,57.39,172.17,-1.00,-250.95,-79.78,0.00,C
+Trades,Data,Order,Stocks,USD,GOOGL,"2026-11-19, 11:15:00",17,124.12,124.12,-2110.04,-1.00,2111.04,0.00,0.00,O
+Trades,Data,Order,Stocks,USD,NVDA,"2026-11-25, 12:36:00",7,222.23,222.23,-1555.61,-1.00,1556.61,0.00,0.00,O
+Deposits & Withdrawals,Header,Currency,Settle Date,Description,Amount
+Deposits & Withdrawals,Data,USD,2026-01-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2026-01-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2026-02-02,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2026-02-02,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2026-03-02,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2026-03-02,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2026-04-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2026-04-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2026-05-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2026-05-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2026-06-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2026-06-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2026-07-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2026-07-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2026-08-03,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2026-08-03,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2026-09-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2026-09-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2026-10-01,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2026-10-01,Electronic Fund Transfer,700.00
+Deposits & Withdrawals,Data,USD,2026-11-02,Electronic Fund Transfer,4500.00
+Deposits & Withdrawals,Data,EUR,2026-11-02,Electronic Fund Transfer,700.00
+Dividends,Header,Currency,Date,Description,Amount
+Dividends,Data,USD,2026-01-15,PEP(US7134481081) Cash Dividend USD 1.355 per Share (Ordinary Dividend),17.62
+Dividends,Data,USD,2026-01-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),10.03
+Dividends,Data,USD,2026-01-15,MO(US02209S1033) Cash Dividend USD 1.02 per Share (Ordinary Dividend),135.66
+Dividends,Data,USD,2026-01-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),20.03
+Dividends,Data,USD,2026-01-15,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),7.26
+Dividends,Data,USD,2026-01-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),15.96
+Dividends,Data,EUR,2026-01-15,IEGA(IE00B4WXJJ64) Cash Dividend EUR 1.05 per Share (Ordinary Dividend),11.55
+Dividends,Data,USD,2026-02-16,PG(US7427181091) Cash Dividend USD 1.0065 per Share (Ordinary Dividend),69.45
+Dividends,Data,USD,2026-02-16,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),12.14
+Dividends,Data,USD,2026-02-16,VZ(US92343V1044) Cash Dividend USD 0.6775 per Share (Ordinary Dividend),81.30
+Dividends,Data,USD,2026-02-16,ABBV(US00287Y1091) Cash Dividend USD 1.64 per Share (Ordinary Dividend),34.44
+Dividends,Data,USD,2026-02-16,AAPL(US0378331005) Cash Dividend USD 0.25 per Share (Ordinary Dividend),12.00
+Dividends,Data,USD,2026-02-16,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),20.03
+Dividends,Data,USD,2026-02-16,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),7.26
+Dividends,Data,USD,2026-02-16,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),15.96
+Dividends,Data,USD,2026-03-16,PEP(US7134481081) Cash Dividend USD 1.355 per Share (Ordinary Dividend),17.62
+Dividends,Data,USD,2026-03-16,JNJ(US4781601046) Cash Dividend USD 1.24 per Share (Ordinary Dividend),21.08
+Dividends,Data,USD,2026-03-16,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),12.14
+Dividends,Data,USD,2026-03-16,XOM(US30231G1022) Cash Dividend USD 0.99 per Share (Ordinary Dividend),60.39
+Dividends,Data,USD,2026-03-16,MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend),4.15
+Dividends,Data,USD,2026-03-16,NVDA(US67066G1040) Cash Dividend USD 0.004 per Share (Ordinary Dividend),0.42
+Dividends,Data,USD,2026-03-16,META(US30303M1027) Cash Dividend USD 0.525 per Share (Ordinary Dividend),6.83
+Dividends,Data,USD,2026-03-16,VOO(US9229083632) Cash Dividend USD 1.74 per Share (Ordinary Dividend),15.66
+Dividends,Data,USD,2026-03-16,SCHD(US8085247976) Cash Dividend USD 0.66 per Share (Ordinary Dividend),34.98
+Dividends,Data,USD,2026-03-16,QQQ(US46090E1038) Cash Dividend USD 0.72 per Share (Ordinary Dividend),6.48
+Dividends,Data,EUR,2026-03-16,VWRL(IE00B3RBWM25) Cash Dividend EUR 0.58 per Share (Ordinary Dividend),43.50
+Dividends,Data,USD,2026-03-16,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),24.53
+Dividends,Data,USD,2026-03-16,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),7.26
+Dividends,Data,USD,2026-03-16,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),15.96
+Dividends,Data,USD,2026-04-15,KO(US1912161007) Cash Dividend USD 0.485 per Share (Ordinary Dividend),7.28
+Dividends,Data,USD,2026-04-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),12.14
+Dividends,Data,USD,2026-04-15,MO(US02209S1033) Cash Dividend USD 1.02 per Share (Ordinary Dividend),158.10
+Dividends,Data,USD,2026-04-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),24.53
+Dividends,Data,USD,2026-04-15,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),7.26
+Dividends,Data,USD,2026-04-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),19.88
+Dividends,Data,USD,2026-05-15,PG(US7427181091) Cash Dividend USD 1.0065 per Share (Ordinary Dividend),80.52
+Dividends,Data,USD,2026-05-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),12.14
+Dividends,Data,USD,2026-05-15,VZ(US92343V1044) Cash Dividend USD 0.6775 per Share (Ordinary Dividend),107.05
+Dividends,Data,USD,2026-05-15,ABBV(US00287Y1091) Cash Dividend USD 1.64 per Share (Ordinary Dividend),16.40
+Dividends,Data,USD,2026-05-15,AAPL(US0378331005) Cash Dividend USD 0.25 per Share (Ordinary Dividend),12.00
+Dividends,Data,USD,2026-05-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),24.53
+Dividends,Data,USD,2026-05-15,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),7.26
+Dividends,Data,USD,2026-05-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),25.48
+Dividends,Data,USD,2026-06-15,PEP(US7134481081) Cash Dividend USD 1.355 per Share (Ordinary Dividend),28.46
+Dividends,Data,USD,2026-06-15,JNJ(US4781601046) Cash Dividend USD 1.24 per Share (Ordinary Dividend),17.36
+Dividends,Data,USD,2026-06-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),12.14
+Dividends,Data,USD,2026-06-15,XOM(US30231G1022) Cash Dividend USD 0.99 per Share (Ordinary Dividend),85.14
+Dividends,Data,USD,2026-06-15,MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend),2.49
+Dividends,Data,USD,2026-06-15,NVDA(US67066G1040) Cash Dividend USD 0.004 per Share (Ordinary Dividend),0.42
+Dividends,Data,USD,2026-06-15,META(US30303M1027) Cash Dividend USD 0.525 per Share (Ordinary Dividend),11.55
+Dividends,Data,USD,2026-06-15,VOO(US9229083632) Cash Dividend USD 1.74 per Share (Ordinary Dividend),20.88
+Dividends,Data,USD,2026-06-15,SCHD(US8085247976) Cash Dividend USD 0.66 per Share (Ordinary Dividend),34.98
+Dividends,Data,USD,2026-06-15,QQQ(US46090E1038) Cash Dividend USD 0.72 per Share (Ordinary Dividend),4.32
+Dividends,Data,EUR,2026-06-15,VWRL(IE00B3RBWM25) Cash Dividend EUR 0.58 per Share (Ordinary Dividend),43.50
+Dividends,Data,USD,2026-06-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),17.78
+Dividends,Data,USD,2026-06-15,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),7.26
+Dividends,Data,USD,2026-06-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),25.48
+Dividends,Data,USD,2026-07-15,KO(US1912161007) Cash Dividend USD 0.485 per Share (Ordinary Dividend),20.37
+Dividends,Data,USD,2026-07-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),12.14
+Dividends,Data,USD,2026-07-15,MO(US02209S1033) Cash Dividend USD 1.02 per Share (Ordinary Dividend),158.10
+Dividends,Data,USD,2026-07-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),17.78
+Dividends,Data,USD,2026-07-15,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),7.26
+Dividends,Data,USD,2026-07-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),30.24
+Dividends,Data,EUR,2026-07-15,IEGA(IE00B4WXJJ64) Cash Dividend EUR 1.05 per Share (Ordinary Dividend),49.35
+Dividends,Data,USD,2026-08-17,PG(US7427181091) Cash Dividend USD 1.0065 per Share (Ordinary Dividend),91.59
+Dividends,Data,USD,2026-08-17,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),17.95
+Dividends,Data,USD,2026-08-17,VZ(US92343V1044) Cash Dividend USD 0.6775 per Share (Ordinary Dividend),133.47
+Dividends,Data,USD,2026-08-17,ABBV(US00287Y1091) Cash Dividend USD 1.64 per Share (Ordinary Dividend),8.20
+Dividends,Data,USD,2026-08-17,AAPL(US0378331005) Cash Dividend USD 0.25 per Share (Ordinary Dividend),13.00
+Dividends,Data,USD,2026-08-17,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),17.78
+Dividends,Data,USD,2026-08-17,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),7.26
+Dividends,Data,USD,2026-08-17,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),30.24
+Dividends,Data,USD,2026-09-15,PEP(US7134481081) Cash Dividend USD 1.355 per Share (Ordinary Dividend),37.94
+Dividends,Data,USD,2026-09-15,JNJ(US4781601046) Cash Dividend USD 1.24 per Share (Ordinary Dividend),29.76
+Dividends,Data,USD,2026-09-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),17.95
+Dividends,Data,USD,2026-09-15,XOM(US30231G1022) Cash Dividend USD 0.99 per Share (Ordinary Dividend),38.61
+Dividends,Data,USD,2026-09-15,MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend),4.15
+Dividends,Data,USD,2026-09-15,NVDA(US67066G1040) Cash Dividend USD 0.004 per Share (Ordinary Dividend),0.48
+Dividends,Data,USD,2026-09-15,META(US30303M1027) Cash Dividend USD 0.525 per Share (Ordinary Dividend),12.60
+Dividends,Data,USD,2026-09-15,VOO(US9229083632) Cash Dividend USD 1.74 per Share (Ordinary Dividend),27.84
+Dividends,Data,USD,2026-09-15,SCHD(US8085247976) Cash Dividend USD 0.66 per Share (Ordinary Dividend),68.64
+Dividends,Data,USD,2026-09-15,QQQ(US46090E1038) Cash Dividend USD 0.72 per Share (Ordinary Dividend),5.76
+Dividends,Data,EUR,2026-09-15,VWRL(IE00B3RBWM25) Cash Dividend EUR 0.58 per Share (Ordinary Dividend),67.28
+Dividends,Data,USD,2026-09-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),17.78
+Dividends,Data,USD,2026-09-15,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),4.62
+Dividends,Data,USD,2026-09-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),22.96
+Dividends,Data,USD,2026-10-15,KO(US1912161007) Cash Dividend USD 0.485 per Share (Ordinary Dividend),26.68
+Dividends,Data,USD,2026-10-15,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),17.95
+Dividends,Data,USD,2026-10-15,MO(US02209S1033) Cash Dividend USD 1.02 per Share (Ordinary Dividend),193.80
+Dividends,Data,USD,2026-10-15,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),17.78
+Dividends,Data,USD,2026-10-15,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),4.62
+Dividends,Data,USD,2026-10-15,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),22.96
+Dividends,Data,USD,2026-11-16,PG(US7427181091) Cash Dividend USD 1.0065 per Share (Ordinary Dividend),91.59
+Dividends,Data,USD,2026-11-16,O(US7561091049) Cash Dividend USD 0.264 per Share (Ordinary Dividend),17.95
+Dividends,Data,USD,2026-11-16,VZ(US92343V1044) Cash Dividend USD 0.6775 per Share (Ordinary Dividend),188.35
+Dividends,Data,USD,2026-11-16,ABBV(US00287Y1091) Cash Dividend USD 1.64 per Share (Ordinary Dividend),65.60
+Dividends,Data,USD,2026-11-16,AAPL(US0378331005) Cash Dividend USD 0.25 per Share (Ordinary Dividend),9.75
+Dividends,Data,USD,2026-11-16,BND(US9219378356) Cash Dividend USD 0.225 per Share (Ordinary Dividend),23.63
+Dividends,Data,USD,2026-11-16,TLT(US4642874329) Cash Dividend USD 0.33 per Share (Ordinary Dividend),4.62
+Dividends,Data,USD,2026-11-16,IEF(US4642874402) Cash Dividend USD 0.28 per Share (Ordinary Dividend),22.96
+Withholding Tax,Header,Currency,Date,Description,Amount
+Withholding Tax,Data,USD,2026-01-15,PEP(US7134481081) US Tax Withholding,-2.64
+Withholding Tax,Data,USD,2026-01-15,O(US7561091049) US Tax Withholding,-1.50
+Withholding Tax,Data,USD,2026-01-15,MO(US02209S1033) US Tax Withholding,-20.35
+Withholding Tax,Data,USD,2026-01-15,BND(US9219378356) US Tax Withholding,-3.00
+Withholding Tax,Data,USD,2026-01-15,TLT(US4642874329) US Tax Withholding,-1.09
+Withholding Tax,Data,USD,2026-01-15,IEF(US4642874402) US Tax Withholding,-2.39
+Withholding Tax,Data,USD,2026-02-16,PG(US7427181091) US Tax Withholding,-10.42
+Withholding Tax,Data,USD,2026-02-16,O(US7561091049) US Tax Withholding,-1.82
+Withholding Tax,Data,USD,2026-02-16,VZ(US92343V1044) US Tax Withholding,-12.20
+Withholding Tax,Data,USD,2026-02-16,ABBV(US00287Y1091) US Tax Withholding,-5.17
+Withholding Tax,Data,USD,2026-02-16,AAPL(US0378331005) US Tax Withholding,-1.80
+Withholding Tax,Data,USD,2026-02-16,BND(US9219378356) US Tax Withholding,-3.00
+Withholding Tax,Data,USD,2026-02-16,TLT(US4642874329) US Tax Withholding,-1.09
+Withholding Tax,Data,USD,2026-02-16,IEF(US4642874402) US Tax Withholding,-2.39
+Withholding Tax,Data,USD,2026-03-16,PEP(US7134481081) US Tax Withholding,-2.64
+Withholding Tax,Data,USD,2026-03-16,JNJ(US4781601046) US Tax Withholding,-3.16
+Withholding Tax,Data,USD,2026-03-16,O(US7561091049) US Tax Withholding,-1.82
+Withholding Tax,Data,USD,2026-03-16,XOM(US30231G1022) US Tax Withholding,-9.06
+Withholding Tax,Data,USD,2026-03-16,MSFT(US5949181045) US Tax Withholding,-0.62
+Withholding Tax,Data,USD,2026-03-16,NVDA(US67066G1040) US Tax Withholding,-0.06
+Withholding Tax,Data,USD,2026-03-16,META(US30303M1027) US Tax Withholding,-1.02
+Withholding Tax,Data,USD,2026-03-16,VOO(US9229083632) US Tax Withholding,-2.35
+Withholding Tax,Data,USD,2026-03-16,SCHD(US8085247976) US Tax Withholding,-5.25
+Withholding Tax,Data,USD,2026-03-16,QQQ(US46090E1038) US Tax Withholding,-0.97
+Withholding Tax,Data,USD,2026-03-16,BND(US9219378356) US Tax Withholding,-3.68
+Withholding Tax,Data,USD,2026-03-16,TLT(US4642874329) US Tax Withholding,-1.09
+Withholding Tax,Data,USD,2026-03-16,IEF(US4642874402) US Tax Withholding,-2.39
+Withholding Tax,Data,USD,2026-04-15,KO(US1912161007) US Tax Withholding,-1.09
+Withholding Tax,Data,USD,2026-04-15,O(US7561091049) US Tax Withholding,-1.82
+Withholding Tax,Data,USD,2026-04-15,MO(US02209S1033) US Tax Withholding,-23.72
+Withholding Tax,Data,USD,2026-04-15,BND(US9219378356) US Tax Withholding,-3.68
+Withholding Tax,Data,USD,2026-04-15,TLT(US4642874329) US Tax Withholding,-1.09
+Withholding Tax,Data,USD,2026-04-15,IEF(US4642874402) US Tax Withholding,-2.98
+Withholding Tax,Data,USD,2026-05-15,PG(US7427181091) US Tax Withholding,-12.08
+Withholding Tax,Data,USD,2026-05-15,O(US7561091049) US Tax Withholding,-1.82
+Withholding Tax,Data,USD,2026-05-15,VZ(US92343V1044) US Tax Withholding,-16.06
+Withholding Tax,Data,USD,2026-05-15,ABBV(US00287Y1091) US Tax Withholding,-2.46
+Withholding Tax,Data,USD,2026-05-15,AAPL(US0378331005) US Tax Withholding,-1.80
+Withholding Tax,Data,USD,2026-05-15,BND(US9219378356) US Tax Withholding,-3.68
+Withholding Tax,Data,USD,2026-05-15,TLT(US4642874329) US Tax Withholding,-1.09
+Withholding Tax,Data,USD,2026-05-15,IEF(US4642874402) US Tax Withholding,-3.82
+Withholding Tax,Data,USD,2026-06-15,PEP(US7134481081) US Tax Withholding,-4.27
+Withholding Tax,Data,USD,2026-06-15,JNJ(US4781601046) US Tax Withholding,-2.60
+Withholding Tax,Data,USD,2026-06-15,O(US7561091049) US Tax Withholding,-1.82
+Withholding Tax,Data,USD,2026-06-15,XOM(US30231G1022) US Tax Withholding,-12.77
+Withholding Tax,Data,USD,2026-06-15,MSFT(US5949181045) US Tax Withholding,-0.37
+Withholding Tax,Data,USD,2026-06-15,NVDA(US67066G1040) US Tax Withholding,-0.06
+Withholding Tax,Data,USD,2026-06-15,META(US30303M1027) US Tax Withholding,-1.73
+Withholding Tax,Data,USD,2026-06-15,VOO(US9229083632) US Tax Withholding,-3.13
+Withholding Tax,Data,USD,2026-06-15,SCHD(US8085247976) US Tax Withholding,-5.25
+Withholding Tax,Data,USD,2026-06-15,QQQ(US46090E1038) US Tax Withholding,-0.65
+Withholding Tax,Data,USD,2026-06-15,BND(US9219378356) US Tax Withholding,-2.67
+Withholding Tax,Data,USD,2026-06-15,TLT(US4642874329) US Tax Withholding,-1.09
+Withholding Tax,Data,USD,2026-06-15,IEF(US4642874402) US Tax Withholding,-3.82
+Withholding Tax,Data,USD,2026-07-15,KO(US1912161007) US Tax Withholding,-3.06
+Withholding Tax,Data,USD,2026-07-15,O(US7561091049) US Tax Withholding,-1.82
+Withholding Tax,Data,USD,2026-07-15,MO(US02209S1033) US Tax Withholding,-23.72
+Withholding Tax,Data,USD,2026-07-15,BND(US9219378356) US Tax Withholding,-2.67
+Withholding Tax,Data,USD,2026-07-15,TLT(US4642874329) US Tax Withholding,-1.09
+Withholding Tax,Data,USD,2026-07-15,IEF(US4642874402) US Tax Withholding,-4.54
+Withholding Tax,Data,USD,2026-08-17,PG(US7427181091) US Tax Withholding,-13.74
+Withholding Tax,Data,USD,2026-08-17,O(US7561091049) US Tax Withholding,-2.69
+Withholding Tax,Data,USD,2026-08-17,VZ(US92343V1044) US Tax Withholding,-20.02
+Withholding Tax,Data,USD,2026-08-17,ABBV(US00287Y1091) US Tax Withholding,-1.23
+Withholding Tax,Data,USD,2026-08-17,AAPL(US0378331005) US Tax Withholding,-1.95
+Withholding Tax,Data,USD,2026-08-17,BND(US9219378356) US Tax Withholding,-2.67
+Withholding Tax,Data,USD,2026-08-17,TLT(US4642874329) US Tax Withholding,-1.09
+Withholding Tax,Data,USD,2026-08-17,IEF(US4642874402) US Tax Withholding,-4.54
+Withholding Tax,Data,USD,2026-09-15,PEP(US7134481081) US Tax Withholding,-5.69
+Withholding Tax,Data,USD,2026-09-15,JNJ(US4781601046) US Tax Withholding,-4.46
+Withholding Tax,Data,USD,2026-09-15,O(US7561091049) US Tax Withholding,-2.69
+Withholding Tax,Data,USD,2026-09-15,XOM(US30231G1022) US Tax Withholding,-5.79
+Withholding Tax,Data,USD,2026-09-15,MSFT(US5949181045) US Tax Withholding,-0.62
+Withholding Tax,Data,USD,2026-09-15,NVDA(US67066G1040) US Tax Withholding,-0.07
+Withholding Tax,Data,USD,2026-09-15,META(US30303M1027) US Tax Withholding,-1.89
+Withholding Tax,Data,USD,2026-09-15,VOO(US9229083632) US Tax Withholding,-4.18
+Withholding Tax,Data,USD,2026-09-15,SCHD(US8085247976) US Tax Withholding,-10.30
+Withholding Tax,Data,USD,2026-09-15,QQQ(US46090E1038) US Tax Withholding,-0.86
+Withholding Tax,Data,USD,2026-09-15,BND(US9219378356) US Tax Withholding,-2.67
+Withholding Tax,Data,USD,2026-09-15,TLT(US4642874329) US Tax Withholding,-0.69
+Withholding Tax,Data,USD,2026-09-15,IEF(US4642874402) US Tax Withholding,-3.44
+Withholding Tax,Data,USD,2026-10-15,KO(US1912161007) US Tax Withholding,-4.00
+Withholding Tax,Data,USD,2026-10-15,O(US7561091049) US Tax Withholding,-2.69
+Withholding Tax,Data,USD,2026-10-15,MO(US02209S1033) US Tax Withholding,-29.07
+Withholding Tax,Data,USD,2026-10-15,BND(US9219378356) US Tax Withholding,-2.67
+Withholding Tax,Data,USD,2026-10-15,TLT(US4642874329) US Tax Withholding,-0.69
+Withholding Tax,Data,USD,2026-10-15,IEF(US4642874402) US Tax Withholding,-3.44
+Withholding Tax,Data,USD,2026-11-16,PG(US7427181091) US Tax Withholding,-13.74
+Withholding Tax,Data,USD,2026-11-16,O(US7561091049) US Tax Withholding,-2.69
+Withholding Tax,Data,USD,2026-11-16,VZ(US92343V1044) US Tax Withholding,-28.25
+Withholding Tax,Data,USD,2026-11-16,ABBV(US00287Y1091) US Tax Withholding,-9.84
+Withholding Tax,Data,USD,2026-11-16,AAPL(US0378331005) US Tax Withholding,-1.46
+Withholding Tax,Data,USD,2026-11-16,BND(US9219378356) US Tax Withholding,-3.54
+Withholding Tax,Data,USD,2026-11-16,TLT(US4642874329) US Tax Withholding,-0.69
+Withholding Tax,Data,USD,2026-11-16,IEF(US4642874402) US Tax Withholding,-3.44
+Financial Instrument Information,Header,Asset Category,Symbol,Description,Conid,Security ID,Underlying,Listing Exch,Multiplier,Type,Code
+Financial Instrument Information,Data,Stocks,KO,COCA-COLA CO/THE,4100000,US1912161007,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,PEP,PEPSICO INC,4107919,US7134481081,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,JNJ,JOHNSON & JOHNSON,4115838,US4781601046,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,PG,PROCTER & GAMBLE CO/THE,4123757,US7427181091,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,O,REALTY INCOME CORP,4131676,US7561091049,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,MO,ALTRIA GROUP INC,4139595,US02209S1033,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,VZ,VERIZON COMMUNICATIONS INC,4147514,US92343V1044,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,XOM,EXXON MOBIL CORP,4155433,US30231G1022,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,ABBV,ABBVIE INC,4163352,US00287Y1091,,NYSE,1,COMMON,
+Financial Instrument Information,Data,Stocks,AAPL,APPLE INC,265598,US0378331005,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,MSFT,MICROSOFT CORP,4179190,US5949181045,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,NVDA,NVIDIA CORP,4187109,US67066G1040,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,AMZN,AMAZON.COM INC,4195028,US0231351067,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,GOOGL,ALPHABET INC-CL A,4202947,US02079K3059,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,META,META PLATFORMS INC-CLASS A,4210866,US30303M1027,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,TSLA,TESLA INC,4218785,US88160R1014,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,AMD,ADVANCED MICRO DEVICES,4226704,US0079031078,,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,VOO,VANGUARD S&P 500 ETF,4234623,US9229083632,,ARCA,1,ETF,
+Financial Instrument Information,Data,Stocks,SCHD,SCHWAB US DIVIDEND EQUITY ETF,4242542,US8085247976,,ARCA,1,ETF,
+Financial Instrument Information,Data,Stocks,QQQ,INVESCO QQQ TRUST SERIES 1,4250461,US46090E1038,,NASDAQ,1,ETF,
+Financial Instrument Information,Data,Stocks,VWRL,VANGUARD FTSE ALL-WORLD UCITS,4258380,IE00B3RBWM25,,AEB,1,ETF,
+Financial Instrument Information,Data,Stocks,BND,VANGUARD TOTAL BOND MARKET,4266299,US9219378356,,NASDAQ,1,ETF,
+Financial Instrument Information,Data,Stocks,TLT,ISHARES 20+ YEAR TREASURY BD,4274218,US4642874329,,NASDAQ,1,ETF,
+Financial Instrument Information,Data,Stocks,IEF,ISHARES 7-10 YEAR TREASURY BD,4282137,US4642874402,,NASDAQ,1,ETF,
+Financial Instrument Information,Data,Stocks,IEGA,ISHARES CORE EUR GOVT BOND,4290056,IE00B4WXJJ64,,AEB,1,ETF,

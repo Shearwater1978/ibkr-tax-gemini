@@ -23,7 +23,7 @@ Project: **IBKR Tax Assistant** — Python tool that turns Interactive Brokers d
 - A PR exists only when the push and `gh pr create` succeeded. Confirm it (`gh pr view` or the PR URL) before reporting it; never describe a PR as ready, opened, or "prepared" when it has not been created.
 
 ## 2. Security and privacy (hard limits)
-- **Never read, print, log, or commit secrets or personal data**: `.env` (`SQLCIPHER_KEY`, `DATABASE_PATH`, `IB_*`), `data/`, `data.bkp/`, `db/`, `output/`, `*.csv`, `*.db`, `snapshot_*.json`, `manual_history.csv`, `manual_fixes.csv`. They are git-ignored; keep them that way.
+- **Never read, print, log, or commit secrets or personal data**: `.env` (`SQLCIPHER_KEY`, `DATABASE_PATH`, `IB_*`), `data/`, `data.bkp/`, `db/`, `output/`, `*.csv`, `*.db`, `snapshot_*.json`, `manual_history.csv`, `manual_fixes.csv`. They are git-ignored; keep them that way. The only committed CSV files are synthetic: `tests/fixtures/parity/` and the generated `sample_statements/` (regenerate with `tools/generate_sample_statements.py`, never derive them from real statements).
 - Do not share code or data with third-party services.
 - The DB is encrypted with **SQLCipher** (`sqlcipher3`); plaintext SQLite fallback is forbidden. Key rotation only via `python tools/change_key.py`; the key is never printed. See [DOCS_SECURITY.md](DOCS_SECURITY.md).
 - IBKR connectors (`src/ib_connector.py`, `src/ib_web_connector.py`) are **read-only**: never place, modify, or cancel orders. Keep `IB_WEB_VERIFY_SSL` and timeouts configurable; the local CPGW listens on `127.0.0.1` only.

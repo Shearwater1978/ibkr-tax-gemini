@@ -48,6 +48,8 @@ Thumbs.db
 
 # Synthetic parity fixtures are safe to commit
 !tests/fixtures/parity/**/*.csv
+# Generated, fictional sample statements (tools/generate_sample_statements.py)
+!sample_statements/*.csv
 
 # The mobile apps moved to broker-companion; ignore local build leftovers
 /mobile/
