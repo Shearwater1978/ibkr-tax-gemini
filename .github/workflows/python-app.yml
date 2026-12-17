@@ -47,8 +47,8 @@ jobs:
       if: steps.change_scope.outputs.run_checks == 'true'
       run: |
         python -m pip install --upgrade pip
-        if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-        # Install linters/formatters if not present in requirements.txt
+        pip install -r requirements-dev.txt
+        # Pin the formatter version that the checks expect
         pip install flake8 black==26.5.1 pytest
 
     - name: Lint with flake8
@@ -71,3 +71,33 @@ jobs:
       if: steps.change_scope.outputs.run_checks == 'true'
       run: |
         pytest -v
+
+  docker:
+    # Keeps the Dockerfile buildable; the image is not pushed anywhere.
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+      with:
+        fetch-depth: 0
+
+    - name: Detect image-relevant changes
+      id: change_scope
+      env:
+        BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+          echo "run_checks=true" >> "$GITHUB_OUTPUT"
+        else
+          changed_files=$(git diff --name-only "$BASE_SHA...$HEAD_SHA")
+          if printf '%s\n' "$changed_files" | grep -Ev '(^openspec/|^tests/|\.md$)' >/dev/null; then
+            echo "run_checks=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_checks=false" >> "$GITHUB_OUTPUT"
+          fi
+        fi
+
+    - name: Build image
+      if: steps.change_scope.outputs.run_checks == 'true'
+      run: docker build -t ibkr-tax-assistant:ci .

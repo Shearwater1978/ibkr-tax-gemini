@@ -1,17 +1,10 @@
 openpyxl
 requests
 reportlab
-pytest
-pytest-mock
-flake8
-black
-pre-commit
 cryptography
 python-decouple
 sqlcipher3>=0.5.4
 pandas
-black[d]
 fastapi
 uvicorn
-httpx2
 ib_insync

@@ -13,6 +13,7 @@ from typing import List
 
 import requests
 import uvicorn
+from decouple import config
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -58,6 +59,20 @@ try:
     from src.report_pdf import generate_pdf
 except ImportError:
     generate_pdf = None
+
+# Run settings; the defaults keep the local and desktop behavior. The
+# container image listens on all interfaces, downloads reports through the
+# browser and switches the IB integrations off.
+API_HOST = config("API_HOST", default="127.0.0.1")
+REPORT_DELIVERY = config("REPORT_DELIVERY", default="open")
+IB_INTEGRATIONS = config("IB_INTEGRATIONS", default=True, cast=bool)
+if REPORT_DELIVERY not in ("open", "download"):
+    raise ValueError("REPORT_DELIVERY must be 'open' or 'download'")
+
+REPORT_MEDIA_TYPES = {
+    "excel": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "pdf": "application/pdf",
+}
 
 
 class YearResponse(BaseModel):
@@ -159,9 +174,21 @@ def health_check():
     try:
         with DBConnector() as db:
             db.initialize_schema()
-        return {"status": "ready"}
+        return {
+            "status": "ready",
+            "report_delivery": REPORT_DELIVERY,
+            "ib_integrations": IB_INTEGRATIONS,
+        }
     except Exception as exc:
         raise HTTPException(status_code=503, detail="Backend is not ready") from exc
+
+
+def require_ib_integrations():
+    """Refuse IB endpoints, before any connection, when they are switched off."""
+    if not IB_INTEGRATIONS:
+        raise HTTPException(
+            status_code=403, detail="IB integrations are disabled in this installation"
+        )
 
 
 @app.get("/ib/status", response_model=IBStatusResponse)
@@ -171,6 +198,7 @@ def ib_status():
     This is a diagnostic, best-effort check: it never raises, so a
     missing/unreachable Gateway cannot block the CSV import workflow.
     """
+    require_ib_integrations()
     base = {
         "configured": IB_LIVE_ENABLED,
         "host": IB_HOST,
@@ -196,6 +224,7 @@ def ib_sync():
     is an expected, actionable condition rather than a server bug. This
     never touches the CSV import workflow.
     """
+    require_ib_integrations()
     try:
         result = run_ib_sync_routine()
         return result
@@ -214,6 +243,7 @@ def ib_sync():
 
 @app.get("/ib/web/status", response_model=IBWebStatusResponse)
 def ib_web_status():
+    require_ib_integrations()
     base = {"configured": IB_WEB_API_ENABLED, "base_url": IB_WEB_BASE_URL}
     try:
         with IBWebConnector(timeout=3) as ib:
@@ -227,6 +257,7 @@ def ib_web_status():
 
 @app.post("/ib/web/sync", response_model=IBSyncResponse)
 def ib_web_sync():
+    require_ib_integrations()
     try:
         return run_ib_web_sync_routine()
     except Exception as exc:
@@ -456,17 +487,32 @@ def export_report(kind: str, year: int) -> Path:
     return path
 
 
+def open_report(kind: str, year: int):
+    if REPORT_DELIVERY == "download":
+        raise HTTPException(
+            status_code=409, detail="Reports are downloaded in this installation"
+        )
+    open_file_system(export_report(kind, year))
+    return {"status": "success"}
+
+
 @app.get("/open/excel/{year}")
 def open_excel(year: int):
-    open_file_system(export_report("excel", year))
-    return {"status": "success"}
+    return open_report("excel", year)
 
 
 @app.get("/open/pdf/{year}")
 def open_pdf(year: int):
-    open_file_system(export_report("pdf", year))
-    return {"status": "success"}
+    return open_report("pdf", year)
+
+
+@app.get("/download/{kind}/{year}")
+def download_report(kind: str, year: int):
+    if kind not in REPORT_MEDIA_TYPES:
+        raise HTTPException(status_code=404, detail="Unknown report type")
+    path = export_report(kind, year)
+    return FileResponse(path, media_type=REPORT_MEDIA_TYPES[kind], filename=path.name)
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="127.0.0.1", port=8000)
+    uvicorn.run(app, host=API_HOST, port=8000)

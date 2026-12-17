@@ -29,5 +29,9 @@ Modular architecture separating Data Ingestion, Encryption, Logic, and Reporting
 * **Tax Linking:** Associates Withholding Tax records with Dividends.
 * **Stored results (`src/year_results.py`):** every import calculates all years and stores them in `year_results` with a fingerprint of the transactions up to 31 December and `CALCULATION_VERSION`; the GUI API reuses a result only while the fingerprint matches. Bump `CALCULATION_VERSION` whenever a code change can alter results for unchanged data.
 
+### 2.5. Deployment
+* **Local:** CLI (`main.py`), desktop app (Electron, `gui/`) or browser portal served by `gui/backend/api.py`.
+* **Docker (`Dockerfile`, `compose.yaml`, `Makefile`):** portal and CLI in a local image (Python 3.12, SQLCipher 4, non-root). `data/` (read-only), `db/` and `output/` are mounted, `.env` is passed at run time, and `.dockerignore` is an allow-list of code. The container sets `API_HOST=0.0.0.0` (published on host `127.0.0.1` only), `REPORT_DELIVERY=download` and `IB_INTEGRATIONS=false`.
+
 ## 3. Database Schema
 Single source of truth: `transactions` table (TradeId, Date, EventType, Ticker, Quantity, Price, Amount, Fee).

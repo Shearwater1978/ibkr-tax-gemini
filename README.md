@@ -30,6 +30,10 @@
     ```
 
     This installs the `sqlcipher3` driver required for encrypted database access.
+    For development (tests, linting, formatting) install
+    `pip install -r requirements-dev.txt` instead.
+
+    Prefer not to install Python or Node at all? See [Docker](#docker-no-local-python-or-node).
 
 3.  **Setup Security:**
     Create `.env`:
@@ -248,6 +252,59 @@ machines.
 
 The Dividends, Analytics and Portfolio views show the most recently calculated
 year and stay empty until a calculation succeeds.
+
+### Docker (no local Python or Node)
+
+The browser portal and the CLI also run in a local Docker image, so nothing
+is installed into your Python or Node setup. You need Docker with Compose v2;
+`make` is optional (every target below is a plain `docker compose` command).
+
+1.  Put your statements in `data/` and create `.env` with your key:
+    ```ini
+    SQLCIPHER_KEY=your_secret_key
+    ```
+2.  Build the image and start the portal:
+    ```bash
+    make build
+    make up        # then open http://127.0.0.1:8000/
+    ```
+
+| Make target | Same without `make` | What it does |
+|---|---|---|
+| `make build` | `docker compose build` | Build the image |
+| `make up` | `docker compose up -d` | Start the portal at `http://127.0.0.1:8000/` |
+| `make down` | `docker compose down` | Stop the portal |
+| `make logs` | `docker compose logs -f` | Follow the portal logs |
+| `make import` | `docker compose run --rm app python main.py --import-data` | Import the CSV statements from `data/` |
+| `make report YEAR=2025` | `docker compose run --rm app python main.py --target-year 2025 --export-excel --export-pdf` | Write the Excel and PDF reports to `output/` |
+| `make coverage SALE=AAPL:10:2025-12-31` | `docker compose run --rm app python main.py --planned-sale AAPL:10:2025-12-31` | FIFO coverage check for one planned sale |
+| `make coverage SALES=sales.json` | `docker compose run --rm -v "$PWD/sales.json:/tmp/planned_sales.json:ro" app python main.py --coverage-file /tmp/planned_sales.json` | FIFO coverage check for a JSON file |
+| `make dedupe` | `docker compose run --rm app python tools/dedupe_transactions.py` | List duplicate records |
+| `make dedupe-apply` | `docker compose run --rm app python tools/dedupe_transactions.py --apply` | Delete those duplicates |
+| `make shell` | `docker compose run --rm app bash` | Shell in the container |
+
+How it works and what to know:
+
+- **Your data stays on your machine, outside the image.** `data/` (read-only),
+  `db/` and `output/` are mounted from the project folder, and `.env` is
+  passed at start. The build only sees the code (`.dockerignore` is an
+  allow-list), so no statement, database or key ends up in the image.
+- **Existing database.** The image uses SQLCipher 4, like a local installation,
+  so your current `db/ibkr_history.db.enc` opens with the same key. A database
+  with another file name: set `DB_FILE=name.db.enc`. `DATABASE_PATH` from
+  `.env` is not used in the container; the database is always in `db/`.
+- **Other folders or port:** `DATA_DIR`, `DB_DIR`, `OUTPUT_DIR` and `PORT`
+  (shell variables or entries in `.env`).
+- **Local access only.** The portal is published on `127.0.0.1` and cannot be
+  reached from other machines. The process in the container does not run as
+  root; on Linux `make` runs it with your user ID, so reports belong to you
+  (without `make`, set `APP_UID` and `APP_GID`).
+- **Limits.** No Electron: use the portal in your browser. Reports are
+  downloaded by the browser (**Download Excel** / **Download PDF**). Only CSV
+  statement import is available: the IB live and IB Web API integrations are
+  switched off in the container.
+- **Colima / Docker Desktop on macOS** share your home folder with Docker by
+  default; keep the project there.
 
 ### IB Live API (optional)
 
