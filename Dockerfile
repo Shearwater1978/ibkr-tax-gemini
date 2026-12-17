@@ -2,7 +2,7 @@
 # Data, database, reports and .env are mounted at run time (see compose.yaml);
 # .dockerignore keeps them out of the build context.
 
-FROM python:3.12-slim-trixie AS build
+FROM python:3.15-slim-trixie AS build
 RUN apt-get update \
     && apt-get install -y --no-install-recommends build-essential libsqlcipher-dev \
     && rm -rf /var/lib/apt/lists/*
@@ -10,7 +10,7 @@ RUN apt-get update \
 COPY requirements-lock.txt /tmp/requirements-lock.txt
 RUN pip wheel --no-cache-dir --require-hashes --wheel-dir /wheels -r /tmp/requirements-lock.txt
 
-FROM python:3.12-slim-trixie
+FROM python:3.15-slim-trixie
 # Debian trixie ships SQLCipher 4, the format a local installation creates.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libsqlcipher1 \
