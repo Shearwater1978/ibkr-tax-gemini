@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
@@ -38,7 +38,7 @@ jobs:
 
     - name: Set up Python 3.12
       if: steps.change_scope.outputs.run_checks == 'true'
-      uses: actions/setup-python@v5 # Updated to v5
+      uses: actions/setup-python@v7 # Updated to v5
       with:
         python-version: "3.12"
         
@@ -57,7 +57,7 @@ jobs:
 
     - name: Upload Security Report
       if: steps.change_scope.outputs.run_checks == 'true'
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: bandit-report
         path: bandit-report.json

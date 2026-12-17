@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         fetch-depth: 0
 
@@ -38,7 +38,7 @@ jobs:
 
     - name: Set up Python 3.12
       if: steps.change_scope.outputs.run_checks == 'true'
-      uses: actions/setup-python@v5  # Updated to v5 (recommended)
+      uses: actions/setup-python@v7  # Updated to v5 (recommended)
       with:
         python-version: "3.12"
         cache: 'pip' # Bonus: Enable dependency caching for speed
