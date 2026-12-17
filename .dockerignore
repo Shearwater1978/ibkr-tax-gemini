@@ -1,0 +1,26 @@
+# Allow-list: only the code the image runs enters the build context.
+# Everything else (statements, database, reports, .env, backups) stays out.
+*
+!main.py
+!requirements.txt
+!src/
+!gui/backend/
+!gui/ui/
+!tools/
+
+# Never send personal data or secrets, even if it sits inside an allowed folder.
+**/.env
+**/.env.*
+**/data/
+**/data.bkp/
+**/data-bkp-fix-pbct/
+**/db/
+**/output/
+**/*.csv
+**/*.db
+**/*.db.*
+**/snapshot_*.json
+**/manual_history.csv
+**/manual_fixes.csv
+**/__pycache__/
+**/*.pyc

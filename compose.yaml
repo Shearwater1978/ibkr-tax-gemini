@@ -1,0 +1,24 @@
+# Runs the browser portal and the CLI in a local container.
+# Start with `make up` (or `docker compose up -d`) and open http://127.0.0.1:8000/.
+services:
+  app:
+    build: .
+    image: ibkr-tax-assistant:local
+    # Non-root; on Linux `make` passes your UID/GID so reports belong to you.
+    user: "${APP_UID:-1000}:${APP_GID:-1000}"
+    env_file: .env
+    environment:
+      # Fixed for the container; these override the same keys in .env.
+      API_HOST: 0.0.0.0
+      REPORT_DELIVERY: download
+      IB_INTEGRATIONS: "false"
+      IB_LIVE_ENABLED: "false"
+      IB_WEB_API_ENABLED: "false"
+      DATABASE_PATH: db/${DB_FILE:-ibkr_history.db.enc}
+    volumes:
+      - ${DATA_DIR:-./data}:/app/data:ro
+      - ${DB_DIR:-./db}:/app/db
+      - ${OUTPUT_DIR:-./output}:/app/output
+    ports:
+      # Loopback only: the portal is not reachable from other machines.
+      - "127.0.0.1:${PORT:-8000}:8000"

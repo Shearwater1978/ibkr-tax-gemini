@@ -48,7 +48,10 @@ database in place of the configured encrypted database.
 project-root/
 |- main.py                         CLI entry point
 |- WIKI_CONTENT.md                 Wiki source draft
-|- requirements.txt                Python dependencies
+|- requirements.txt                Python runtime dependencies
+|- requirements-dev.txt            Test, lint and format tools
+|- Dockerfile, compose.yaml        Local Docker image (portal and CLI)
+|- Makefile                        Docker shortcuts (`make help`)
 |- data/                           Imported broker CSV files and fixtures
 |- db/                             Encrypted local database files
 |- output/                         Generated Excel/PDF reports
@@ -279,6 +282,34 @@ year's 31 December and the calculation version are unchanged; otherwise the year
 is recalculated. A blocking diagnostic such as `UNMATCHED_SELL` is stored too;
 temporary NBP errors are not. **Open Excel** / **Open PDF** create the report
 from the current data and then open it; the CLI exports are unchanged.
+
+## Docker
+
+The portal and the CLI can run in a local Docker image instead of a local
+Python and Node installation. Create `.env` with `SQLCIPHER_KEY`, put the
+statements in `data/`, then:
+
+```bash
+make build
+make up            # portal at http://127.0.0.1:8000/
+make import        # import data/
+make report YEAR=2025
+make help          # all targets
+```
+
+Every Make target is a plain `docker compose` command; the README lists them
+for hosts without `make`. `data/` (read-only), `db/` and `output/` are mounted
+from the project folder and `.env` is passed at start; the build context is an
+allow-list of code, so no personal data or key enters the image. The image
+uses SQLCipher 4, so an existing database opens with the same key (set
+`DB_FILE` if its name is not `ibkr_history.db.enc`). The portal is published
+on `127.0.0.1` only and the process does not run as root.
+
+In the container reports are downloaded through the browser, and only CSV
+statement import is available: Electron and the IB live and IB Web API
+integrations are not part of it. The backend settings behind this are
+`API_HOST`, `REPORT_DELIVERY` (`open` or `download`) and `IB_INTEGRATIONS`;
+outside Docker their defaults keep the usual behavior.
 
 ## Security and Data Handling
 

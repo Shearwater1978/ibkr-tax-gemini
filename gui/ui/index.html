@@ -382,7 +382,7 @@
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" id="ibLiveCard">
                 <h3>IB Live Connection (optional)</h3>
                 <div class="controls">
                     <button class="btn btn-outline" onclick="checkIBStatus()">Check IB Connection</button>
@@ -391,7 +391,7 @@
                 </div>
             </div>
 
-            <div class="card">
+            <div class="card" id="ibWebCard">
                 <h3>IB Web API Connection (optional)</h3>
                 <div class="controls">
                     <button class="btn btn-outline" onclick="checkIBWebStatus()">Check CPGW Connection</button>
@@ -446,7 +446,10 @@
         });
     </script>
     <script>
-        const API_URL = window.taxApi?.baseUrl || 'http://127.0.0.1:8000';
+        // Desktop app: preload URL; portal served by the backend: same origin
+        // (any port, e.g. in Docker); page opened from disk: default port.
+        const API_URL = window.taxApi?.baseUrl
+            || (location.protocol.startsWith('http') ? location.origin : 'http://127.0.0.1:8000');
         const statusEl = document.getElementById('status');
         const importStatusEl = document.getElementById('import-status');
         const ibStatusEl = document.getElementById('ib-status');
@@ -483,6 +486,7 @@
                 try {
                     const res = await fetch(`${API_URL}/health`);
                     if (res.ok) {
+                        applyBackendSettings(await res.json().catch(() => ({})));
                         statusEl.innerText = "";
                         return true;
                     }
@@ -494,6 +498,19 @@
             statusEl.innerText = "Backend is unavailable. Check the application logs.";
             statusEl.className = "status-error";
             return false;
+        }
+
+        // The container image downloads reports and has no IB integrations.
+        let reportDelivery = 'open';
+
+        function applyBackendSettings(health) {
+            reportDelivery = health.report_delivery === 'download' ? 'download' : 'open';
+            const verb = reportDelivery === 'download' ? 'Download' : 'Open';
+            document.getElementById('btnExcel').innerText = `${verb} Excel`;
+            document.getElementById('btnPdf').innerText = `${verb} PDF`;
+            const ib = health.ib_integrations !== false;
+            document.getElementById('ibLiveCard').classList.toggle('hidden', !ib);
+            document.getElementById('ibWebCard').classList.toggle('hidden', !ib);
         }
 
         async function loadYears(retries = 5, delay = 1000, keepSelection = false) {
@@ -1328,9 +1345,11 @@
             const label = type === 'pdf' ? 'PDF' : 'Excel';
             statusEl.innerText = `Preparing ${label} report for ${year}...`;
             statusEl.className = "";
+            const download = reportDelivery === 'download';
             try {
-                // The backend writes the report from current data, then opens it.
-                const res = await fetch(`${API_URL}/open/${type}/${year}`);
+                // The backend writes the report from current data, then opens
+                // it or (in the container) returns it for the browser to save.
+                const res = await fetch(`${API_URL}/${download ? 'download' : 'open'}/${type}/${year}`);
                 if (!res.ok) {
                     const data = await res.json().catch(() => ({}));
                     const detail = typeof data.detail === "object"
@@ -1340,10 +1359,22 @@
                     statusEl.className = "status-error";
                     return;
                 }
-                statusEl.innerText = `${label} report for ${year} opened.`;
+                if (download) {
+                    const url = URL.createObjectURL(await res.blob());
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = `tax_report_${year}.${type === 'pdf' ? 'pdf' : 'xlsx'}`;
+                    document.body.appendChild(a);
+                    a.click();
+                    a.remove();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                }
+                statusEl.innerText = `${label} report for ${year} ${download ? 'downloaded' : 'opened'}.`;
                 statusEl.className = "status-success";
             } catch (e) {
-                statusEl.innerText = `Could not open the ${label} report. Make sure it is not already open in another program.`;
+                statusEl.innerText = download
+                    ? `Could not download the ${label} report.`
+                    : `Could not open the ${label} report. Make sure it is not already open in another program.`;
                 statusEl.className = "status-error";
             }
         }

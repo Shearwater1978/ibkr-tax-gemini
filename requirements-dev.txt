@@ -1,0 +1,9 @@
+# Runtime packages plus test, lint and format tools.
+-r requirements.txt
+pytest
+pytest-mock
+flake8
+black
+black[d]
+pre-commit
+httpx2

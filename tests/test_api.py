@@ -40,7 +40,45 @@ def test_health_reports_ready():
         response = TestClient(api.app).get("/health")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ready"}
+    assert response.json() == {
+        "status": "ready",
+        "report_delivery": "open",
+        "ib_integrations": True,
+    }
+
+
+def test_health_reports_container_settings():
+    with patch.object(api, "DBConnector", return_value=FakeDatabase()), patch.object(
+        api, "REPORT_DELIVERY", "download"
+    ), patch.object(api, "IB_INTEGRATIONS", False):
+        response = TestClient(api.app).get("/health")
+
+    assert response.json()["report_delivery"] == "download"
+    assert response.json()["ib_integrations"] is False
+
+
+@pytest.mark.parametrize(
+    "method, path",
+    [
+        ("get", "/ib/status"),
+        ("post", "/ib/sync"),
+        ("get", "/ib/web/status"),
+        ("post", "/ib/web/sync"),
+    ],
+)
+def test_ib_endpoints_refused_when_integrations_are_off(method, path):
+    with patch.object(api, "IB_INTEGRATIONS", False), patch.object(
+        api, "IBConnector"
+    ) as live, patch.object(api, "IBWebConnector") as web, patch.object(
+        api, "run_ib_sync_routine"
+    ) as live_sync, patch.object(
+        api, "run_ib_web_sync_routine"
+    ) as web_sync:
+        response = getattr(TestClient(api.app), method)(path)
+
+    assert response.status_code == 403
+    for connection in (live, web, live_sync, web_sync):
+        connection.assert_not_called()
 
 
 def test_root_serves_the_portal_page():
@@ -828,3 +866,56 @@ def test_coverage_calculation_error_returns_422_with_hint():
     assert detail["code"] == "UNMATCHED_SELL"
     assert detail["ticker"] == "OLD"
     assert any("dedupe_transactions.py --apply" in line for line in detail["hint"])
+
+
+def _patched_export(tmp_path):
+    def write_excel(sheets, path, meta, summary):
+        Path(path).write_bytes(b"xlsx")
+
+    return (
+        patch.object(api, "DBConnector", return_value=FakeDatabase([{"TradeId": 1}])),
+        patch.object(api, "process_yearly_data", return_value=([], [], [], [])),
+        patch.object(api, "collect_all_trade_data", return_value=({}, {})),
+        patch.object(api, "export_to_excel", side_effect=write_excel),
+        patch.object(api, "project_root", tmp_path),
+    )
+
+
+def test_download_generates_report_and_returns_it(tmp_path, no_system_viewer):
+    p1, p2, p3, p4, p5 = _patched_export(tmp_path)
+    with p1, p2, p3, p4, p5:
+        response = TestClient(api.app).get("/download/excel/2025")
+
+    assert response.status_code == 200
+    assert response.content == b"xlsx"
+    assert "spreadsheetml" in response.headers["content-type"]
+    assert 'filename="tax_report_2025.xlsx"' in response.headers["content-disposition"]
+    no_system_viewer.assert_not_called()
+
+
+def test_download_rejects_unknown_report_type():
+    response = TestClient(api.app).get("/download/csv/2025")
+
+    assert response.status_code == 404
+
+
+def test_download_reports_export_failure(tmp_path):
+    p1, p2, p3, _, p5 = _patched_export(tmp_path)
+    failing = patch.object(
+        api, "export_to_excel", side_effect=ReportExportError("write failed")
+    )
+    with p1, p2, p3, failing, p5:
+        response = TestClient(api.app).get("/download/excel/2025")
+
+    assert response.status_code == 500
+    assert response.json()["detail"] == "write failed"
+
+
+def test_open_is_refused_in_download_mode(tmp_path, no_system_viewer):
+    p1, p2, p3, p4, p5 = _patched_export(tmp_path)
+    with p1, p2, p3, p4, p5, patch.object(api, "REPORT_DELIVERY", "download"):
+        response = TestClient(api.app).get("/open/excel/2025")
+
+    assert response.status_code == 409
+    no_system_viewer.assert_not_called()
+    assert not (tmp_path / "output").exists()
