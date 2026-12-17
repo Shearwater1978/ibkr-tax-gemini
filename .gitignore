@@ -6,6 +6,7 @@ data.bkp/*
 !data/.gitkeep
 snapshot_*.json
 db/*
+!db/.gitkeep
 *.csv
 *.db
 *.db.*

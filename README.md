@@ -313,7 +313,9 @@ How it works and what to know:
   with another file name: set `DB_FILE=name.db.enc`. `DATABASE_PATH` from
   `.env` is not used in the container; the database is always in `db/`.
 - **Other folders or port:** `DATA_DIR`, `DB_DIR`, `OUTPUT_DIR` and `PORT`
-  (shell variables or entries in `.env`).
+  (shell variables or entries in `.env`). The folders must exist before the
+  container starts; `make` creates them (set as shell variables), without
+  `make` run `mkdir -p data db output` first.
 - **Local access only.** The portal is published on `127.0.0.1` and cannot be
   reached from other machines. The process in the container does not run as
   root; on Linux `make` runs it with your user ID, so reports belong to you
