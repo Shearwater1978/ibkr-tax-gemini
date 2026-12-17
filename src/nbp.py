@@ -63,7 +63,7 @@ def fetch_month_rates(currency: str, year: int, month: int) -> None:
     fmt_end = end_date.strftime("%Y-%m-%d")
 
     # Формируем запрос диапазона (Table A - средние курсы)
-    url = f"http://api.nbp.pl/api/exchangerates/rates/a/{currency}/{fmt_start}/{fmt_end}/?format=json"
+    url = f"https://api.nbp.pl/api/exchangerates/rates/a/{currency}/{fmt_start}/{fmt_end}/?format=json"
 
     try:
         # print(f"🌐 NBP API Fetch: {currency} for {fmt_start}..{fmt_end}")
