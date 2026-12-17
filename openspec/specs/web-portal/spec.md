@@ -150,7 +150,7 @@ The Analytics table MUST support filtering by ticker, sorting by any column, pag
 
 ### Requirement: Portfolio tab
 
-The portal MUST provide a Portfolio tab showing the open positions after the most recently calculated year: summary cards for number of tickers, number of open lots, and total cost in PLN, and a per-ticker table with ticker, currency, quantity, number of lots, total cost in PLN, average cost per share in PLN, and oldest buy date. Before any successful calculation it MUST show an empty state, a failed calculation MUST NOT replace previously displayed data, and a year with no open positions MUST state so with zero totals.
+The portal MUST provide a Portfolio tab with the open positions after the most recently calculated year: summary cards for ticker count, open lot count, and total cost in PLN, and a per-ticker table with ticker, currency, quantity, lot count, total cost in PLN, average cost per share in PLN, and oldest buy date. Before any successful calculation it MUST show an empty state; a failed calculation MUST NOT replace displayed data; a year without open positions MUST say so with zero totals.
 
 #### Scenario: Positions listed
 
@@ -253,7 +253,7 @@ On start, once the backend is ready, the portal MUST show the stored results of 
 
 ### Requirement: Currency switcher
 
-The top bar MUST contain a currency selector offering PLN, USD, and EUR. Selecting a currency MUST convert every monetary amount shown in the Dashboard, Dividends, Analytics, and Portfolio views, including totals and summary cards, using the display rates of the last calculation, and MUST label amounts with the selected currency. The selection MUST be remembered between sessions, MUST fall back to PLN when no rate is available for it, and a note MUST state that conversion is for display only. Original-currency fields and the exchange-rate column MUST NOT be converted.
+The top bar MUST offer a currency selector with PLN, USD, and EUR. Selecting a currency MUST convert every monetary amount in the Dashboard, Dividends, Analytics, and Portfolio views, including totals and summary cards, at the display rates of the last calculation, labelled with that currency. The selection MUST persist between sessions and fall back to PLN without a rate; a note MUST say conversion is display-only. Original-currency fields and the exchange-rate column MUST NOT be converted.
 
 #### Scenario: Switch to USD
 
@@ -272,7 +272,7 @@ The top bar MUST contain a currency selector offering PLN, USD, and EUR. Selecti
 
 ### Requirement: Ticker page in a new tab
 
-Every ticker shown in the Dashboard, Dividends, Analytics, and Portfolio views MUST be a link that opens a ticker page in a new browser tab. The ticker page MUST show, for the most recently calculated year, summary figures (realized P&L, dividends, total result, open cost, and share of total open cost) and tables of its sales, dividend payments, and open lots, with amounts in the selected display currency. It MUST provide a link back to the portal, and MUST show an empty state when no calculation is available. Ticker text MUST be rendered without interpreting markup.
+Every ticker in the Dashboard, Dividends, Analytics, and Portfolio views MUST link to a ticker page opened in a new browser tab. For the most recently calculated year the page MUST show realized P&L, dividends, total result, open cost, and share of total open cost, and tables of its sales, dividend payments, and open lots in the selected display currency. It MUST link back to the portal, show an empty state when no calculation is available, and render ticker text without interpreting markup.
 
 #### Scenario: Open a ticker
 
