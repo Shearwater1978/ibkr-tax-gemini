@@ -51,6 +51,7 @@ jobs:
         run: cd dist && sha256sum -- * > SHA256SUMS
 
       - name: Attest build provenance
+        id: provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
@@ -62,6 +63,16 @@ jobs:
         with:
           subject-path: ${{ env.ARCHIVE }}
           sbom-path: ${{ env.SBOM }}
+
+      # Ship the signed provenance bundle as a release asset too: Scorecard (Signed-Releases)
+      # looks for *.intoto.jsonl, and `gh attestation verify --bundle` can check it offline.
+      - name: Add provenance bundle
+        env:
+          BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
+        run: |
+          name="$(basename "$ARCHIVE" .tar.gz).intoto.jsonl"
+          cp -- "$BUNDLE" "dist/$name"
+          (cd dist && sha256sum -- "$name" >> SHA256SUMS)
 
       - name: Upload to the release
         env:

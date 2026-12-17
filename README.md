@@ -481,7 +481,8 @@ For forks and maintainers, under **Settings**:
 ### Verify a release
 
 Each GitHub release carries, as assets, the source archive `ibkr-tax-gemini-<version>.tar.gz`, its
-SBOM (`.spdx.json`, the list of dependencies), and `SHA256SUMS`. The workflow
+SBOM (`.spdx.json`, the list of dependencies), the signed provenance bundle (`.intoto.jsonl`), and
+`SHA256SUMS`. The workflow
 `.github/workflows/release.yml` builds them on a GitHub-hosted runner and signs a build-provenance
 attestation for the archive and the SBOM with Sigstore. No key is involved: the signature is tied to
 the workflow's identity, and it is recorded in the public Sigstore transparency log.
@@ -504,6 +505,9 @@ gh attestation verify ibkr-tax-gemini-3.0.0.tar.gz --repo Shearwater1978/ibkr-ta
 For a stricter check, add
 `--signer-workflow Shearwater1978/ibkr-tax-gemini/.github/workflows/release.yml`: verification then
 fails for a file signed by any other workflow of this repository.
+
+To check against the bundle from the release instead of fetching the attestation from GitHub, add
+`--bundle ibkr-tax-gemini-3.0.0.intoto.jsonl`.
 
 A successful `gh attestation verify` may print nothing; exit code 0 means the check passed. Add
 `--format json` to see what was verified.
