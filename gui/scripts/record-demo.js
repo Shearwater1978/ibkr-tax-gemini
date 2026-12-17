@@ -26,9 +26,10 @@ const YEAR = process.env.DEMO_YEAR || String(new Date().getFullYear() - 1);
 const FPS = 8;
 const WIDTH = 1280;
 const HEIGHT = 800;
-// The PDF part: how many window heights of the report to render, and where to pause.
+// The PDF part: how many window heights of the report to render, and the share of a
+// page kept out of view at its bottom (the footer with the version: 25 mm of 297 mm).
 const PDF_SCREENS = 4;
-const PDF_STOPS = [1, 2, 3];
+const PDF_FOOTER_SHARE = 25 / 297;
 // Height of the drawn browser bar (tabs + address) above the page.
 const CHROME_H = 84;
 // What a reader would type and see; the demo itself runs on DEMO_PORT.
@@ -411,14 +412,43 @@ async function recordPdf(rec, pdfPath, portalTitle) {
       shot(from + (to - from) * (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2));
     }
   };
-  let y = 0;
-  hold(y, 2);
-  for (const stop of PDF_STOPS) {
-    const next = Math.min(stop * HEIGHT, tall - HEIGHT);
-    glide(y, next, 1);
-    y = next;
-    hold(y, 1.6);
+  // Each page is shown above its footer, which carries the app version, so the GIF
+  // does not go stale with every release. Pages are found as white runs in the
+  // left page margin; between pages the view cuts instead of scrolling past a footer.
+  const pages = pdfPages(page).map(p => ({ top: p.top / scale, bottom: p.bottom / scale, whole: p.whole }));
+  if (!pages.length) throw new Error('No PDF pages found in the capture');
+  for (const [i, p] of pages.entries()) {
+    const visible = p.whole ? p.bottom - (p.bottom - p.top) * PDF_FOOTER_SHARE : p.bottom;
+    const last = Math.max(p.top, visible - HEIGHT);
+    hold(p.top, i ? 1.2 : 2);
+    // The first page is the title page: its top is all there is to see.
+    if (i && last - p.top > 40) {
+      glide(p.top, last, 1.2);
+      hold(last, 1.6);
+    }
   }
+}
+
+// Page spans (device pixels) of a captured PDF view: runs of white in the left margin.
+function pdfPages(image) {
+  const { width, height } = image.getSize();
+  const bitmap = image.toBitmap(); // BGRA
+  const x = Math.round(width * 0.03);
+  const white = y => {
+    const i = (y * width + x) * 4;
+    return bitmap[i] > 235 && bitmap[i + 1] > 235 && bitmap[i + 2] > 235;
+  };
+  const spans = [];
+  let start = null;
+  for (let y = 0; y <= height; y++) {
+    if (y < height && white(y)) {
+      if (start === null) start = y;
+    } else if (start !== null) {
+      if (y - start > 300) spans.push({ top: start, bottom: y, whole: y < height });
+      start = null;
+    }
+  }
+  return spans;
 }
 
 function encodeGif(dir) {

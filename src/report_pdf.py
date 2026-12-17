@@ -15,8 +15,10 @@ from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.lib.units import mm
 import itertools
 
+from src.version import __version__
+
 APP_NAME = "IBKR Tax Assistant"
-APP_VERSION = "v2.2.0"
+APP_VERSION = f"v{__version__}"
 
 
 def get_zebra_style(row_count, header_color=colors.HexColor("#D0D0D0")):
