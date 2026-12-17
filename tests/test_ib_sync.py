@@ -11,8 +11,8 @@ from src.ib_web_connector import IBWebConnectionError
 
 @pytest.fixture(autouse=True)
 def no_rate_refresh():
-    # Syncs refresh NBP rates in the real database; tests must not touch it.
-    with patch.object(main, "refresh_rates") as refresh:
+    # Syncs refresh rates and results in the real database; tests must not.
+    with patch.object(main, "refresh_after_import") as refresh:
         yield refresh
 
 
