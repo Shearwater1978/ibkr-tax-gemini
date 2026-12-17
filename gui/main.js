@@ -1,22 +1,39 @@
 // gui/main.js
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, session } = require('electron');
 const http = require('http');
 const path = require('path');
 const { spawn } = require('child_process');
+const { isAppPage } = require('./security');
 
 let mainWindow;
 let pythonProcess;
 const backendUrl = 'http://127.0.0.1:8000/health';
 
+const webPreferences = {
+  nodeIntegration: false,
+  contextIsolation: true,
+  sandbox: true,
+  preload: path.join(__dirname, 'preload.js')
+};
+
+// Every window (including ones opened from ticker links) may show only the
+// bundled dashboard page; other navigations and new windows are refused.
+app.on('web-contents-created', (_event, contents) => {
+  contents.setWindowOpenHandler(({ url }) =>
+    isAppPage(url)
+      ? { action: 'allow', overrideBrowserWindowOptions: { webPreferences } }
+      : { action: 'deny' }
+  );
+  contents.on('will-navigate', (event, url) => {
+    if (!isAppPage(url)) event.preventDefault();
+  });
+});
+
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1200,
     height: 800,
-    webPreferences: {
-      nodeIntegration: false,
-      contextIsolation: true,
-      preload: path.join(__dirname, 'preload.js')
-    }
+    webPreferences
   });
 
   mainWindow.loadFile('ui/index.html');
@@ -79,6 +96,10 @@ function backendIsReady() {
 }
 
 app.whenReady().then(async () => {
+  // The dashboard needs no browser permissions (camera, USB, notifications...).
+  session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) =>
+    callback(false)
+  );
   if (await backendIsReady()) {
     console.log('Using existing Python backend.');
   } else {
