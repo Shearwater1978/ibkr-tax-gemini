@@ -118,15 +118,21 @@
         .search { width: 100%; padding: 9px 12px; margin-bottom: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); }
         .table-scroll { max-height: 360px; overflow-y: auto; }
         .table-scroll th { position: sticky; top: 0; background: var(--card); }
+        /* Fade the edge where rows continue; --head-h keeps the sticky header out of the top fade. */
         .table-scroll.more-below { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); }
-        .scroll-wrap { position: relative; }
+        .table-scroll.more-above { -webkit-mask-image: linear-gradient(to bottom, #000 var(--head-h), transparent var(--head-h), #000 calc(var(--head-h) + 56px)); mask-image: linear-gradient(to bottom, #000 var(--head-h), transparent var(--head-h), #000 calc(var(--head-h) + 56px)); }
+        .table-scroll.more-above.more-below { -webkit-mask-image: linear-gradient(to bottom, #000 var(--head-h), transparent var(--head-h), #000 calc(var(--head-h) + 56px), #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to bottom, #000 var(--head-h), transparent var(--head-h), #000 calc(var(--head-h) + 56px), #000 calc(100% - 56px), transparent); }
+        .scroll-wrap { position: relative; --head-h: 0px; }
         .more-pill { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 5px 14px; border-radius: 999px;
             border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 12px; font-weight: 600; cursor: pointer;
             box-shadow: 0 4px 14px var(--shadow); transition: opacity 0.2s, background 0.2s; }
         .more-pill:hover { background: var(--line); }
         .more-pill .arrow { display: inline-block; margin-right: 4px; color: var(--blue); animation: nudge 1.6s ease-in-out 3; }
         .more-pill.gone { opacity: 0; pointer-events: none; }
+        .more-pill.up { top: calc(var(--head-h) + 10px); bottom: auto; }
+        .more-pill.up .arrow { animation-name: nudge-up; }
         @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+        @keyframes nudge-up { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
         th.sortable { cursor: pointer; user-select: none; }
         th.sortable:hover { color: var(--text); }
         .coverage-table tfoot td { font-weight: 600; border-top: 2px solid var(--line); border-bottom: none; }
@@ -235,6 +241,7 @@
                         <tbody></tbody>
                     </table>
                     </div>
+                    <button class="more-pill up gone" id="tickerAbove" type="button" onclick="scrollTickerTable(-1)"><span class="arrow">&uarr;</span><span id="tickerAboveText"></span></button>
                     <button class="more-pill gone" id="tickerMore" type="button" onclick="scrollTickerTable()"><span class="arrow">&darr;</span><span id="tickerMoreText"></span></button>
                     </div>
                     </div>
@@ -1315,26 +1322,35 @@
             updateScrollHint();
         }
 
-        // Fade the bottom edge and count the rows while more rows sit below.
+        // Fade the edges and count the rows while more rows sit below or above.
         const tickerScroll = document.getElementById('tickerScroll');
 
         function updateScrollHint() {
-            const shown = document.querySelectorAll('#tickerTable tbody tr').length;
+            const rows = [...document.querySelectorAll('#tickerTable tbody tr')];
+            const shown = rows.length;
             const all = breakdownRows.length;
+            const box = tickerScroll.getBoundingClientRect();
+            const headH = document.querySelector('#tickerTable thead').getBoundingClientRect().height;
+            tickerScroll.parentElement.style.setProperty('--head-h', `${headH}px`);
             const more = tickerScroll.scrollHeight - tickerScroll.scrollTop - tickerScroll.clientHeight > 2;
+            const up = tickerScroll.scrollTop > 2;
             tickerScroll.classList.toggle('more-below', more);
-            const bottom = tickerScroll.getBoundingClientRect().bottom;
-            const below = [...document.querySelectorAll('#tickerTable tbody tr')]
-                .filter(tr => tr.getBoundingClientRect().bottom > bottom + 1).length;
+            tickerScroll.classList.toggle('more-above', up);
+            const below = rows.filter(tr => tr.getBoundingClientRect().bottom > box.bottom + 1).length;
+            // A row is above while any part of it is hidden under the sticky header.
+            const above = rows.filter(tr => tr.getBoundingClientRect().top < box.top + headH - 1).length;
             document.getElementById('tickerMoreText').innerText = `${below} more`;
             document.getElementById('tickerMore').classList.toggle('gone', !more);
+            document.getElementById('tickerAboveText').innerText = `${above} above`;
+            document.getElementById('tickerAbove').classList.toggle('gone', !up);
             document.getElementById('tickerCount').innerText = all;
             document.getElementById('tickerCountSub').innerText =
                 shown === all ? 'With sales or dividends' : `${shown} match the filter`;
         }
 
-        function scrollTickerTable() {
-            tickerScroll.scrollBy({ top: tickerScroll.clientHeight * 0.8, behavior: 'smooth' });
+        // direction: 1 scrolls down, -1 up, by most of the visible height.
+        function scrollTickerTable(direction = 1) {
+            tickerScroll.scrollBy({ top: direction * tickerScroll.clientHeight * 0.8, behavior: 'smooth' });
         }
 
         tickerScroll.addEventListener('scroll', updateScrollHint, { passive: true });
