@@ -99,3 +99,23 @@ jobs:
     - name: Build image
       if: steps.change_scope.outputs.run_checks == 'true'
       run: docker build -t ibkr-tax-assistant:ci .
+
+    # A green build does not prove the app starts (#202): run the CLI and the
+    # portal in the image, with a throwaway key and database.
+    - name: Smoke test the image
+      if: steps.change_scope.outputs.run_checks == 'true'
+      run: |
+        docker run --rm ibkr-tax-assistant:ci python main.py --help
+        docker run -d --name smoke -p 127.0.0.1:8000:8000 \
+          -e SQLCIPHER_KEY=ci-smoke-only -e DATABASE_PATH=/tmp/smoke.db \
+          ibkr-tax-assistant:ci
+        for _ in $(seq 1 30); do
+          curl -fs -o /dev/null http://127.0.0.1:8000/health && break
+          sleep 1
+        done
+        curl -fsS http://127.0.0.1:8000/health | tee /dev/stderr | grep -q '"status":"ready"'
+        curl -fsS -o /dev/null http://127.0.0.1:8000/
+
+    - name: Portal log
+      if: failure() && steps.change_scope.outputs.run_checks == 'true'
+      run: docker logs smoke || true
