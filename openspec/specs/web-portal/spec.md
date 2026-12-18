@@ -48,7 +48,7 @@ The Dashboard MUST show an empty state with a link to the Tax Calculation tab un
 
 ### Requirement: Per-ticker breakdown
 
-The Dashboard MUST present a per-ticker breakdown as a proportional chart and a table with ticker, number of sales, P&L, gross dividends, and share. Share MUST be derived from the ticker's absolute P&L plus dividends relative to the total, and ticker symbols MUST be rendered as text, not markup. The number of tickers MUST be shown, hovering a chart slice MUST identify it, and the table MUST indicate when more rows sit below its visible part.
+The Dashboard MUST present a per-ticker breakdown as a proportional chart and a table with ticker, number of sales, P&L, gross dividends, and share. Share MUST be derived from the ticker's absolute P&L plus dividends relative to the total, and ticker symbols MUST be rendered as text, not markup. The number of tickers MUST be shown, hovering a chart slice MUST identify it, and the table MUST indicate when more rows sit below or above its visible part.
 
 #### Scenario: Losing ticker
 
@@ -74,6 +74,11 @@ The Dashboard MUST present a per-ticker breakdown as a proportional chart and a 
 
 - **WHEN** the ticker table has rows below its visible part
 - **THEN** its bottom edge fades out and a control over it shows how many rows are below and scrolls the table down when selected, and both disappear once the end of the list is reached
+
+#### Scenario: More rows above
+
+- **WHEN** the ticker table is scrolled so that rows sit above its visible part
+- **THEN** its top edge under the column headers fades out and a control over it shows how many rows are above and scrolls the table up when selected, and both disappear once the start of the list is reached, while the column headers stay fully visible
 
 ### Requirement: Large portfolio usability
 
