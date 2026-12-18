@@ -71,5 +71,6 @@ pytest -v
 ## 7. Agent behavior
 - Be concise; ask the user when a requirement is ambiguous or affects tax correctness.
 - Prefer built-in search/view tools; avoid destructive commands.
+- **No silent actions with outside software.** Do not download, install, or run any binary, package, container image, or tool that the project does not already use (not in `requirements*.txt`, `gui/package.json`, or `.pre-commit-config.yaml`) until the user has approved it. First say what it is, where it comes from, why it is needed, and where it will go. This applies to temp folders and to verified checksums as well. Installing or upgrading anything on the user's system (`brew`, global `pip`/`npm`) always needs approval.
 - Do not create planning/notes markdown files in the repo unless requested.
 - Clean up temporary files you create.
