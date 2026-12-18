@@ -336,8 +336,8 @@ async function recordPortal(rec, pdfPath, importOutput) {
   await t.moveTo(dx - 95, dy + 40, 600); await wait(1200);
   await t.click('#tickerMore'); await wait(1100);
   await t.click('#tickerMore', 300); await wait(1100);
-  await t.js(`document.getElementById('tickerScroll').scrollTo({ top: 0, behavior: 'smooth' }); 1`);
-  await wait(700);
+  await t.click('#tickerAbove', 300); await wait(1100);
+  await t.click('#tickerAbove', 300); await wait(1100);
   await t.moveTo(...(await t.center('#tickerTable tbody tr:nth-child(2) a.tk')), 600); await wait(1500);
 
   // The ticker page opens in a new browser tab; show it, then return.
