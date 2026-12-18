@@ -38,10 +38,30 @@ jobs:
           echo "ARCHIVE=dist/ibkr-tax-gemini-${version}.tar.gz" >> "$GITHUB_ENV"
           echo "SBOM=dist/ibkr-tax-gemini-${version}.spdx.json" >> "$GITHUB_ENV"
 
+      # The SBOM lists what the app needs to run: the hashed Python lock and the GUI's
+      # npm lock (Electron is a devDependency there, so dev dependencies are included).
+      # Dev and CI tool locks (requirements-dev-lock.txt, requirements-ci-lock.txt) stay out.
+      - name: Collect runtime manifests
+        run: |
+          mkdir -p "$RUNNER_TEMP/sbom-src/gui"
+          for f in requirements-lock.txt gui/package.json gui/package-lock.json; do
+            if [ -f "$f" ]; then cp -- "$f" "$RUNNER_TEMP/sbom-src/$f"; fi
+          done
+          cat > "$RUNNER_TEMP/syft.yaml" <<EOF
+          source:
+            name: ibkr-tax-gemini
+            version: "${TAG#v}"
+          javascript:
+            include-dev-dependencies: true
+          EOF
+          echo "SBOM_SRC=$RUNNER_TEMP/sbom-src" >> "$GITHUB_ENV"
+          echo "SYFT_CONFIG=$RUNNER_TEMP/syft.yaml" >> "$GITHUB_ENV"
+
       - name: Generate SBOM
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
         with:
-          path: .
+          path: ${{ env.SBOM_SRC }}
+          config: ${{ env.SYFT_CONFIG }}
           format: spdx-json
           output-file: ${{ env.SBOM }}
           upload-artifact: false

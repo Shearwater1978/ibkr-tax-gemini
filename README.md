@@ -487,11 +487,16 @@ For forks and maintainers, under **Settings**:
 ### Verify a release
 
 Each GitHub release carries, as assets, the source archive `ibkr-tax-gemini-<version>.tar.gz`, its
-SBOM (`.spdx.json`, the list of dependencies), the signed provenance bundle (`.intoto.jsonl`), and
-`SHA256SUMS`. The workflow
+SBOM (`.spdx.json`), the signed provenance bundle (`.intoto.jsonl`), and `SHA256SUMS`. The workflow
 `.github/workflows/release.yml` builds them on a GitHub-hosted runner and signs a build-provenance
 attestation for the archive and the SBOM with Sigstore. No key is involved: the signature is tied to
 the workflow's identity, and it is recorded in the public Sigstore transparency log.
+
+The SBOM (SPDX 2.3, made by [Syft](https://github.com/anchore/syft)) lists what the app needs to
+run: every Python package pinned in `requirements-lock.txt`, and Electron with its dependencies from
+`gui/package-lock.json` for the desktop dashboard. It leaves out the test, lint and CI tools
+(`requirements-dev-lock.txt`, `requirements-ci-lock.txt`). The SBOM of v3.0.0 predates the lock file
+and lists no Python packages.
 
 Download the assets of a release and check them. This needs a recent [GitHub CLI](https://cli.github.com/):
 older versions (for example 2.54) fail with `unsupported tlog public key type`, because they do not
