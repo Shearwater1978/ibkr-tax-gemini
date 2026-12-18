@@ -3,6 +3,6 @@
 pytest
 pytest-mock
 flake8
-black[d]==26.5.1
+black[d]==26.10.1
 pre-commit
 httpx2

@@ -46,7 +46,7 @@ jobs:
     - name: Install dependencies
       if: steps.change_scope.outputs.run_checks == 'true'
       run: |
-        # Exact versions with hashes (tools/update_locks.py); black stays at 26.5.1.
+        # Exact versions with hashes (tools/update_locks.py).
         pip install --require-hashes -r requirements-dev-lock.txt
 
     - name: Lint with flake8
