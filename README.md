@@ -1,11 +1,11 @@
-# 🇵🇱 IBKR Tax Calculator (PIT-38 Poland) v3.0.0
+# 🇵🇱 IBKR Tax Calculator (PIT-38 Poland) v3.1.0
 
 **Automated Capital Gains & Dividend Tax Calculator for Polish Residents using Interactive Brokers.**
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 ![Security](https://img.shields.io/badge/Security-SQLCipher%20AES--256-red)
-![Version](https://img.shields.io/badge/Release-v3.0.0-orange)
+![Version](https://img.shields.io/badge/Release-v3.1.0-orange)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Shearwater1978/ibkr-tax-gemini/badge)](https://scorecard.dev/viewer/?uri=github.com/Shearwater1978/ibkr-tax-gemini)
 
 ![Demo: import with Docker, then the portal and the PDF report on the sample statements](docs/demo.gif)
@@ -496,22 +496,22 @@ the workflow's identity, and it is recorded in the public Sigstore transparency 
 The SBOM (SPDX 2.3, made by [Syft](https://github.com/anchore/syft)) lists what the app needs to
 run: every Python package pinned in `requirements-lock.txt`, and Electron with its dependencies from
 `gui/package-lock.json` for the desktop dashboard. It leaves out the test, lint and CI tools
-(`requirements-dev-lock.txt`, `requirements-ci-lock.txt`). The SBOM of v3.0.0 predates the lock file
-and lists no Python packages.
+(`requirements-dev-lock.txt`, `requirements-ci-lock.txt`). The SBOM of release 3.0.0 predates the lock
+file and lists no Python packages.
 
 Download the assets of a release and check them. This needs a recent [GitHub CLI](https://cli.github.com/):
 older versions (for example 2.54) fail with `unsupported tlog public key type`, because they do not
 know the current Sigstore keys; update `gh` and run the check again.
 
 ```bash
-gh release download v3.0.0 --repo Shearwater1978/ibkr-tax-gemini --dir release-check
+gh release download v3.1.0 --repo Shearwater1978/ibkr-tax-gemini --dir release-check
 cd release-check
 
 # The files are the ones the workflow produced (nothing corrupted or replaced).
 sha256sum -c SHA256SUMS --ignore-missing      # macOS: shasum -a 256 -c SHA256SUMS --ignore-missing
 
 # The archive was built from this repository by its release workflow.
-gh attestation verify ibkr-tax-gemini-3.0.0.tar.gz --repo Shearwater1978/ibkr-tax-gemini
+gh attestation verify ibkr-tax-gemini-3.1.0.tar.gz --repo Shearwater1978/ibkr-tax-gemini
 ```
 
 For a stricter check, add
@@ -519,7 +519,7 @@ For a stricter check, add
 fails for a file signed by any other workflow of this repository.
 
 To check against the bundle from the release instead of fetching the attestation from GitHub, add
-`--bundle ibkr-tax-gemini-3.0.0.intoto.jsonl`.
+`--bundle ibkr-tax-gemini-3.1.0.intoto.jsonl`.
 
 A successful `gh attestation verify` may print nothing; exit code 0 means the check passed. Add
 `--format json` to see what was verified.
@@ -531,7 +531,7 @@ the code is free of bugs or vulnerabilities, and the checksums alone prove only 
 
 The attestation names the commit the workflow ran from. For a release built when it was published,
 that is the release tag's commit. When the workflow is run by hand for an existing tag (as was done
-for v3.0.0), it names the commit on `main` that the workflow ran from, and the archive is built
+for release 3.0.0), it names the commit on `main` that the workflow ran from, and the archive is built
 from the tag given as input.
 
 ## ⚠️ Disclaimer
